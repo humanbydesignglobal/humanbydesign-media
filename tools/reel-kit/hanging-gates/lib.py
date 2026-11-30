@@ -14,15 +14,23 @@ def gstate(g):
     return 'both' if p and d else 'black' if p else 'red' if d else None
 DEFINED = {'ajna', 'throat', 'g'}
 
+# every gate sits exactly on its centre's outline, so channels meet the shapes with no gap
+def _on(p,q,x=None,y=None):
+    (x1,y1),(x2,y2)=p,q
+    if x is not None: t=(x-x1)/(x2-x1); return (round(x,1), round(y1+(y2-y1)*t,1))
+    t=(y-y1)/(y2-y1); return (round(x1+(x2-x1)*t,1), round(y,1))
+_SP_U=((28,478),(122,550)); _SP_L=((122,550),(28,622)); _SO_U=((372,478),(278,550)); _SO_L=((278,550),(372,622))
+_AJ_L=((150,125),(200,205)); _AJ_R=((250,125),(200,205)); _G_UL=((200,345),(140,405)); _G_UR=((200,345),(260,405)); _G_LL=((140,405),(200,465)); _G_LR=((260,405),(200,465))
+_H_T=((336,414),(275,447)); _H_B=((275,447),(331,470)); _H_R=((336,414),(331,470))
 GP = {64:(175,95),61:(200,95),63:(225,95),
- 47:(175,125),24:(200,125),4:(225,125),17:(172,160),11:(228,160),43:(200,195),
- 62:(178,235),23:(200,235),56:(222,235),16:(160,252),20:(160,280),35:(240,250),12:(240,268),45:(240,290),31:(180,315),8:(200,315),33:(220,315),
- 1:(200,345),7:(180,365),13:(220,365),10:(140,405),25:(260,405),15:(180,445),46:(220,445),2:(200,465),
- 21:(305,430),51:(280,446),26:(292,462),40:(328,462),
- 5:(178,520),14:(200,520),29:(222,520),34:(160,537),27:(160,582),59:(240,582),42:(178,600),3:(200,600),9:(222,600),
- 53:(178,635),60:(200,635),52:(222,635),54:(160,655),38:(160,677),58:(160,699),19:(240,655),39:(240,677),41:(240,699),
- 48:(34,490),57:(55,505),44:(80,522),50:(110,545),32:(80,580),28:(55,598),18:(34,612),
- 36:(366,490),22:(345,505),37:(320,522),6:(290,545),49:(320,580),55:(345,598),30:(366,612)}
+ 47:(175,125),24:(200,125),4:(225,125),17:_on(*_AJ_L,x=178),43:(200,205),11:_on(*_AJ_R,x=222),
+ 62:(178,235),23:(200,235),56:(222,235),16:(160,250),20:(160,280),35:(240,250),12:(240,268),45:(240,290),31:(180,315),8:(200,315),33:(220,315),
+ 1:(200,345),7:_on(*_G_UL,x=180),13:_on(*_G_UR,x=220),10:_on(*_G_UL,x=146),25:_on(*_G_UR,x=254),15:_on(*_G_LL,x=180),46:_on(*_G_LR,x=220),2:(200,465),
+ 21:_on(*_H_T,x=318),51:_on(*_H_T,x=282),26:_on(*_H_B,x=290),40:_on(*_H_R,y=455),
+ 5:(180,520),14:(200,520),29:(220,520),34:(160,537),27:(160,582),59:(240,582),42:(180,600),3:(200,600),9:(220,600),
+ 53:(180,635),60:(200,635),52:(220,635),54:(160,655),38:(160,677),58:(160,699),19:(240,655),39:(240,677),41:(240,699),
+ 48:_on(*_SP_U,x=45),57:_on(*_SP_U,x=70),44:_on(*_SP_U,x=95),50:_on(*_SP_U,x=114),32:_on(*_SP_L,x=95),28:_on(*_SP_L,x=70),18:_on(*_SP_L,x=45),
+ 36:_on(*_SO_U,x=355),22:_on(*_SO_U,x=330),37:_on(*_SO_U,x=305),6:_on(*_SO_U,x=286),49:_on(*_SO_L,x=305),55:_on(*_SO_L,x=330),30:_on(*_SO_L,x=355)}
 CH = [(1,8),(2,14),(3,60),(4,63),(5,15),(6,59),(7,31),(9,52),(10,20),(10,34),(10,57),(11,56),(12,22),(13,33),(16,48),(17,62),(18,58),(19,49),(20,34),(20,57),(21,45),(23,43),(24,61),(25,51),(26,44),(27,50),(28,38),(29,46),(30,41),(32,54),(34,57),(35,36),(37,40),(39,55),(42,53),(47,64)]
 CSHAPE = {'head':"200,15 150,95 250,95",'ajna':"150,125 250,125 200,205",'g':"200,345 260,405 200,465 140,405",
  'heart':"275,447 336,414 331,470",'spleen':"28,478 28,622 122,550",'solar':"372,478 372,622 278,550"}
@@ -40,8 +48,11 @@ def hd_chart(w, dark=False, focus=None, fill_def=True, nums=True):
     def op(st): return 1 if focus is None or st == focus else lo
     s = f"<svg width='{w}' viewBox='10 0 380 730' style='overflow:visible'>"
     # empty channels
+    def ext(p, q, d=3):
+        (x1,y1),(x2,y2)=p,q; L=((x2-x1)**2+(y2-y1)**2)**.5 or 1
+        return (x1-(x2-x1)/L*d, y1-(y2-y1)/L*d)
     for a, b in CH:
-        (x1,y1),(x2,y2) = GP[a], GP[b]
+        (x1,y1),(x2,y2) = ext(GP[a],GP[b]), ext(GP[b],GP[a])
         if (a,b) in BEND:
             bx,by = BEND[(a,b)]; d = f"M{x1},{y1} Q{bx},{by} {x2},{y2}"
         else: d = f"M{x1},{y1} L{x2},{y2}"
@@ -49,8 +60,8 @@ def hd_chart(w, dark=False, focus=None, fill_def=True, nums=True):
         s += f"<path d='{d}' stroke='{ESP if dark else '#fffdf9'}' stroke-width='7.5' fill='none'/>"
     # coloured halves (half channel from each activated gate)
     def half(g, other, st):
-        (x1,y1),(x2,y2) = GP[g], GP[other]
-        mx,my = (x1+x2)/2,(y1+y2)/2
+        mx,my = (GP[g][0]+GP[other][0])/2,(GP[g][1]+GP[other][1])/2
+        (x1,y1) = ext(GP[g], GP[other]); x2,y2 = mx,my
         o = op(st)
         if st == 'black': return f"<line x1='{x1}' y1='{y1}' x2='{mx}' y2='{my}' stroke='{ink}' stroke-width='8' opacity='{o}'/>"
         if st == 'red': return f"<line x1='{x1}' y1='{y1}' x2='{mx}' y2='{my}' stroke='{red}' stroke-width='8' opacity='{o}'/>"
@@ -63,10 +74,10 @@ def hd_chart(w, dark=False, focus=None, fill_def=True, nums=True):
     # centres
     fdef = ('#6b5546' if dark else '#D9C6AE')
     for k, p in CSHAPE.items():
-        f = fdef if (fill_def and k in DEFINED) else ('none' if dark else '#fffdf9')
+        f = fdef if (fill_def and k in DEFINED) else (ESP if dark else '#fffdf9')
         s += f"<polygon points='{p}' fill='{f}' stroke='{ink}' stroke-width='2.4' stroke-linejoin='round'/>"
     for k, (x, y) in CSQ.items():
-        f = fdef if (fill_def and k in DEFINED) else ('none' if dark else '#fffdf9')
+        f = fdef if (fill_def and k in DEFINED) else (ESP if dark else '#fffdf9')
         s += f"<rect x='{x}' y='{y}' width='80' height='80' rx='6' fill='{f}' stroke='{ink}' stroke-width='2.4'/>"
     if nums:
         for g, (x, y) in GP.items():
