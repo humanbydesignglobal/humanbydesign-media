@@ -6,6 +6,7 @@ import path from 'node:path';
 const KEY = process.env.ELEVENLABS_API_KEY;
 const DIR = 'reels/voice';
 const status = [];
+fs.mkdirSync(DIR, { recursive: true });
 if (!KEY) { fs.writeFileSync(`${DIR}/status.txt`, 'ERROR: no ELEVENLABS_API_KEY secret\n'); process.exit(0); }
 const H = { 'xi-api-key': KEY };
 const vr = await fetch('https://api.elevenlabs.io/v1/voices', { headers: H });
