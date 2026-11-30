@@ -1,6 +1,6 @@
 import asyncio, json, os, re, sys
-exec(open('/home/claude/reel2/fbase.py').read().split('F={}')[0]); F={}
-exec(open('/home/claude/reel2/seal.py').read())
+exec(open('/home/claude/rk/fbase.py').read().split('F={}')[0]); F={}
+exec(open('/home/claude/rk/seal.py').read())
 FONTS += f'<link rel="stylesheet" href="{NM}/amiri/400-italic.css">'
 page = lambda b: f"<!doctype html><html><head><meta charset='utf-8'>{FONTS}<style>{CSS}</style></head><body>{b}</body></html>"
 
