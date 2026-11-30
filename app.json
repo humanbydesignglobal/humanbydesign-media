@@ -2,7 +2,7 @@
   "expo": {
     "name": "Human by Design",
     "slug": "human-by-design",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "scheme": "humanbydesign",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
