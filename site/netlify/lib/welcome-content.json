@@ -191,8 +191,8 @@
   "n": 3,
   "day": 5,
   "en": {
-   "subject": "the parts of you that aren't actually you",
-   "preview": "why you feel things that aren't yours",
+   "subject": "{name}, your white shapes",
+   "preview": "the parts of your chart that take in other people",
    "blocks": [
     {
      "p": "Hi {name},"
@@ -207,7 +207,19 @@
      ]
     },
     {
-     "p": "Here's what that looks like in real life. Someone with a white emotional triangle (the Solar Plexus) walks into a tense room and feels the tension as if it were theirs. Someone with a white Head feels pressure to answer every question, even ones that don't matter to them. Someone with a white Sacral (the square low in the middle) borrows the builders' energy and works far past their own limit."
+     "p": "On your chart, these are white: **{open_list}**. Here is what each one means for you:",
+     "only": "haschart"
+    },
+    {
+     "open": true
+    },
+    {
+     "p": "Your coloured shapes, **{defined_list}**, are steady and yours. They work the same way whoever you're with.",
+     "only": "haschart"
+    },
+    {
+     "p": "Here's what that looks like in real life. Someone with a white emotional triangle (the Solar Plexus) walks into a tense room and feels the tension as if it were theirs. Someone with a white Head feels pressure to answer every question, even ones that don't matter to them. Someone with a white Sacral (the square low in the middle) borrows the builders' energy and works far past their own limit.",
+     "only": "nochart"
     },
     {
      "p": "White shapes aren't weak spots. They're where you're wise about other people. The trick is knowing which feelings you're simply picking up, so you stop trying to fix what isn't yours."
@@ -224,8 +236,8 @@
    ]
   },
   "ar": {
-   "subject": "الأجزاء منك يلي مش إنت فعلاً",
-   "preview": "ليش بتحسّ بشغلات مش إلك",
+   "subject": "{name}، الأشكال البيضا عخريطتك",
+   "preview": "الأجزاء من خريطتك يلي بتلقط الناس",
    "blocks": [
     {
      "p": "أهلين {name}،"
@@ -240,7 +252,19 @@
      ]
     },
     {
-     "p": "هيك بتبيّن بالحياة: حدا عندو السولار بلكسس أبيض بيفوت عغرفة فيها توتر وبيحسّ التوتر كأنو تبعو. حدا عندو الهيد أبيض بيحسّ إنو لازم يلاقي جواب لكل سؤال، حتى الأسئلة يلي ما بتهمّو. وحدا عندو السكرال أبيض، المربّع تحت بالنص، بيستعير طاقة البنّائين وبيشتغل أكتر بكتير من حدّو."
+     "p": "عخريطتك، هول بيض: **{open_list}**. هيدا شو بيعني كل واحد إلك:",
+     "only": "haschart"
+    },
+    {
+     "open": true
+    },
+    {
+     "p": "أشكالك الملوّنة، **{defined_list}**، ثابتة وإلك. بتشتغل نفس الشي مهما كان مين معك.",
+     "only": "haschart"
+    },
+    {
+     "p": "هيك بتبيّن بالحياة: حدا عندو السولار بلكسس أبيض بيفوت عغرفة فيها توتر وبيحسّ التوتر كأنو تبعو. حدا عندو الهيد أبيض بيحسّ إنو لازم يلاقي جواب لكل سؤال، حتى الأسئلة يلي ما بتهمّو. وحدا عندو السكرال أبيض، المربّع تحت بالنص، بيستعير طاقة البنّائين وبيشتغل أكتر بكتير من حدّو.",
+     "only": "nochart"
     },
     {
      "p": "المراكز البيض مش نقاط ضعف. هيي المطارح يلي إنت فيها حكيم بالناس. الشطارة إنك تعرف أيّا مشاعر إنت عم تلقطها بس، تتوقّف تحاول تصلّح شي مش إلك."
@@ -261,20 +285,38 @@
   "n": 4,
   "day": 7,
   "en": {
-   "subject": "why two people with the same type can feel so different",
-   "preview": "your chart is a combination, not a label",
+   "subject": "{name}, the two numbers on your chart",
+   "preview": "your profile, and why it changes everything",
    "blocks": [
     {
      "p": "Hi {name},"
     },
     {
-     "p": "Type is the first thing everyone learns, and it's a great start. But your type is only one piece. Your chart is a combination, and the pieces change how each other feel."
+     "p": "Your type is the first thing everyone learns, but it is only one piece. Today: your profile, the two numbers on your chart. Yours is **{profile}**.",
+     "only": "haschart"
     },
     {
-     "p": "Take two Projectors. One has Emotional authority, so their best decisions come after the feeling settles, sometimes days later. The other has Splenic authority, so their clearest answer comes in a quiet flash, right now. Same type, opposite rhythm."
+     "p": "The first number is the side of you that you know. The second is the side other people often notice in you first.",
+     "only": "haschart"
     },
     {
-     "p": "Or take your profile, the two numbers on your chart. A 2/4 tends to need time alone to recharge and finds their opportunities through people they already know. A 6/2 often spends their early years learning by trial and error, then grows into the one others look to as an example. Two people can share a type and a profile line and still live very different lives."
+     "lines": true
+    },
+    {
+     "p": "Put that together with being a **{type}** with **{authority}** authority, and you get a combination nobody else lives quite like you.",
+     "only": "haschart"
+    },
+    {
+     "p": "Type is the first thing everyone learns, and it's a great start. But your type is only one piece. Your chart is a combination, and the pieces change how each other feel.",
+     "only": "nochart"
+    },
+    {
+     "p": "Take two Projectors. One has Emotional authority, so their best decisions come after the feeling settles, sometimes days later. The other has Splenic authority, so their clearest answer comes in a quiet flash, right now. Same type, opposite rhythm.",
+     "only": "nochart"
+    },
+    {
+     "p": "Or take your profile, the two numbers on your chart. A 2/4 tends to need time alone to recharge and finds their opportunities through people they already know. A 6/2 often spends their early years learning by trial and error, then grows into the one others look to as an example. Two people can share a type and a profile line and still live very different lives.",
+     "only": "nochart"
     },
     {
      "p": "That's why your design makes the most sense read all together: your type, your authority, your profile and your white shapes, side by side."
@@ -291,20 +333,38 @@
    ]
   },
   "ar": {
-   "subject": "ليش اتنين من نفس النوع بيحسّو مختلفين كتير",
-   "preview": "خريطتك تركيبة، مش لقب",
+   "subject": "{name}، الرقمين عخريطتك",
+   "preview": "البروفايل تبعك، وليش بيغيّر كل شي",
    "blocks": [
     {
      "p": "أهلين {name}،"
     },
     {
-     "p": "النوع هوّي أول شي بيتعلّمو الكل، وبداية حلوة. بس نوعك هوّي قطعة وحدة بس. خريطتك هيي تركيبة، والقطع بتغيّر كيف بتحسّ ببعضها."
+     "p": "نوعك هوّي أول شي بيتعلّمو الكل، بس هوّي قطعة وحدة. اليوم: البروفايل، الرقمين عخريطتك. تبعك **{profile}**.",
+     "only": "haschart"
     },
     {
-     "p": "خود اتنين بروجكتور. واحد سلطتو عاطفية، فأحلى قراراتو بتجي بعد ما يهدا الإحساس، أحياناً بعد كم يوم. والتاني سلطتو السبلين، فأوضح جواب عندو بيجي بلمحة هادية، هلّق. نفس النوع، وإيقاع معاكس."
+     "p": "الرقم الأول هوّي الجهة منك يلي بتعرفها. والتاني هوّي الجهة يلي الناس كتير مرات بيلاحظوها فيك قبلك.",
+     "only": "haschart"
     },
     {
-     "p": "أو خود البروفايل، الرقمين يلي عخريطتك. الـ2/4 عادةً بدّو وقت لحالو ليشحن، وفرصو بتجيه من ناس بيعرفن أصلاً. والـ6/2 كتير مرات بيقضّي أول سنينو عم يتعلّم بالتجربة والغلط، وبعدين بيصير الشخص يلي الناس بتطّلع عليه كمثال. فيك تلاقي اتنين من نفس النوع وعندن رقم مشترك بالبروفايل، وعايشين حياة مختلفة كتير."
+     "lines": true
+    },
+    {
+     "p": "حطّ هيدا حدّ إنك **{type_ar}** مع **{authority_ar}**، بتطلع تركيبة ما حدا غيرك عايشها متلك.",
+     "only": "haschart"
+    },
+    {
+     "p": "النوع هوّي أول شي بيتعلّمو الكل، وبداية حلوة. بس نوعك هوّي قطعة وحدة بس. خريطتك هيي تركيبة، والقطع بتغيّر كيف بتحسّ ببعضها.",
+     "only": "nochart"
+    },
+    {
+     "p": "خود اتنين بروجكتور. واحد سلطتو عاطفية، فأحلى قراراتو بتجي بعد ما يهدا الإحساس، أحياناً بعد كم يوم. والتاني سلطتو السبلين، فأوضح جواب عندو بيجي بلمحة هادية، هلّق. نفس النوع، وإيقاع معاكس.",
+     "only": "nochart"
+    },
+    {
+     "p": "أو خود البروفايل، الرقمين يلي عخريطتك. الـ2/4 عادةً بدّو وقت لحالو ليشحن، وفرصو بتجيه من ناس بيعرفن أصلاً. والـ6/2 كتير مرات بيقضّي أول سنينو عم يتعلّم بالتجربة والغلط، وبعدين بيصير الشخص يلي الناس بتطّلع عليه كمثال. فيك تلاقي اتنين من نفس النوع وعندن رقم مشترك بالبروفايل، وعايشين حياة مختلفة كتير.",
+     "only": "nochart"
     },
     {
      "p": "لهيك تصميمك بينفهم أحلى لما ينقرا كلّو سوا: نوعك، سلطتك، البروفايل، ومراكزك البيض، حدّ بعض."
@@ -325,8 +385,8 @@
   "n": 5,
   "day": 9,
   "en": {
-   "subject": "from here on, it's a letter a week",
-   "preview": "one last thing about living your design",
+   "subject": "{name}, your compass (and what comes next)",
+   "preview": "the feeling that tells you you're living your design",
    "blocks": [
     {
      "p": "Hi {name},"
@@ -336,6 +396,13 @@
     },
     {
      "p": "Before that, one thing worth knowing. Your design doesn't work like a switch you flip. It works more like a muscle. The change comes from noticing small moments: the yes that came from your gut instead of your head, the tiredness that turned out not to be yours, the time you waited and things came to you. That noticing is the whole practice, and you've already started."
+    },
+    {
+     "p": "And one more thing, just for you:",
+     "only": "haschart"
+    },
+    {
+     "signature": true
     },
     {
      "p": "And if a question about your chart ever comes up, just reply to this email. I read every one."
@@ -349,8 +416,8 @@
    ]
   },
   "ar": {
-   "subject": "من هلّق ورايح، مكتوب واحد كل خميس",
-   "preview": "شغلة أخيرة عن كيف تعيش تصميمك",
+   "subject": "{name}، البوصلة تبعك (وشو جايي بعدين)",
+   "preview": "الإحساس يلي بيقلّك إنك عايش تصميمك",
    "blocks": [
     {
      "p": "أهلين {name}،"
@@ -360,6 +427,13 @@
     },
     {
      "p": "قبل هيك، شغلة وحدة حلو تعرفها. تصميمك ما بيشتغل متل زر بتكبسو. بيشتغل أكتر متل عضلة. التغيير بيجي من إنك تلاحظ اللحظات الصغيرة: الـ\"إيه\" يلي طلعت من جوّا مش من راسك، التعب يلي طلع إنو مش تبعك، المرة يلي استنّيت فيها والشغلات إجت لعندك. هالانتباه هوّي كل التمرين، وإنت أصلاً بلّشت."
+    },
+    {
+     "p": "وشغلة أخيرة، إلك إنت بالذات:",
+     "only": "haschart"
+    },
+    {
+     "signature": true
     },
     {
      "p": "وإذا يوماً خطرلك سؤال عن خريطتك، بس ردّ على هالإيميل. بقرا كل واحد."

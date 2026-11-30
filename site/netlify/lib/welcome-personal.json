@@ -1,0 +1,64 @@
+{
+  "centre_names": {
+    "en": {"Head": "Head", "Ajna": "Ajna", "Throat": "Throat", "G": "G centre", "Heart": "Heart (Ego)", "SolarPlexus": "Solar Plexus", "Spleen": "Spleen", "Sacral": "Sacral", "Root": "Root"},
+    "ar": {"Head": "الهيد", "Ajna": "الأجنا", "Throat": "الثروت", "G": "الجي سنتر", "Heart": "الهارت (الإيغو)", "SolarPlexus": "السولار بلكسس", "Spleen": "السبلين", "Sacral": "السكرال", "Root": "الروت"}
+  },
+  "open": {
+    "en": {
+      "Head": "**Head** (the triangle at the very top). You take in other people's questions and mental pressure, so your mind can race with things that were never yours to solve. The gift: you can tell which ideas are truly inspiring. Your question: am I thinking about things that don't matter to me?",
+      "Ajna": "**Ajna** (the triangle just under the Head). You don't have one fixed way of thinking, so you can hold many points of view at once. The pressure to sound certain is borrowed. Your question: am I trying to convince everyone, myself included, that I'm certain?",
+      "Throat": "**Throat** (the square below). Your voice lands best when it's invited or flows naturally, not when it's forced. The urge to fill a silence or get noticed comes from outside. Your question: am I trying to get attention?",
+      "G": "**G centre** (the diamond in the middle). Your sense of who you are and where you're going stays fluid, and the people and places around you shape it a lot. That's why the right environment matters so much for you. Your question: am I looking for love or direction outside myself?",
+      "Heart": "**Heart, also called the Ego** (the small triangle to the right of the diamond). You have nothing to prove. The pressure to make promises and show your worth isn't yours. Your question: am I still trying to prove myself?",
+      "Sacral": "**Sacral** (the square low in the middle). You don't have steady work energy of your own: you borrow the builders' around you, and amplify it. Stop before you're tired, not after. Your question: do I know when enough is enough?",
+      "SolarPlexus": "**Solar Plexus** (the triangle on the right). You take in other people's feelings, often louder than they feel them, which is why you read rooms so well. Your question: am I avoiding confrontation and truth to keep the peace?",
+      "Spleen": "**Spleen** (the triangle on the left). Your sense of safety isn't fixed, so you can stay with people, jobs or habits that aren't good for you simply because they feel familiar. Your question: am I holding on to things that aren't good for me?",
+      "Root": "**Root** (the square at the bottom). You pick up the world's pressure to hurry, and feel it even more than the people around you. Not everything has to be done now. Your question: am I rushing to get things done just to be free of the pressure?"
+    },
+    "ar": {
+      "Head": "**الهيد** (المثلّث فوق خالص). بتلقط أسئلة الناس وضغطن الذهني، فراسك ممكن يضلّ يركض ورا شغلات أصلاً مش إلك تحلّها. الهدية: بتعرف أيّا أفكار فعلاً بتلهم. سؤالك: عم فكّر بشغلات ما بتهمّني؟",
+      "Ajna": "**الأجنا** (المثلّث تحت الهيد). ما عندك طريقة تفكير وحدة ثابتة، فيك تشوف كذا وجهة نظر بنفس الوقت. الضغط إنك تبيّن متأكّد مستعار. سؤالك: عم حاول أقنع الكل، وحتى حالي، إني متأكّد؟",
+      "Throat": "**الثروت** (المربّع تحت). صوتك بيوصل أحلى لما ينطلب منك أو يطلع لحالو، مش لما تجبرو. الحاجة تعبّي السكوت أو تنلاحظ جايي من برّا. سؤالك: عم حاول لفت الانتباه؟",
+      "G": "**الجي سنتر** (الماسة بالنص). إحساسك مين إنت ولوين رايح بيضلّ مرن، والناس والأماكن حواليك بيأثّرو فيه كتير. لهيك المطرح الصح كتير مهم إلك. سؤالك: عم دوّر عالحب أو عالاتجاه برّا مني؟",
+      "Heart": "**الهارت، أو الإيغو** (المثلّث الصغير يمين الماسة). ما عندك شي تثبتو. الضغط إنك توعد وتبيّن قيمتك مش تبعك. سؤالك: بعدني عم حاول ثبّت حالي؟",
+      "Sacral": "**السكرال** (المربّع تحت بالنص). ما عندك طاقة شغل ثابتة إلك: بتستعير طاقة البنّائين حواليك وبتكبّرها. وقّف قبل ما تتعب، مش بعد. سؤالك: بعرف إيمتى بيكفّي؟",
+      "SolarPlexus": "**السولار بلكسس** (المثلّث عاليمين). بتلقط مشاعر الناس، وكتير مرات بتحسّها أقوى منّن، ولهيك بتقرا الجو منيح. سؤالك: عم هرب من المواجهة والحقيقة كرمال ما يخرب الجو؟",
+      "Spleen": "**السبلين** (المثلّث عالشمال). إحساسك بالأمان مش ثابت، فممكن تضلّ مع ناس أو شغل أو عادات مش منيحين إلك بس لأنن مألوفين. سؤالك: عم إتمسّك بشغلات مش منيحة إلي؟",
+      "Root": "**الروت** (المربّع تحت خالص). بتلقط ضغط الدني إنك تستعجل، وبتحسّو أكتر من يلي حواليك. مش كل شي لازم يخلص هلّق. سؤالك: عم إستعجل خلّص الشغلات بس لإرتاح من الضغط؟"
+    }
+  },
+  "lines": {
+    "en": {
+      "1": "**1, the investigator.** You feel safe once you understand how something works underneath. Research isn't overthinking for you: it's your foundation.",
+      "2": "**2, the natural.** You have gifts you don't fully see, and you need real time alone. People tend to spot your talent and call you out to use it.",
+      "3": "**3, the experimenter.** You learn by doing, bumping into what doesn't work and finding what does. Your so-called mistakes are discoveries.",
+      "4": "**4, the connector.** Your life moves through the people you already know. Opportunities, work and love tend to come through your circle, not from strangers.",
+      "5": "**5, the fixer.** People see in you the one who can solve their problem, sometimes before they even know you. You shine with practical answers in a crisis.",
+      "6": "**6, the example.** You learn through life's ups and downs, step back to see the bigger picture, and grow into someone others look to, just by being yourself."
+    },
+    "ar": {
+      "1": "**١، الباحث.** بتحسّ بالأمان لما تفهم كيف الشي بيشتغل من جوّا. البحث مش تفكير زيادة عندك: هوّي الأساس تبعك.",
+      "2": "**٢، الموهوب.** عندك مواهب ما بتشوفها كلّها، وبدّك وقت حقيقي لحالك. الناس عادةً بيلاحظو موهبتك وبينادوك تستعملها.",
+      "3": "**٣، المجرّب.** بتتعلّم بالتجربة، بتصطدم بيلي ما بيزبط وبتلاقي يلي بيزبط. «غلطاتك» هيي اكتشافات.",
+      "4": "**٤، صاحب العلاقات.** حياتك بتمشي من خلال الناس يلي بتعرفن أصلاً. الفرص والشغل والحب عادةً بيجو من دايرتك، مش من غُربا.",
+      "5": "**٥، المنقذ.** الناس بيشوفو فيك الشخص يلي فيه يحلّ مشكلتن، أحياناً قبل ما يعرفوك. بتلمع بالحلول العملية وقت الأزمة.",
+      "6": "**٦، القدوة.** بتتعلّم من طلعات الحياة ونزلاتها، بترجع خطوة لتشوف الصورة الكبيرة، وبتكبر لتصير حدا الناس بيطّلعو عليه، بس لأنك إنت."
+    }
+  },
+  "signature": {
+    "en": {
+      "Manifestor": "As a **Manifestor**, your compass is **peace**: when things move without a fight, you're on track. **Anger** is the signal you've drifted, usually because you acted without telling the people it touched.",
+      "Generator": "As a **Generator**, your compass is **satisfaction**: the tired-but-good feeling after a day spent on what your gut said yes to. **Frustration** is the signal you've drifted, usually into something your head chose.",
+      "Manifesting Generator": "As a **Manifesting Generator**, your compass is **satisfaction**: the buzz of doing what your gut said yes to, at your own speed. **Frustration and anger** are the signals you've drifted, usually from skipping the response or the heads-up.",
+      "Projector": "As a **Projector**, your compass is **success**: being seen, invited and valued for your insight. **Bitterness** is the signal you've drifted, usually from giving guidance nobody asked for, or pushing past your energy.",
+      "Reflector": "As a **Reflector**, your compass is **surprise**: life delighting you in the right place, with the right people. **Disappointment** is the signal you've drifted, usually from an environment that isn't yours."
+    },
+    "ar": {
+      "Manifestor": "كـ**مانفستر**، البوصلة تبعك هيي **السلام**: لما الشغلات تمشي بلا معركة، إنت عالطريق الصح. و**الغضب** هوّي الإشارة إنك بعدت، عادةً لأنك تحرّكت بلا ما تخبّر يلي بيخصّن الموضوع.",
+      "Generator": "كـ**جنريتر**، البوصلة تبعك هيي **الرضا**: التعب الحلو بعد نهار صرفتو عشي بطنك قلّو إيه. و**الإحباط** هوّي الإشارة إنك بعدت، عادةً لشي اختارو راسك.",
+      "Manifesting Generator": "كـ**مانفستنج جنريتر**، البوصلة تبعك هيي **الرضا**: الحماس وإنت عم تعمل شي بطنك قلّو إيه، بسرعتك إنت. و**الإحباط والغضب** هنّي الإشارة إنك بعدت، عادةً لأنك نطّيت عن الاستجابة أو ما خبّرت حدا.",
+      "Projector": "كـ**بروجكتور**، البوصلة تبعك هيي **النجاح**: إنك تنشاف وتنعزم وينقدّر نظرك. و**المرارة** هيي الإشارة إنك بعدت، عادةً لأنك عطيت نصيحة ما حدا طلبها، أو ضغطت أكتر من طاقتك.",
+      "Reflector": "كـ**رفلكتور**، البوصلة تبعك هيي **المفاجأة**: إنو الحياة تفرّحك بالمطرح الصح ومع الناس الصح. و**خيبة الأمل** هيي الإشارة إنك بعدت، عادةً بسبب مطرح مش إلك."
+    }
+  }
+}
