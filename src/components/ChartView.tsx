@@ -5,6 +5,7 @@ import { CENTRES, type Chart, type CentreId } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C, F } from '../theme';
 import { Bodygraph } from './Bodygraph';
+import { ExplainSheet, type Pick } from './ExplainSheet';
 import { TypeSeal } from './TypeSeal';
 import { Card, Pill, Section, Txt, useDir } from './ui';
 
@@ -64,6 +65,7 @@ export function ChartBody({ chart }: { chart: Chart }) {
           <Legend color={C.red} text={t.legendDes} />
           <Legend color={C.ink} text={t.legendPer} />
         </View>
+        <Txt v="small" center color={C.muted} style={{ marginTop: 8, paddingHorizontal: 24 }}>{t.tapChart}</Txt>
       </View>
 
       <Section label={t.strategy} title={T.strategy}>
@@ -145,6 +147,7 @@ const GLY = ['☉', '⊕', '☊', '☋', '☽', '☿', '♀', '♂', '♃', '♄
 /** Bodygraph with the Design (red) and Personality (black) activations beside it, like a printed chart. */
 export function ChartWithColumns({ chart, width }: { chart: Chart; width: number }) {
   const { t, c } = useApp();
+  const [pick, setPick] = useState<Pick | null>(null);
   const colW = Math.max(52, Math.round(width * 0.16));
   const bgW = width - colW * 2 - 8;
   const planets = c.planets as Record<string, { name: string }>;
@@ -153,23 +156,26 @@ export function ChartWithColumns({ chart, width }: { chart: Chart; width: number
     return (
       <View style={{ width: colW, paddingTop: 2 }}>
         {chart[side].map((a, i) => (
-          <View
+          <Pressable
             key={a.planet}
-            accessible
+            onPress={() => setPick({ kind: 'row', side, act: a })}
+            accessibilityRole="button"
             accessibilityLabel={`${planets[a.planet]?.name ?? a.planet} ${a.gate}.${a.line}`}
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: (bgW * 852) / 500 / 14.2, borderBottomWidth: i < 12 ? 1 : 0, borderColor: C.line, paddingHorizontal: 2 }}
           >
             <Text style={{ fontSize: 12, lineHeight: 15, color, width: 16, textAlign: 'center' }}>{GLY[i] + '\uFE0E'}</Text>
             <Text style={{ fontFamily: F.sansMedium, fontSize: 12.5, color, writingDirection: 'ltr' }}>{`${a.gate}.${a.line}`}</Text>
-          </View>
+          </Pressable>
         ))}
       </View>
     );
   };
   const label = (side: 'design' | 'personality') => (
-    <Text style={{ fontFamily: F.sansMedium, fontSize: 11, letterSpacing: 0.4, color: side === 'design' ? C.red : C.ink }}>
-      {side === 'design' ? t.design : t.personality}
-    </Text>
+    <Pressable onPress={() => setPick({ kind: 'side', side })} hitSlop={10} accessibilityRole="button">
+      <Text style={{ fontFamily: F.sansMedium, fontSize: 11, letterSpacing: 0.4, color: side === 'design' ? C.red : C.ink, textDecorationLine: 'underline', textDecorationStyle: 'dotted' }}>
+        {side === 'design' ? t.design : t.personality}
+      </Text>
+    </Pressable>
   );
   return (
     <View style={{ direction: 'ltr', width }}>
@@ -179,9 +185,10 @@ export function ChartWithColumns({ chart, width }: { chart: Chart; width: number
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 4 }}>
         {col('design')}
-        <Bodygraph chart={chart} width={bgW} />
+        <Bodygraph chart={chart} width={bgW} onPick={setPick} />
         {col('personality')}
       </View>
+      <ExplainSheet chart={chart} pick={pick} onClose={() => setPick(null)} />
     </View>
   );
 }
