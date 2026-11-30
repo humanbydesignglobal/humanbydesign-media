@@ -2,7 +2,7 @@ name: Reel voice (ElevenLabs)
 on:
   push:
     branches: [main]
-    paths: ['reels/voice/raw/**', 'tools/reel-voice/**', '.github/workflows/reel-voice.yml']
+    paths: ['reels/voice/raw/**', 'reels/voice/*.txt', 'tools/reel-voice/**', '.github/workflows/reel-voice.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           REEL_VOICE_NAME: ${{ vars.REEL_VOICE_NAME }}
           REEL_STS_MODEL: ${{ vars.REEL_STS_MODEL }}
+          REEL_VOICE_MODEL: ${{ vars.REEL_VOICE_MODEL }}
         run: node tools/reel-voice/make.mjs
       - name: Save them
         run: |
