@@ -1,0 +1,31 @@
+name: Reel voice (ElevenLabs)
+on:
+  push:
+    branches: [main]
+    paths: ['reels/voice/*.txt', 'tools/reel-voice/**', '.github/workflows/reel-voice.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: reel-voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Make the voiceovers
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          REEL_VOICE_NAME: ${{ vars.REEL_VOICE_NAME }}
+          REEL_VOICE_MODEL: ${{ vars.REEL_VOICE_MODEL }}
+        run: node tools/reel-voice/make.mjs
+      - name: Save them
+        run: |
+          git config user.name "Human by Design voice"
+          git config user.email "cici@humanbydesign.global"
+          git add reels/voice
+          git diff --cached --quiet && exit 0
+          git commit -m "Reel voice: new audio [skip ci]"
+          git pull --rebase origin main && git push origin HEAD:main
