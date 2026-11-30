@@ -1,1 +1,1 @@
-OK app-launch-reel voice="Cici" model=eleven_v4
+OK app-launch-outro voice="Cici" model=eleven_v4
