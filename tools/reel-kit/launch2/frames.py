@@ -16,8 +16,14 @@ F['3a']=bg(False,H2("كل صبح،<br>*شي لإلك*.",170,100)+phone(S+'raw-ar
 F['4a']=bg(False,H2("يلي *بتحبّن*،<br>وكيف بتتلاقو.",170,96)+phone(S+'raw-ar-5-people.png',360,520,-2)+n2("(حتى إمك)","left:40px;top:760px;width:280px",54))
 F['5a']=bg(False,H2("اسأل عن<br>*تصميمك*.",170,100)+phone('/home/claude/askdemo/ar-1-answer.png',360,520,2)+n2("(جواب لخريطتك بالزبط)","left:760px;top:740px;width:300px",46))
 F['6a']=bg(False,H2("تعلّم<br>*من الصفر*.",170,100)+phone(S+'raw-ar-6-learn.png',360,520,-2)+n2("(من أوّل سؤال)","left:40px;top:760px;width:280px",52))
-F['7a']=bg(False,H2("خريطتك *ببلاش*.<br>وأوّل أسبوع علينا.",170,88)+phone(S+'raw-ar-6-plans.png',360,520,2))
+F['7a']=bg(False,H2("خريطتك "+LTR("*free*")+".<br>وأوّل أسبوع كمان.",170,88)+phone(S+'raw-ar-6-plans.png',360,520,2))
 F['8']=endslide("دوّر على",'(بالـ '+LTR('App Store')+')',"<div style='position:absolute;left:0;right:0;top:520px;text-align:center;font-family:Instrument Serif,serif;font-size:118px;color:#E2402F;white-space:nowrap'>Human by Design</div>").replace("left:120px;top:900px","left:330px;top:720px")
-F['9']=bg(False,H2('«ليش إنت *هيك*؟»',300,110)+"<div style='position:absolute;left:0;right:0;top:620px;text-align:center;font-family:Amiri,serif;font-size:96px;line-height:1.3;color:#1A1410;direction:rtl'>مش أنا، <span dir='ltr' style='unicode-bidi:isolate;color:#B8231B;font-style:italic'>bestie</span>.<br>هيدا <span style='color:#B8231B'>تصميمي</span>.</div>"+n2('(قولها بثقة)','left:330px;top:1000px;width:420px',62)+"<div style='position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Inter;font-size:30px;letter-spacing:.12em;color:#8a7f76'>humanbydesign.global</div>")
+msg=whatsapp("العيلة 🏠","تيتا، ماما، ريم، جاد، إنت","#F3E2C7","🏠",[
+    wa_bubble("أنا الـ Manifestor الحقيقي بهالبيت", False, "جاد", "#1F7A5C", "٣:٤٠ م"),
+    wa_bubble("لأ حبيبي، إنت Generator وعم تكذب", False, "ريم", "#B4436C", "٣:٤١ م"),
+    wa_bubble("خلص يا ولاد", False, "ماما", "#6B4FA0", "٣:٤١ م"),
+    wa_bubble("أنا الخمسة سوا 🙂", False, "تيتا", "#C0392B", "٣:٤٢ م", react="😂"),
+],820)
+F['9']=bg(False,H2("بعد أوّل<br>*غدا عيلة*…",150,104)+f"<div style='position:absolute;left:150px;top:480px;transform:rotate(-1.5deg) scale(.82);transform-origin:0 0'>{msg}</div>"+n2("(تيتا ربحت)","left:640px;top:1222px;width:340px",54))
 F['_blank_l']=bg(False,'');F['_blank_d']=bg(True,'');F['_blank_w']=dark_bg('')
 render(F, sys.argv[1:] or None)
