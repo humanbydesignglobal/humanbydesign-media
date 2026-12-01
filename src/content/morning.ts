@@ -20,7 +20,7 @@ export const MORNING_TYPE: Record<Lang, ByType> = {
       'Frustration is a signpost, not a failure. Where is it pointing this morning?',
       'Try answering with your body before your head today. Uh-huh or unh-unh.',
       'Small yeses count. Satisfaction is built one honest response at a time.',
-      'Go to bed tonight tired from the right things.',
+      'Your energy renews itself when it goes to what you love.',
     ],
     'Manifesting Generator': [
       'Skipping steps is your gift. Just give people a heads-up before you leap.',
@@ -62,7 +62,7 @@ export const MORNING_TYPE: Record<Lang, ByType> = {
       'الإحباط إشارة، مش فشل. لوين عم يأشّر هالصبح؟',
       'جرّب اليوم تجاوب بجسمك قبل راسك. "اهه" أو "إمم إمم".',
       'الـ"إيه" الصغيرة بتحسب. الرضا بينبنى جواب صادق ورا جواب.',
-      'نام الليلة تعبان من الشغلات الصح.',
+      'طاقتك بتتجدّد لما تروح عالشي يلّي بتحبّه.',
     ],
     'Manifesting Generator': [
       'إنك تنطّ عن خطوات هيدي موهبتك. بس خبّر الناس قبل ما تنطّ.',
