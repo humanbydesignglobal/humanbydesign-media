@@ -4,7 +4,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { CHANNELS_DEEP } from '../content/channels-deep';
 import { DEEP_UI, LINES_DEEP } from '../content/deep';
-import { GATES_DEEP } from '../content/gates-deep';
+import { GateDetail } from './GateDetail';
 import { CENTRES, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
@@ -154,10 +154,8 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
                     <Txt v="medium" color={color}>{`${a.gate}.${a.line}`}</Txt>
                   </View>
                   <Txt v="small">{planets[a.planet]?.text}</Txt>
-                  <Txt>{g?.text}</Txt>
-                  <Para h={D.gift} body={GATES_DEEP[lang][String(a.gate)]?.gift} />
-                  <Para h={D.challenge} body={GATES_DEEP[lang][String(a.gate)]?.shadow} />
                   <Txt v="small">{`${t.line} ${a.line}, ${lines[String(a.line)]?.name}: ${lines[String(a.line)]?.text}`}</Txt>
+                  <GateDetail gate={a.gate} chart={chart} />
                 </Card>
               );
             })}

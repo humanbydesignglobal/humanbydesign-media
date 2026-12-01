@@ -3,11 +3,11 @@
 import React from 'react';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { CHANNELS_DEEP } from '../content/channels-deep';
-import { GATES_DEEP } from '../content/gates-deep';
 import { GATE_CENTRE, type Activation, type CentreId, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
+import { GateDetail } from './GateDetail';
 import { Txt, useDir } from './ui';
 
 export type Pick =
@@ -106,7 +106,7 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
     const ch = L.channel(key);
     const deep = CHANNELS_DEEP[lang][key];
     const onA = actsOf(pick.a).length > 0, onB = actsOf(pick.b).length > 0;
-    kicker = `${x.channel} \u2066${key}\u2069`;
+    kicker = `${x.channel} \u202A${key}\u202C`;
     title = ch?.name ?? key;
     body = (
       <>
@@ -122,7 +122,7 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
       </>
     );
   } else if (pick?.kind === 'gate') {
-    const g = pick.gate, acts = actsOf(g), deep = GATES_DEEP[lang][String(g)];
+    const g = pick.gate, acts = actsOf(g);
     kicker = `${x.gate} ${g}`;
     title = L.gate(g)?.name ?? String(g);
     body = (
@@ -137,27 +137,22 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
               </Txt>
             ))}
           </View>
-        ) : (
-          <Txt v="small" color={C.muted} style={{ marginTop: 10 }}>{x.notActive}</Txt>
-        )}
-        <Para body={L.gate(g)?.text} />
-        <Para h={x.gift} body={deep?.gift} />
-        <Para h={x.shadow} body={deep?.shadow} />
+        ) : null}
+        <View style={{ marginTop: 12 }}><GateDetail gate={g} chart={chart} /></View>
       </>
     );
   } else if (pick?.kind === 'row') {
     const a = pick.act, side = pick.side === 'design' ? x.design : x.personality;
-    const p = planets[a.planet], ln = lines[String(a.line)], deep = GATES_DEEP[lang][String(a.gate)];
+    const p = planets[a.planet], ln = lines[String(a.line)];
     kicker = x.planetIn(p?.name ?? a.planet, side);
     title = `${a.gate}.${a.line} · ${L.gate(a.gate)?.name ?? ''}`;
     body = (
       <>
         <Txt v="small" color={pick.side === 'design' ? C.red : C.ink}>{pick.side === 'design' ? x.designTitle : x.personalityTitle}</Txt>
         <Para h={p?.name} body={p?.text} />
-        <Para h={`${x.gate} ${a.gate} · ${L.gate(a.gate)?.name ?? ''}`} body={L.gate(a.gate)?.text} />
-        <Para h={x.gift} body={deep?.gift} />
-        <Para h={x.shadow} body={deep?.shadow} />
         <Para h={`${x.line} ${a.line} · ${ln?.name ?? ''}`} body={ln?.text} />
+        <Txt v="title" style={{ marginTop: 22, fontSize: 22, lineHeight: 30 }}>{`${x.gate} ${a.gate} · ${L.gate(a.gate)?.name ?? ''}`}</Txt>
+        <GateDetail gate={a.gate} chart={chart} />
       </>
     );
   } else if (pick?.kind === 'side') {

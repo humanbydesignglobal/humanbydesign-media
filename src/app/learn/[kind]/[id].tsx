@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { BackLink } from '../../../components/BackLink';
 import { useLabels } from '../../../components/ChartView';
 import { Listen } from '../../../components/Listen';
@@ -9,10 +9,10 @@ import { Button, Card, Pill, Screen, Section, Txt, useDir } from '../../../compo
 import { CHANNELS_DEEP } from '../../../content/channels-deep';
 import { DEEP_UI } from '../../../content/deep';
 import { CENTRE_LABELS, TYPE_LABELS, WITH_TYPE } from '../../../content/extra';
-import { GATES_DEEP } from '../../../content/gates-deep';
+import { GateDetail } from '../../../components/GateDetail';
 import { LESSONS } from '../../../content/lessons';
 import type { Kind } from '../../../content/library';
-import { GATE_CENTRE, partnerGates, type AuthorityId, type CentreId, type TypeId } from '../../../engine/hd';
+import { GATE_CENTRE, type AuthorityId, type CentreId, type TypeId } from '../../../engine/hd';
 import { useApp } from '../../../state/AppState';
 import { C } from '../../../theme';
 
@@ -188,7 +188,6 @@ function GateView({ id }: { id: number }) {
   const L = useLabels();
   const mine = useMine();
   const x = L.gate(id);
-  const chans = partnerGates(id);
   return (
     <View style={{ gap: 14 }}>
       <Txt v="label">{`${t.gate} ${id}`}</Txt>
@@ -196,15 +195,7 @@ function GateView({ id }: { id: number }) {
       <YoursPill show={!!mine?.gates.includes(id)} />
       <Txt v="small">{t.inCentre(CENTRE_LABELS[lang][GATE_CENTRE[id]])}</Txt>
       <Txt>{x?.text}</Txt>
-      <Card><Txt v="label" color={C.red}>{DEEP_UI[lang].gift}</Txt><Txt>{GATES_DEEP[lang][String(id)]?.gift}</Txt></Card>
-      <Card><Txt v="label" color={C.red}>{DEEP_UI[lang].challenge}</Txt><Txt>{GATES_DEEP[lang][String(id)]?.shadow}</Txt></Card>
-      <Section label={t.inChannels}>
-        {chans.map((p) => (
-          <Pressable key={p.key} onPress={() => go('channel', p.key)} style={{ paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line }}>
-            <Txt v="medium">{`${L.channel(p.key).name} · ${p.key}`}</Txt>
-          </Pressable>
-        ))}
-      </Section>
+      <GateDetail gate={id} chart={mine} skipLead onChannel={(k) => go('channel', k)} />
     </View>
   );
 }
