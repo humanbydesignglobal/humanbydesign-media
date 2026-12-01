@@ -11,6 +11,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { ReadingLock } from './Lock';
 import { TAB_LABELS, Tabs } from './Tabs';
 
 const AUTH_CENTRE: Partial<Record<string, CentreId>> = {
@@ -62,7 +63,7 @@ function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean
   );
 }
 
-export function CentreMore({ id, chart }: { id: CentreId; chart?: Chart | null }) {
+export function CentreMore({ id, chart, locked, lockName }: { id: CentreId; chart?: Chart | null; locked?: boolean; lockName?: string }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -131,9 +132,10 @@ export function CentreMore({ id, chart }: { id: CentreId; chart?: Chart | null }
   );
   return (
     <Tabs
+      initial={locked && chart ? 'meaning' : undefined}
       tabs={[
-        { key: 'you', label: T.you, node: you },
-        { key: 'life', label: T.life, node: inLife },
+        { key: 'you', label: T.you, node: locked ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : you },
+        { key: 'life', label: T.life, node: locked ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : inLife },
         { key: 'meaning', label: T.meaning, node: meaning },
       ]}
     />

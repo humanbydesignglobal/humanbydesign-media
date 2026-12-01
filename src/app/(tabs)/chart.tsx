@@ -5,7 +5,7 @@ import { Screen } from '../../components/ui';
 import { useApp } from '../../state/AppState';
 
 export default function MyChart() {
-  const { me, chartOf } = useApp();
+  const { me, chartOf, can } = useApp();
   const tabs = useChartTabs();
   const [tab, setTab] = useState<ChartTab>('design');
   if (!me) return null;
@@ -16,7 +16,7 @@ export default function MyChart() {
       <Segmented value={tab} options={tabs} onChange={setTab} />
       {tab === 'design' ? (
         <>
-          <ChartBody chart={chart} />
+          <ChartBody chart={chart} locked={!can.fullReading} />
         </>
       ) : tab === 'theme' ? (
         <LifeTheme chart={chart} />

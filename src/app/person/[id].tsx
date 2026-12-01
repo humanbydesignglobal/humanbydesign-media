@@ -14,7 +14,7 @@ const ORDER: ConnectionKind[] = ['spark', 'shared', 'teach', 'bend'];
 
 export default function Person() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { people, me, t, lang, chartOf, removePerson } = useApp();
+  const { people, me, t, lang, chartOf, removePerson, can } = useApp();
   const L = useLabels();
   const { row } = useDir();
   const [confirm, setConfirm] = useState(false);
@@ -91,7 +91,7 @@ export default function Person() {
           <Segmented value={sub} options={chartTabs} onChange={setSub} />
           {sub === 'design' ? (
             <>
-              <ChartBody chart={chart} who={p.id} name={p.name} />
+              <ChartBody chart={chart} who={p.id} name={p.name} locked={!can.peopleFullReading} />
             </>
           ) : sub === 'theme' ? (
             <LifeTheme chart={chart} />

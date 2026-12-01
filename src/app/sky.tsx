@@ -2,17 +2,18 @@
 import React, { useMemo } from 'react';
 import { BackLink } from '../components/BackLink';
 import { SkyToday } from '../components/SkyToday';
+import { ReadingLock } from '../components/Lock';
 import { Screen } from '../components/ui';
 import { useApp } from '../state/AppState';
 
 export default function Sky() {
-  const { me, chartOf } = useApp();
+  const { me, chartOf, can } = useApp();
   const now = useMemo(() => new Date(), []);
   if (!me) return null;
   return (
     <Screen>
       <BackLink />
-      <SkyToday chart={chartOf(me)} now={now} />
+      {can.dailyTips ? <SkyToday chart={chartOf(me)} now={now} /> : <ReadingLock kind="sky" />}
     </Screen>
   );
 }

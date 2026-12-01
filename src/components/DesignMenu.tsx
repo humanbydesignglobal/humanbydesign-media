@@ -22,7 +22,7 @@ export const openTopic = (topic: Topic, who: string, replace?: boolean) => {
   if (replace) router.replace(href); else router.push(href);
 };
 
-export function DesignMenu({ chart, who, name }: { chart: Chart; who: string; name?: string }) {
+export function DesignMenu({ chart, who, name, locked }: { chart: Chart; who: string; name?: string; locked?: boolean }) {
   const { lang } = useApp();
   const L = useLabels();
   const { row } = useDir();
@@ -52,6 +52,7 @@ export function DesignMenu({ chart, who, name }: { chart: Chart; who: string; na
               <Txt v="medium">{x[k]}</Txt>
               <Txt v="small" color={C.muted}>{value[k]}</Txt>
             </View>
+            {locked && k === 'gates' ? <Txt v="small" color={C.red}>Silver</Txt> : null}
             <Txt v="medium" color={C.red}>{row === 'row' ? '›' : '‹'}</Txt>
           </Pressable>
         ))}

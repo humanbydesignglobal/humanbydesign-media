@@ -6,6 +6,7 @@ import { useApp } from '../state/AppState';
 import { C, F } from '../theme';
 import { Bodygraph } from './Bodygraph';
 import { DesignMenu } from './DesignMenu';
+import { ReadingLock } from './Lock';
 import { ExplainSheet, type Pick } from './ExplainSheet';
 import { TypeSeal } from './TypeSeal';
 import { Pill, Txt, useDir } from './ui';
@@ -49,7 +50,7 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
   );
 }
 
-export function ChartBody({ chart, who = 'me', name }: { chart: Chart; who?: string; name?: string }) {
+export function ChartBody({ chart, who = 'me', name, locked }: { chart: Chart; who?: string; name?: string; locked?: boolean }) {
   const { t } = useApp();
   const { row } = useDir();
   const { width } = useWindowDimensions();
@@ -57,15 +58,15 @@ export function ChartBody({ chart, who = 'me', name }: { chart: Chart; who?: str
   return (
     <View>
       <View style={{ alignItems: 'center', marginTop: 28 }}>
-        <ChartWithColumns chart={chart} width={Math.min(width - 48, 460)} />
+        <ChartWithColumns chart={chart} width={Math.min(width - 48, 460)} locked={locked} lockName={who === 'me' ? undefined : name} />
         <View style={{ flexDirection: row, gap: 16, marginTop: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Legend color={C.red} text={t.legendDes} />
           <Legend color={C.ink} text={t.legendPer} />
         </View>
-        <Txt v="small" center color={C.muted} style={{ marginTop: 8, paddingHorizontal: 24 }}>{t.tapChart}</Txt>
+        <Txt v="small" center color={C.muted} style={{ marginTop: 8, paddingHorizontal: 24 }}>{locked ? t.tapChartFree : t.tapChart}</Txt>
       </View>
 
-      <DesignMenu chart={chart} who={who} name={name} />
+      <DesignMenu chart={chart} who={who} name={name} locked={locked} />
     </View>
   );
 }
@@ -73,7 +74,7 @@ export function ChartBody({ chart, who = 'me', name }: { chart: Chart; who?: str
 const GLY = ['☉', '⊕', '☊', '☋', '☽', '☿', '♀', '♂', '♃', '♄', '♅', '♆', '♇'];
 
 /** Bodygraph with the Design (red) and Personality (black) activations beside it, like a printed chart. */
-export function ChartWithColumns({ chart, width }: { chart: Chart; width: number }) {
+export function ChartWithColumns({ chart, width, locked, lockName }: { chart: Chart; width: number; locked?: boolean; lockName?: string }) {
   const { t, c } = useApp();
   const [pick, setPick] = useState<Pick | null>(null);
   const colW = Math.max(52, Math.round(width * 0.16));
@@ -105,6 +106,17 @@ export function ChartWithColumns({ chart, width }: { chart: Chart; width: number
       </Text>
     </Pressable>
   );
+  if (locked) {
+    return (
+      <View style={{ width, alignItems: 'center' }}>
+        <Bodygraph chart={chart} width={Math.round(width * 0.78)} onPick={setPick} />
+        <View style={{ width, marginTop: 14 }}>
+          <ReadingLock kind="columns" />
+        </View>
+        <ExplainSheet chart={chart} pick={pick} onClose={() => setPick(null)} locked lockName={lockName} />
+      </View>
+    );
+  }
   return (
     <View style={{ direction: 'ltr', width }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6, paddingHorizontal: 2 }}>

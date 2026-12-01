@@ -8,6 +8,7 @@ import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { GateDetail } from './GateDetail';
 import { TAB_LABELS } from './Tabs';
+import { ReadingLock } from './Lock';
 import { CentreMore } from './CentreMore';
 import { ChannelMore } from './ChannelMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
@@ -71,7 +72,7 @@ function Para({ h, body, italic }: { h?: string; body?: string; italic?: boolean
   );
 }
 
-export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pick | null; onClose: () => void }) {
+export function ExplainSheet({ chart, pick, onClose, locked, lockName }: { chart: Chart; pick: Pick | null; onClose: () => void; locked?: boolean; lockName?: string }) {
   const { c, lang } = useApp();
   const L = useLabels();
   const { row } = useDir();
@@ -89,17 +90,17 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
     const k = pick.id;
     kicker = x.centre;
     title = L.centre(k);
-    body = <CentreMore key={k} id={k} chart={chart} />;
+    body = <CentreMore key={k} id={k} chart={chart} locked={locked} lockName={lockName} />;
   } else if (pick?.kind === 'channel') {
     const key = channels[`${pick.a}-${pick.b}`] ? `${pick.a}-${pick.b}` : `${pick.b}-${pick.a}`;
     kicker = `${x.channel} \u202A${key}\u202C`;
     title = L.channel(key)?.name ?? key;
-    body = <ChannelMore key={key} id={key} chart={chart} />;
+    body = <ChannelMore key={key} id={key} chart={chart} locked={locked} lockName={lockName} />;
   } else if (pick?.kind === 'gate') {
     const g = pick.gate;
     kicker = `${x.gate} ${g}`;
     title = L.gate(g)?.name ?? String(g);
-    body = <GateDetail key={g} gate={g} chart={chart} />;
+    body = <GateDetail key={g} gate={g} chart={chart} locked={locked} lockName={lockName} />;
   } else if (pick?.kind === 'row') {
     const a = pick.act, side = pick.side === 'design' ? x.design : x.personality;
     const p = planets[a.planet], ln = lines[String(a.line)];
@@ -114,7 +115,7 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
         <Para h={x.ask} body={PLANETS_DEEP[lang][a.planet]?.ask} italic />
       </View>
     );
-    body = <GateDetail key={pick.side + a.planet} gate={a.gate} chart={chart} skipActs lead={{ key: 'planet', label: TAB_LABELS[lang].planet, node: planetTab }} />;
+    body = <GateDetail key={pick.side + a.planet} gate={a.gate} chart={chart} skipActs locked={locked} lockName={lockName} lead={{ key: 'planet', label: TAB_LABELS[lang].planet, node: locked ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : planetTab }} />;
   } else if (pick?.kind === 'side') {
     kicker = pick.side === 'design' ? x.design : x.personality;
     title = pick.side === 'design' ? x.designTitle : x.personalityTitle;

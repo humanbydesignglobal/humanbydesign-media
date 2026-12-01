@@ -15,6 +15,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { ReadingLock } from './Lock';
 import { TAB_LABELS, Tabs, type TabDef } from './Tabs';
 
 type Side = 'personality' | 'design';
@@ -68,7 +69,7 @@ function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean
   );
 }
 
-export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, initial }: { gate: number; chart?: Chart | null; skipLead?: boolean; onChannel?: (key: string) => void; skipActs?: boolean; lead?: TabDef; initial?: string }) {
+export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, initial, locked, lockName }: { gate: number; chart?: Chart | null; skipLead?: boolean; onChannel?: (key: string) => void; skipActs?: boolean; lead?: TabDef; initial?: string; locked?: boolean; lockName?: string }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -153,12 +154,12 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, i
   );
   return (
     <Tabs
-      initial={initial}
+      initial={locked && chart ? 'meaning' : initial}
       tabs={[
         ...(lead ? [lead] : []),
-        { key: 'you', label: T.you, node: personal },
+        { key: 'you', label: T.you, node: personal && locked ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : personal },
         { key: 'meaning', label: T.meaning, node: meaning },
-        { key: 'life', label: T.life, node: life },
+        { key: 'life', label: T.life, node: locked && chart ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : life },
       ]}
     />
   );

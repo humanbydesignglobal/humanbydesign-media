@@ -48,6 +48,12 @@ function useMine() {
   return me ? chartOf(me) : null;
 }
 
+/** Personal tabs on Learn pages open with Silver, Gold or My Chart. */
+function useLocked() {
+  const { can } = useApp();
+  return !can.fullReading;
+}
+
 function LessonView({ id }: { id: string }) {
   const { t, lang, learned, markLearned } = useApp();
   const list = LESSONS[lang];
@@ -138,29 +144,32 @@ function AuthView({ id }: { id: AuthorityId }) {
 }
 
 function CentreView({ id }: { id: CentreId }) {
+  const locked = useLocked();
   const { t, lang } = useApp();
   const mine = useMine();
   return (
     <View style={{ gap: 10 }}>
       <Txt v="display" style={{ fontSize: 38 }}>{CENTRE_LABELS[lang][id]}</Txt>
       {mine ? <View style={{ flexDirection: 'row' }}><Pill text={`${t.yoursL}: ${mine.defined[id] ? t.defined : t.open}`} red /></View> : null}
-      <CentreMore id={id} chart={mine} />
+      <CentreMore id={id} chart={mine} locked={locked} />
     </View>
   );
 }
 
 function ProfileView({ id }: { id: string }) {
+  const locked = useLocked();
   const mine = useMine();
   return (
     <View style={{ gap: 10 }}>
       <Txt v="display" style={{ fontSize: 44 }}>{id}</Txt>
       <YoursPill show={mine?.profile === id} />
-      <ProfileMore id={id} chart={mine} />
+      <ProfileMore id={id} chart={mine} locked={locked} />
     </View>
   );
 }
 
 function ChannelView({ id }: { id: string }) {
+  const locked = useLocked();
   const L = useLabels();
   const mine = useMine();
   const ch = L.channel(id);
@@ -170,7 +179,7 @@ function ChannelView({ id }: { id: string }) {
       <Txt v="label">{`\u202A${id}\u202C`}</Txt>
       <Txt v="display" style={{ fontSize: 38 }}>{ch.name}</Txt>
       <YoursPill show={!!mine?.channels.some((x) => x.key === id)} />
-      <ChannelMore id={id} chart={mine} />
+      <ChannelMore id={id} chart={mine} locked={locked} />
       <View style={{ gap: 10, marginTop: 20 }}>
         {[a, b].map((g) => <GateLink key={g} g={g} />)}
       </View>
@@ -179,6 +188,7 @@ function ChannelView({ id }: { id: string }) {
 }
 
 function GateView({ id }: { id: number }) {
+  const locked = useLocked();
   const { t, lang } = useApp();
   const L = useLabels();
   const mine = useMine();
@@ -189,7 +199,7 @@ function GateView({ id }: { id: number }) {
       <Txt v="display" style={{ fontSize: 38 }}>{x?.name}</Txt>
       <YoursPill show={!!mine?.gates.includes(id)} />
       <Txt v="small">{t.inCentre(CENTRE_LABELS[lang][GATE_CENTRE[id]])}</Txt>
-      <GateDetail gate={id} chart={mine} onChannel={(k) => go('channel', k)} />
+      <GateDetail gate={id} chart={mine} locked={locked} onChannel={(k) => go('channel', k)} />
     </View>
   );
 }

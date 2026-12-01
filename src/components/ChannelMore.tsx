@@ -12,6 +12,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { ReadingLock } from './Lock';
 import { TAB_LABELS, Tabs } from './Tabs';
 
 const X = {
@@ -51,7 +52,7 @@ function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean
   );
 }
 
-export function ChannelMore({ id, part, chart }: { id: string; part?: 'personal'; chart?: Chart | null }) {
+export function ChannelMore({ id, part, chart, locked, lockName }: { id: string; part?: 'personal'; chart?: Chart | null; locked?: boolean; lockName?: string }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -116,10 +117,11 @@ export function ChannelMore({ id, part, chart }: { id: string; part?: 'personal'
   );
   return (
     <Tabs
+      initial={locked && chart ? 'meaning' : undefined}
       tabs={[
-        { key: 'you', label: T.you, node: personal },
+        { key: 'you', label: T.you, node: personal && locked ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : personal },
         { key: 'meaning', label: T.meaning, node: meaning },
-        { key: 'life', label: T.life, node: life },
+        { key: 'life', label: T.life, node: locked && chart ? <ReadingLock kind={lockName ? 'other' : 'mine'} name={lockName} /> : life },
       ]}
     />
   );

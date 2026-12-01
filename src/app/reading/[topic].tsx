@@ -9,7 +9,7 @@ import { BackLink } from '../../components/BackLink';
 import { useLabels } from '../../components/ChartView';
 import { openTopic, TOPIC_LABELS, TOPICS, type Topic } from '../../components/DesignMenu';
 import { ExplainSheet, type Pick } from '../../components/ExplainSheet';
-import { Lock } from '../../components/Lock';
+import { Lock, ReadingLock } from '../../components/Lock';
 import { ProfileMore } from '../../components/ProfileMore';
 import { TAB_LABELS, Tabs } from '../../components/Tabs';
 import { Button, Card, Screen, Txt, useDir } from '../../components/ui';
@@ -97,7 +97,7 @@ export default function Reading() {
     );
   } else if (topic === 'profile') {
     title = chart.profile;
-    body = <ProfileMore id={chart.profile} chart={chart} />;
+    body = <ProfileMore id={chart.profile} chart={chart} locked={!unlocked} lockName={who === 'me' ? undefined : person.name} />;
   } else if (topic === 'definition') {
     title = L.def(chart.definition);
     body = <Txt>{(c.definitions as Record<string, string>)[chart.definition]}</Txt>;
@@ -154,7 +154,7 @@ export default function Reading() {
         ))}
       </View>
     );
-    body = (
+    body = !unlocked ? <ReadingLock kind={who === 'me' ? 'columns' : 'other'} name={person.name} /> : (
       <Tabs
         key="gates"
         tabs={[
@@ -175,7 +175,7 @@ export default function Reading() {
         {prev ? <View style={{ flex: 1 }}><Button kind="ghost" title={`${X.prev}: ${X[prev]}`} onPress={() => openTopic(prev, who, true)} /></View> : null}
         {next ? <View style={{ flex: 1 }}><Button title={`${X.next}: ${X[next]}`} onPress={() => openTopic(next, who, true)} /></View> : null}
       </View>
-      <ExplainSheet chart={chart} pick={pick} onClose={() => setPick(null)} />
+      <ExplainSheet chart={chart} pick={pick} onClose={() => setPick(null)} locked={!unlocked} lockName={who === 'me' ? undefined : person.name} />
     </Screen>
   );
 }

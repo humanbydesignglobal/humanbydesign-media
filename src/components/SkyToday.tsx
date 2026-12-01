@@ -9,6 +9,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Button, Card, Section, Txt } from './ui';
+import { ReadingLock } from './Lock';
 
 const FAST = ['Sun', 'Earth', 'Moon', 'Mercury', 'Venus', 'Mars'];
 
@@ -76,7 +77,7 @@ function Planet({ head, role, g, more, mine }: { head: string; role: string; g: 
   );
 }
 
-export function SkyToday({ chart, now, compact }: { chart: Chart; now: Date; compact?: boolean }) {
+export function SkyToday({ chart, now, compact, locked }: { chart: Chart; now: Date; compact?: boolean; locked?: boolean }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -115,12 +116,16 @@ export function SkyToday({ chart, now, compact }: { chart: Chart; now: Date; com
           {rows.map(([f, g], i) => (
             <Pressable key={i} onPress={() => router.push(`/learn/gate/${g}`)} style={{ paddingVertical: 12, gap: 2, borderBottomWidth: i < 2 ? 1 : 0, borderColor: C.line }}>
               <Txt v="medium">{f(g, L.gate(g)?.name ?? '')}</Txt>
-              <Txt v="small" color={C.muted}>{mineText(g)}</Txt>
+              {!locked ? <Txt v="small" color={C.muted}>{mineText(g)}</Txt> : null}
             </Pressable>
           ))}
         </Card>
-        <Txt>{newChannels.length || newCentres.length || lit.length ? x.summary(newChannels.length, newCentres.length, lit.length) : x.quiet}</Txt>
-        <Button kind="ghost" title={x.seeAll} onPress={() => router.push('/sky')} />
+        {locked ? <ReadingLock kind="sky" /> : (
+          <>
+            <Txt>{newChannels.length || newCentres.length || lit.length ? x.summary(newChannels.length, newCentres.length, lit.length) : x.quiet}</Txt>
+            <Button kind="ghost" title={x.seeAll} onPress={() => router.push('/sky')} />
+          </>
+        )}
       </Section>
     );
   }

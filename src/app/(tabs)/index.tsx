@@ -69,7 +69,7 @@ export default function Today() {
         </Section>
       ) : null}
 
-      <SkyToday chart={chart} now={now} compact />
+      <SkyToday chart={chart} now={now} compact locked={!can.dailyTips} />
     </Screen>
   );
 }
