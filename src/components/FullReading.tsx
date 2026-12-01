@@ -6,6 +6,7 @@ import { CHANNELS_DEEP } from '../content/channels-deep';
 import { DEEP_UI, LINES_DEEP } from '../content/deep';
 import { GateDetail } from './GateDetail';
 import { ProfileMore } from './ProfileMore';
+import { CentreMore } from './CentreMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
 import { CENTRES, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
@@ -112,6 +113,7 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
               {!def ? <Para h={D.trapL} body={x.trap} /> : null}
               {!def ? <Para h={D.wiseL} body={x.wisdom} /> : null}
               {!def ? <Para h={D.askL} body={x.question} italic /> : null}
+              <CentreMore id={k} chart={chart} />
             </Card>
           );
         })}

@@ -11,6 +11,7 @@ import { DEEP_UI, LINES_DEEP } from '../../../content/deep';
 import { CENTRE_LABELS, TYPE_LABELS, WITH_TYPE } from '../../../content/extra';
 import { GateDetail } from '../../../components/GateDetail';
 import { ProfileMore } from '../../../components/ProfileMore';
+import { CentreMore } from '../../../components/CentreMore';
 import { LESSONS } from '../../../content/lessons';
 import type { Kind } from '../../../content/library';
 import { GATE_CENTRE, type AuthorityId, type CentreId, type TypeId } from '../../../engine/hd';
@@ -135,6 +136,7 @@ function CentreView({ id }: { id: CentreId }) {
       <Section label={t.definedL}><Txt>{x.defined}</Txt></Section>
       <Section label={t.openL}><Txt>{x.open}</Txt></Section>
       <Section label={t.questionL}><Txt v="italic">{x.question}</Txt></Section>
+      <CentreMore id={id} chart={mine} />
     </View>
   );
 }

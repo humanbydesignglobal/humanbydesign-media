@@ -8,6 +8,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { GateDetail } from './GateDetail';
+import { CentreMore } from './CentreMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
 import { Txt, useDir } from './ui';
 
@@ -100,6 +101,7 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
         {!def ? <Para h={x.trap} body={d?.trap} /> : null}
         {!def ? <Para h={x.wise} body={d?.wisdom} /> : null}
         {!def ? <Para h={x.ask} body={d?.question} italic /> : null}
+        <CentreMore id={k} chart={chart} />
       </>
     );
   } else if (pick?.kind === 'channel') {
