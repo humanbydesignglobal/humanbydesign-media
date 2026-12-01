@@ -49,7 +49,7 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
   );
 }
 
-export function ChartBody({ chart, who = 'me', name, menu = true }: { chart: Chart; who?: string; name?: string; menu?: boolean }) {
+export function ChartBody({ chart, who = 'me', name }: { chart: Chart; who?: string; name?: string }) {
   const { t } = useApp();
   const { row } = useDir();
   const { width } = useWindowDimensions();
@@ -65,7 +65,7 @@ export function ChartBody({ chart, who = 'me', name, menu = true }: { chart: Cha
         <Txt v="small" center color={C.muted} style={{ marginTop: 8, paddingHorizontal: 24 }}>{t.tapChart}</Txt>
       </View>
 
-      {menu ? <DesignMenu chart={chart} who={who} name={name} /> : null}
+      <DesignMenu chart={chart} who={who} name={name} />
     </View>
   );
 }

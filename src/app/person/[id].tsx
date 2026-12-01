@@ -3,8 +3,6 @@ import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { BackLink } from '../../components/BackLink';
 import { ChartBody, ChartHeader, useLabels } from '../../components/ChartView';
-import { TOPICS, type Topic } from '../../components/DesignMenu';
-import { TopicBody } from '../../components/TopicBody';
 import { LifeTheme, Segmented, WorkBest, useChartTabs, type ChartTab } from '../../components/Purpose';
 import { Button, Card, Section, Screen, Txt, useDir } from '../../components/ui';
 import { CONNECTION_TEXT, WITH_TYPE } from '../../content/extra';
@@ -92,14 +90,14 @@ export default function Person() {
         <View>
           <Segmented value={sub} options={chartTabs} onChange={setSub} />
           {sub === 'design' ? (
-            <ChartBody chart={chart} who={p.id} name={p.name} menu={false} />
+            <>
+              <ChartBody chart={chart} who={p.id} name={p.name} />
+            </>
           ) : sub === 'theme' ? (
             <LifeTheme chart={chart} />
-          ) : sub === 'work' ? (
+          ) : (
             <WorkBest chart={chart} />
-          ) : TOPICS.includes(sub as Topic) ? (
-            <TopicBody key={sub} chart={chart} topic={sub as Topic} who={p.id} personName={p.name} />
-          ) : null}
+          )}
         </View>
       )}
       <View style={{ marginTop: 40, gap: 10 }}>
