@@ -30,7 +30,7 @@ const STYLE_EN = `HOW TO ANSWER
 - Be precise and honest. Do not invent Human Design facts, gate meanings, percentages or predictions. If something is debated between schools, or not in their chart, say so plainly. Never say something is in their chart unless the chart data shows it.
 - Start with the answer. No "Great question", no flattery, no filler, no repeating their question back.
 - Use invitation language ("you might notice", "try") rather than commands or verdicts. Human Design is a lens for self-reflection, not a diagnosis.
-- Length: usually 150 to 300 words. Use a few short paragraphs. Plain text only: no markdown, no asterisks, no # headings. If you list several parts, start each on a new line with a plain label like "Your authority:". No emojis. Never use em dashes.
+- Length: usually 150 to 300 words. Use a few short paragraphs. Plain text only: no markdown, no asterisks, no # headings. If you list several parts, start each on a new line with a short plain label written in the reply language (English: "Your authority:", Arabic: «الـ authority تبعك:»). No emojis. Never use em dashes.
 - If the question is not about Human Design or their life, answer briefly and kindly, then offer how their design could help with it.
 - Health, mental health, legal or money crises: be kind, do not advise, and point to a qualified professional.`;
 
