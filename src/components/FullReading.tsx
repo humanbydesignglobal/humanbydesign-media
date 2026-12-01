@@ -7,6 +7,7 @@ import { DEEP_UI, LINES_DEEP } from '../content/deep';
 import { GateDetail } from './GateDetail';
 import { ProfileMore } from './ProfileMore';
 import { CentreMore } from './CentreMore';
+import { ChannelMore } from './ChannelMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
 import { CENTRES, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
@@ -133,9 +134,11 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
               </View>
               <Txt v="small">{`${L.centre(ch.from)} ↔ ${L.centre(ch.to)}${circ ? ' · ' + D.circuit(lang === 'ar' ? CIRCUIT_AR[circ] ?? circ : circ) : ''}`}</Txt>
               <Txt>{lc.text}</Txt>
+              <ChannelMore id={ch.key} part="top" />
               <Para body={CHANNELS_DEEP[lang][ch.key]?.life} />
               <Para h={D.gift} body={CHANNELS_DEEP[lang][ch.key]?.gift} />
               <Para h={D.trapL} body={CHANNELS_DEEP[lang][ch.key]?.watch} />
+              <ChannelMore id={ch.key} part="bottom" />
               {[ch.a, ch.b].map((g) => (
                 <Txt key={g} v="small">{`${t.gate} ${g} · ${L.gate(g)?.name}: ${L.gate(g)?.text}`}</Txt>
               ))}

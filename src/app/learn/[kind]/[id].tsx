@@ -12,6 +12,7 @@ import { CENTRE_LABELS, TYPE_LABELS, WITH_TYPE } from '../../../content/extra';
 import { GateDetail } from '../../../components/GateDetail';
 import { ProfileMore } from '../../../components/ProfileMore';
 import { CentreMore } from '../../../components/CentreMore';
+import { ChannelMore } from '../../../components/ChannelMore';
 import { LESSONS } from '../../../content/lessons';
 import type { Kind } from '../../../content/library';
 import { GATE_CENTRE, type AuthorityId, type CentreId, type TypeId } from '../../../engine/hd';
@@ -180,9 +181,11 @@ function ChannelView({ id }: { id: string }) {
       <YoursPill show={!!mine?.channels.some((x) => x.key === id)} />
       <Txt v="small">{t.connects(CENTRE_LABELS[lang][GATE_CENTRE[a]], CENTRE_LABELS[lang][GATE_CENTRE[b]])}</Txt>
       <Txt>{ch.text}</Txt>
+      <ChannelMore id={id} part="top" />
       <Txt>{CHANNELS_DEEP[lang][id]?.life}</Txt>
       <Card><Txt v="label" color={C.red}>{DEEP_UI[lang].gift}</Txt><Txt>{CHANNELS_DEEP[lang][id]?.gift}</Txt></Card>
       <Card><Txt v="label" color={C.red}>{DEEP_UI[lang].trapL}</Txt><Txt>{CHANNELS_DEEP[lang][id]?.watch}</Txt></Card>
+      <ChannelMore id={id} part="bottom" />
       <Section>
         {[a, b].map((g) => <GateLink key={g} g={g} />)}
       </Section>

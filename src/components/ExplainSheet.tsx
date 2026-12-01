@@ -9,6 +9,7 @@ import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { GateDetail } from './GateDetail';
 import { CentreMore } from './CentreMore';
+import { ChannelMore } from './ChannelMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
 import { Txt, useDir } from './ui';
 
@@ -116,9 +117,11 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
         <Txt v="label" color={onA && onB ? C.red : C.muted}>{onA && onB ? x.chOn : onA ? x.chHalf(pick.a) : onB ? x.chHalf(pick.b) : x.chOff}</Txt>
         <Txt v="small" style={{ marginTop: 6 }}>{`${L.centre(GATE_CENTRE[pick.a])} ↔ ${L.centre(GATE_CENTRE[pick.b])}`}</Txt>
         <Para body={ch?.text} />
+        <ChannelMore id={key} part="top" />
         <Para h={x.inLife} body={deep?.life} />
         <Para h={x.gift} body={deep?.gift} />
         <Para h={x.watch} body={deep?.watch} />
+        <ChannelMore id={key} part="bottom" />
         {[pick.a, pick.b].map((g) => (
           <Txt key={g} v="small" style={{ marginTop: 10 }}>{`${x.gate} ${g} · ${L.gate(g)?.name}: ${L.gate(g)?.text}`}</Txt>
         ))}
