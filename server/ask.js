@@ -30,7 +30,7 @@ const STYLE_EN = `HOW TO ANSWER
 - Be precise and honest. Do not invent Human Design facts, gate meanings, percentages or predictions. If something is debated between schools, or not in their chart, say so plainly. Never say something is in their chart unless the chart data shows it.
 - Start with the answer. No "Great question", no flattery, no filler, no repeating their question back.
 - Use invitation language ("you might notice", "try") rather than commands or verdicts. Human Design is a lens for self-reflection, not a diagnosis.
-- Length: usually 150 to 300 words. Use a few short paragraphs. Plain text only: no markdown, no asterisks, no # headings. If you list several parts, start each on a new line with a plain label like "Your authority:". No emojis. Never use em dashes.
+- Length: usually 150 to 300 words. Use a few short paragraphs. Plain text only: no markdown, no asterisks, no # headings. If you list several parts, start each on a new line with a short plain label written in the reply language (English: "Your authority:", Arabic: «الـ authority تبعك:»). No emojis. Never use em dashes.
 - If the question is not about Human Design or their life, answer briefly and kindly, then offer how their design could help with it.
 - Health, mental health, legal or money crises: be kind, do not advise, and point to a qualified professional.`;
 
@@ -80,9 +80,13 @@ exports.handler = async (event) => {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 3000, thinking: { type: 'disabled' }, system: system(lang, chart, name), messages: clean }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 3000, system: system(lang, chart, name), messages: clean }),
   });
-  if (!r.ok) return { statusCode: 502, body: JSON.stringify({ error: 'upstream' }) };
+  if (!r.ok) {
+    let detail = '';
+    try { detail = (await r.json())?.error?.message?.slice(0, 200) || ''; } catch {}
+    return { statusCode: 502, body: JSON.stringify({ error: 'upstream', status: r.status, detail }) };
+  }
   const j = await r.json();
   let text = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
   // Plain text for the app: no markdown symbols, no em dashes.
@@ -92,6 +96,6 @@ exports.handler = async (event) => {
     const cut = Math.max(...['. ', '.\n', '? ', '! ', '؟', '!\n', '?\n'].map((p) => text.lastIndexOf(p)));
     if (cut > text.length / 2) text = text.slice(0, cut + 1);
   }
-  if (!text) return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: 'empty', stop: j.stop_reason }) };
+  if (!text) return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: 'empty', stop: j.stop_reason, kinds: (j.content || []).map((c) => c.type) }) };
   return { statusCode: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) };
 };
