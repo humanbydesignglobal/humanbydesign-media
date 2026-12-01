@@ -1,0 +1,166 @@
+// The content of one chapter of a design (Type, Authority, Profile, Definition, Centres, Channels,
+// Planets & gates). Used inside the My chart / person tabs and on the chapter page.
+import React, { useState } from 'react';
+import { Pressable, View } from 'react-native';
+import { priceOf } from '../billing/store';
+import { CENTRES, type Chart } from '../engine/hd';
+import { useApp } from '../state/AppState';
+import { C } from '../theme';
+import { useLabels } from './ChartView';
+import { TOPIC_LABELS, type Topic } from './DesignMenu';
+import { ExplainSheet, type Pick } from './ExplainSheet';
+import { Lock } from './Lock';
+import { ProfileMore } from './ProfileMore';
+import { TAB_LABELS, Tabs } from './Tabs';
+import { Card, Txt, useDir } from './ui';
+
+function Para({ h, body }: { h?: string; body?: string }) {
+  if (!body) return null;
+  return (
+    <View style={{ gap: 4, marginTop: 12 }}>
+      {h ? <Txt v="label" color={C.red}>{h}</Txt> : null}
+      <Txt>{body}</Txt>
+    </View>
+  );
+}
+
+export function TopicBody({ chart, topic, who, personName, showTitle = true }: { chart: Chart; topic: Topic; who: string; personName: string; showTitle?: boolean }) {
+  const { t, c, lang, can } = useApp();
+  const L = useLabels();
+  const { row } = useDir();
+  const [pick, setPick] = useState<Pick | null>(null);
+  const X = TOPIC_LABELS[lang];
+  const T = TAB_LABELS[lang];
+  const unlocked = who === 'me' ? can.fullReading : can.peopleFullReading;
+  const lock = (
+    <Lock
+      title={t.fullReading}
+      text={who === 'me' ? t.fullReadingLead : t.peopleReadingLocked(personName)}
+      cta={who === 'me' ? `${t.unlock} · ${priceOf('my_chart')}` : t.unlock}
+    />
+  );
+  const planets = c.planets as Record<string, { name: string }>;
+
+  let title = '';
+  let body: React.ReactNode = null;
+
+  if (topic === 'type') {
+    const ty = c.types[chart.type];
+    const TL = L.type(chart.type);
+    title = TL.name;
+    body = (
+      <Tabs
+        key="type"
+        tabs={[
+          { key: 'o', label: T.overview, node: (
+            <View style={{ gap: 12 }}>
+              <Txt>{ty.summary}</Txt>
+              <Card><Txt v="small">{t.strategy}</Txt><Txt v="medium">{TL.strategy}</Txt></Card>
+              <View style={{ flexDirection: row, gap: 10 }}>
+                <Card style={{ flex: 1 }}><Txt v="small">{t.signature}</Txt><Txt v="medium">{TL.signature}</Txt></Card>
+                <Card style={{ flex: 1 }}><Txt v="small">{t.notSelf}</Txt><Txt v="medium">{TL.notSelf}</Txt></Card>
+              </View>
+              <Card dark><Txt v="hand" color={C.redDark}>{t.experiment}</Txt><Txt color={C.cream}>{ty.experiment}</Txt></Card>
+            </View>
+          ) },
+          { key: 'l', label: T.living, node: unlocked ? (
+            <View><Txt v="label" color={C.red}>{t.aura}</Txt><Txt style={{ marginTop: 4 }}>{ty.aura}</Txt><Para h={t.inRealLife} body={ty.strat} /><Para h={t.signals} body={ty.signs} /></View>
+          ) : lock },
+          { key: 'w', label: T.workLove, node: unlocked ? (
+            <View><Txt v="label" color={C.red}>{t.workMoney}</Txt><Txt style={{ marginTop: 4 }}>{ty.work}</Txt><Para h={t.loveRel} body={ty.love} /><Para h={t.restH} body={ty.rest} /></View>
+          ) : lock },
+        ]}
+      />
+    );
+  } else if (topic === 'authority') {
+    const au = c.authorities[chart.authority];
+    title = L.auth(chart.authority);
+    body = (
+      <Tabs
+        key="auth"
+        tabs={[
+          { key: 'o', label: T.overview, node: <View><Txt>{au.summary}</Txt>{au.feel !== au.summary ? <Para body={au.feel} /> : null}</View> },
+          { key: 'l', label: T.life, node: unlocked ? (
+            <View><Txt v="label" color={C.red}>{t.authReal}</Txt><Txt style={{ marginTop: 4 }}>{au.scene}</Txt><Para h={t.authTrap} body={au.trap} /><Para h={t.authPractice} body={au.practice} /></View>
+          ) : lock },
+        ]}
+      />
+    );
+  } else if (topic === 'profile') {
+    title = chart.profile;
+    body = <ProfileMore id={chart.profile} chart={chart} />;
+  } else if (topic === 'definition') {
+    title = L.def(chart.definition);
+    body = <Txt>{(c.definitions as Record<string, string>)[chart.definition]}</Txt>;
+  } else if (topic === 'centres') {
+    title = X.centres;
+    body = (
+      <View>
+        <Txt v="small">{t.centresLead}</Txt>
+        <View style={{ marginTop: 10, borderTopWidth: 1, borderColor: C.line }}>
+          {CENTRES.map((k) => {
+            const def = !!chart.defined[k];
+            return (
+              <Pressable key={k} onPress={() => setPick({ kind: 'centre', id: k })} style={{ flexDirection: row, alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderColor: C.line }}>
+                <View style={{ width: 14, height: 14, borderRadius: 3, borderWidth: 1.5, borderColor: C.ink, backgroundColor: def ? C.red : C.white }} />
+                <View style={{ flex: 1 }}>
+                  <Txt v="medium">{L.centre(k)}</Txt>
+                  <Txt v="small" color={C.muted}>{(c.centres as Record<string, { does: string }>)[k]?.does}</Txt>
+                </View>
+                <Txt v="small">{def ? t.defined : t.open}</Txt>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+    );
+  } else if (topic === 'channels') {
+    title = X.channels;
+    body = (
+      <View>
+        <Txt v="small">{chart.channels.length ? t.channelsLead : t.noChannels}</Txt>
+        <View style={{ marginTop: 10, borderTopWidth: chart.channels.length ? 1 : 0, borderColor: C.line }}>
+          {chart.channels.map((ch) => (
+            <Pressable key={ch.key} onPress={() => setPick({ kind: 'channel', a: ch.a, b: ch.b })} style={{ flexDirection: row, alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderColor: C.line }}>
+              <View style={{ flex: 1 }}>
+                <Txt v="medium">{L.channel(ch.key)?.name}</Txt>
+                <Txt v="small" color={C.muted}>{`${L.centre(ch.from)} ↔ ${L.centre(ch.to)}`}</Txt>
+              </View>
+              <Txt v="small" color={C.red}>{`‪${ch.key}‬`}</Txt>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+    );
+  } else if (topic === 'gates') {
+    title = X.gates;
+    const side = (s: 'personality' | 'design') => (
+      <View style={{ borderTopWidth: 1, borderColor: C.line }}>
+        {chart[s].map((a) => (
+          <Pressable key={s + a.planet} onPress={() => setPick({ kind: 'row', side: s, act: a })} style={{ flexDirection: row, alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line }}>
+            <Txt v="small" style={{ width: 96 }}>{planets[a.planet]?.name ?? a.planet}</Txt>
+            <Txt style={{ flex: 1 }}>{L.gate(a.gate)?.name}</Txt>
+            <Txt v="medium" color={s === 'design' ? C.red : C.ink}>{`${a.gate}.${a.line}`}</Txt>
+          </Pressable>
+        ))}
+      </View>
+    );
+    body = (
+      <Tabs
+        key="gates"
+        tabs={[
+          { key: 'p', label: t.personality, node: side('personality') },
+          { key: 'd', label: t.design, node: side('design') },
+        ]}
+      />
+    );
+  }
+
+  return (
+    <View>
+      {showTitle ? <Txt v="display" style={{ fontSize: 36, lineHeight: lang === 'ar' ? 54 : 40, marginTop: 4 }}>{title}</Txt> : null}
+      <View style={{ marginTop: 8 }}>{body}</View>
+      <ExplainSheet chart={chart} pick={pick} onClose={() => setPick(null)} />
+    </View>
+  );
+}

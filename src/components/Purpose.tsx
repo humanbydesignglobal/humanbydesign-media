@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import DRAW from '../content/draw.json';
 import { DIGESTION, ENVIRONMENT, MOTIVATION, PERSPECTIVE, PURPOSE_UI, RAX_THEME_AR, SENSE } from '../content/purpose';
 import { crossAngle, variables, type Chart } from '../engine/hd';
@@ -11,23 +11,39 @@ import { Card, Section, Txt, useDir } from './ui';
 const RAXG = DRAW.RAXG as Record<string, string>;
 const LAXG = DRAW.LAXG as Record<string, string>;
 
-export type ChartTab = 'design' | 'theme' | 'work';
+import { TOPICS, type Topic } from './DesignMenu';
+
+export type ChartTab = 'design' | Topic | 'theme' | 'work';
+
+// Short tab names for the chapters, now tabs on My chart (Cici, 1 Dec 2026: "divide each topic in a tab
+// within the my chart tab the same way you did for the life theme and how you work best").
+export const TOPIC_TABS = {
+  en: { type: 'Type', authority: 'Authority', profile: 'Profile', definition: 'Definition', centres: 'Centres', channels: 'Channels', gates: 'Gates' },
+  ar: { type: 'النوع', authority: 'الـ Authority', profile: 'الـ Profile', definition: 'الـ Definition', centres: 'المراكز', channels: 'الـ Channels', gates: 'الـ Gates' },
+};
 
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
   const { row } = useDir();
+  const scroll = options.length > 3;
+  const pills = options.map(([k, label]) => (
+    <Pressable
+      key={k}
+      onPress={() => onChange(k)}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: value === k }}
+      style={{ flex: scroll ? undefined : 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: scroll ? 16 : 6, backgroundColor: value === k ? C.esp : 'transparent' }}
+    >
+      <Txt v="medium" center color={value === k ? C.cream : C.ink} style={{ fontSize: 13, lineHeight: 18 }}>{label}</Txt>
+    </Pressable>
+  ));
+  if (!scroll) {
+    return <View style={{ flexDirection: row, backgroundColor: C.paper2, borderRadius: 999, padding: 4, marginTop: 24 }}>{pills}</View>;
+  }
   return (
-    <View style={{ flexDirection: row, backgroundColor: C.paper2, borderRadius: 999, padding: 4, marginTop: 24 }}>
-      {options.map(([k, label]) => (
-        <Pressable
-          key={k}
-          onPress={() => onChange(k)}
-          accessibilityRole="tab"
-          accessibilityState={{ selected: value === k }}
-          style={{ flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, backgroundColor: value === k ? C.esp : 'transparent' }}
-        >
-          <Txt v="medium" center color={value === k ? C.cream : C.ink} style={{ fontSize: 13, lineHeight: 18 }}>{label}</Txt>
-        </Pressable>
-      ))}
+    <View style={{ backgroundColor: C.paper2, borderRadius: 999, padding: 4, marginTop: 24 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexDirection: row, gap: 2 }}>
+        {pills}
+      </ScrollView>
     </View>
   );
 }
@@ -35,7 +51,8 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
 export function useChartTabs(): [ChartTab, string][] {
   const { lang } = useApp();
   const u = PURPOSE_UI[lang];
-  return [['design', u.tabDesign], ['theme', u.tabTheme], ['work', u.tabWork]];
+  const x = TOPIC_TABS[lang];
+  return [['design', u.tabDesign], ...TOPICS.map((k) => [k, x[k]] as [ChartTab, string]), ['theme', u.tabTheme], ['work', u.tabWork]];
 }
 
 export function LifeTheme({ chart }: { chart: Chart }) {
