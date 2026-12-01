@@ -85,8 +85,8 @@ exports.handler = async (event) => {
   if (!r.ok) return { statusCode: 502, body: JSON.stringify({ error: 'upstream' }) };
   const j = await r.json();
   let text = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
-  // No em dashes in Human by Design copy.
-  text = text.replace(/\s*—\s*/g, ', ');
+  // Plain text for the app: no markdown symbols, no em dashes.
+  text = text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s+/gm, '').replace(/\s*—\s*/g, ', ');
   // Never end mid-sentence: if the reply hit the length cap, cut back to the last full sentence.
   if (j.stop_reason === 'max_tokens') {
     const cut = Math.max(...['. ', '.\n', '? ', '! ', '؟', '!\n', '?\n'].map((p) => text.lastIndexOf(p)));
