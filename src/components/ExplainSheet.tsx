@@ -8,6 +8,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { GateDetail } from './GateDetail';
+import { PLANETS_DEEP } from '../content/planets-deep';
 import { Txt, useDir } from './ui';
 
 export type Pick =
@@ -149,7 +150,9 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
     body = (
       <>
         <Txt v="small" color={pick.side === 'design' ? C.red : C.ink}>{pick.side === 'design' ? x.designTitle : x.personalityTitle}</Txt>
-        <Para h={p?.name} body={p?.text} />
+        <Para h={p?.name} body={PLANETS_DEEP[lang][a.planet]?.rules ?? p?.text} />
+        <Para body={PLANETS_DEEP[lang][a.planet]?.[pick.side]} />
+        <Para h={x.ask} body={PLANETS_DEEP[lang][a.planet]?.ask} italic />
         <Para h={`${x.line} ${a.line} · ${ln?.name ?? ''}`} body={ln?.text} />
         <Txt v="title" style={{ marginTop: 22, fontSize: 22, lineHeight: 30 }}>{`${x.gate} ${a.gate} · ${L.gate(a.gate)?.name ?? ''}`}</Txt>
         <GateDetail gate={a.gate} chart={chart} />

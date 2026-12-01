@@ -1,0 +1,115 @@
+// "In the sky today" on Today: what the Sun, Earth and Moon bring, and exactly how today's
+// sky meets this chart (your gates it lights up, channels it completes, open centres it fills).
+import { router } from 'expo-router';
+import React, { useMemo } from 'react';
+import { Pressable, View } from 'react-native';
+import { GATE_GUIDE } from '../content/gate-guide';
+import { analyseGates, transits, type Chart, type CentreId } from '../engine/hd';
+import { useApp } from '../state/AppState';
+import { C } from '../theme';
+import { useLabels } from './ChartView';
+import { Card, Section, Txt } from './ui';
+
+const FAST = ['Sun', 'Earth', 'Moon', 'Mercury', 'Venus', 'Mars'];
+
+const X = {
+  en: {
+    title: 'In the sky today',
+    lead: 'Transits are where the planets are right now. They touch everyone, and they meet each chart differently. The Sun and Earth set the theme for about six days; the Moon changes gate about every ten hours.',
+    sun: (g: number, n: string) => `The Sun is in gate ${g}, ${n}`,
+    earth: (g: number, n: string) => `The Earth is in gate ${g}, ${n}`,
+    moon: (g: number, n: string) => `The Moon is in gate ${g}, ${n}`,
+    sunRole: 'The theme everyone feels most this week.',
+    earthRole: 'What grounds the week.',
+    moonRole: 'The mood of the next few hours.',
+    forYou: 'How today meets your chart',
+    lit: (p: string, g: number, n: string) => `${['Sun', 'Earth', 'Moon'].includes(p) ? 'The ' + p : p} is in your own gate ${g}, ${n}. A theme you always carry is turned up today.`,
+    chan: (name: string, key: string) => `${name} ‪${key}‬ is complete today`,
+    chanHow: (mine: number[], sky: string) => (mine.length ? `You carry gate ${mine.join(' and ')}; ${sky} brings the other half. ` : `${sky} brings both gates. `),
+    centre: (c: string, does: string) => `Your open ${c} is defined by the sky today. You may feel it more steadily than usual: ${does.charAt(0).toLowerCase() + does.slice(1)} It is borrowed, so enjoy it without making it who you are.`,
+    none: 'Today\'s sky does not complete any channel for you. A good day to notice your own, consistent energy.',
+    slow: 'moves slowly, so this lasts for a while',
+    more: 'Read the full gate',
+  },
+  ar: {
+    title: 'بالسما اليوم',
+    lead: 'الـ transits هنّي وين الكواكب هلّق. بيلمسوا الكل، وبيلتقوا مع كل خريطة بطريقة مختلفة. الشمس والأرض بيحطّوا الموضوع لحوالي ستّ أيام، والقمر بيغيّر الـ gate كل حوالي عشر ساعات.',
+    sun: (g: number, n: string) => `الشمس بالـ gate ${g}، ${n}`,
+    earth: (g: number, n: string) => `الأرض بالـ gate ${g}، ${n}`,
+    moon: (g: number, n: string) => `القمر بالـ gate ${g}، ${n}`,
+    sunRole: 'الموضوع اللي الكل بيحسّه أكتر هالجمعة.',
+    earthRole: 'الشي اللي بيثبّت الجمعة.',
+    moonRole: 'مزاج الكم ساعة الجايين.',
+    forYou: 'كيف اليوم بيلتقي مع خريطتك',
+    lit: (p: string, g: number, n: string) => `${p} بالـ gate تبعك ${g}، ${n}. موضوع حامله دايماً، اليوم صوته أعلى.`,
+    chan: (name: string, key: string) => `${name} ‪${key}‬ كاملة اليوم`,
+    chanHow: (mine: number[], sky: string) => (mine.length ? `عندك الـ gate ${mine.join(' و')}، و${sky} عم يجيب النصّ التاني. ` : `${sky} عم يجيب التنين. `),
+    centre: (c: string, does: string) => `الـ ${c} المفتوح عندك ملوّن بالسما اليوم. يمكن تحسّه أتبت من العادة: ${does} هوّي مستعار، فاستمتع فيه من دون ما تعتبره إنت.`,
+    none: 'سما اليوم ما عم تكمّل ولا channel إلك. نهار حلو لتنتبه لطاقتك الثابتة.',
+    slow: 'بيتحرّك ببطء، فهيدا بيطوّل',
+    more: 'اقرا الـ gate كامل',
+  },
+};
+
+function Planet({ head, role, g, more }: { head: string; role: string; g: number; more: string }) {
+  const { lang } = useApp();
+  const L = useLabels();
+  return (
+    <Pressable onPress={() => router.push(`/learn/gate/${g}`)} style={{ gap: 6 }}>
+      <Txt v="title" style={{ fontSize: 22, lineHeight: 30 }}>{head}</Txt>
+      <Txt v="small" color={C.muted}>{role}</Txt>
+      <Txt>{L.gate(g)?.text}</Txt>
+      <Txt v="small">{GATE_GUIDE[g]?.[lang].about}</Txt>
+      <Txt v="small" color={C.red}>{more}</Txt>
+    </Pressable>
+  );
+}
+
+export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
+  const { lang, c } = useApp();
+  const L = useLabels();
+  const x = X[lang];
+  const sky = useMemo(() => transits(now), [now]);
+  const by = (p: string) => sky.find((a) => a.planet === p)!;
+  const sun = by('Sun'), earth = by('Earth'), moon = by('Moon');
+  const pName = (p: string) => (c.planets as Record<string, { name: string }>)[p]?.name ?? p;
+
+  const mine = new Set(chart.gates);
+  const own = new Set(chart.channels.map((ch) => ch.key));
+  const together = analyseGates(new Set([...chart.gates, ...sky.map((a) => a.gate)]));
+  const newChannels = together.channels.filter((ch) => !own.has(ch.key));
+  const newCentres = (Object.keys(together.defined) as CentreId[]).filter((k) => together.defined[k] && !chart.defined[k]);
+  const lit = sky.filter((a) => FAST.includes(a.planet) && mine.has(a.gate));
+  const centres = c.centres as Record<string, { does: string }>;
+
+  const skyFor = (gates: number[]) => {
+    const ps = sky.filter((a) => gates.includes(a.gate) && !mine.has(a.gate)).map((a) => a.planet);
+    const names = [...new Set(ps)].map(pName).join(lang === 'ar' ? ' و' : ' and ');
+    return ps.every((p) => !FAST.includes(p)) ? `${names} (${x.slow})` : names;
+  };
+
+  return (
+    <Section label={x.title}>
+      <Txt v="small">{x.lead}</Txt>
+      <Card style={{ gap: 18 }}>
+        <Planet head={x.sun(sun.gate, L.gate(sun.gate)?.name ?? '')} role={x.sunRole} g={sun.gate} more={x.more} />
+        <Planet head={x.earth(earth.gate, L.gate(earth.gate)?.name ?? '')} role={x.earthRole} g={earth.gate} more={x.more} />
+      </Card>
+      <Card style={{ marginTop: 10, gap: 12 }}>
+        <Txt v="label" color={C.red}>{x.forYou}</Txt>
+        {lit.map((a) => <Txt key={a.planet}>{x.lit(pName(a.planet), a.gate, L.gate(a.gate)?.name ?? '')}</Txt>)}
+        {newChannels.map((ch) => (
+          <View key={ch.key} style={{ gap: 4 }}>
+            <Txt v="medium">{x.chan(L.channel(ch.key)?.name ?? ch.name, ch.key)}</Txt>
+            <Txt v="small">{x.chanHow([ch.a, ch.b].filter((g) => mine.has(g)), skyFor([ch.a, ch.b]))}{L.channel(ch.key)?.text}</Txt>
+          </View>
+        ))}
+        {newCentres.map((k) => <Txt key={k}>{x.centre(L.centre(k), centres[k]?.does ?? '')}</Txt>)}
+        {!newChannels.length && !lit.length ? <Txt>{x.none}</Txt> : null}
+      </Card>
+      <Card style={{ marginTop: 10 }}>
+        <Planet head={x.moon(moon.gate, L.gate(moon.gate)?.name ?? '')} role={x.moonRole} g={moon.gate} more={x.more} />
+      </Card>
+    </Section>
+  );
+}

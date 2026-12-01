@@ -5,10 +5,10 @@ import { IconGear } from '../../components/icons';
 import { useLabels } from '../../components/ChartView';
 import { Lock } from '../../components/Lock';
 import { MorningAsk } from '../../components/MorningCard';
+import { SkyToday } from '../../components/SkyToday';
 import { TypeSeal } from '../../components/TypeSeal';
 import { Card, Section, Screen, Txt, useDir } from '../../components/ui';
 import { AUTH_CHECK, PRACTICES } from '../../content/daily';
-import { GATE_CENTRE, hangingGates, transits } from '../../engine/hd';
 import { useApp } from '../../state/AppState';
 import { C } from '../../theme';
 
@@ -20,21 +20,12 @@ export default function Today() {
   const { row: rowDir } = useDir();
   const now = useMemo(() => new Date(), []);
   const chart = me ? chartOf(me) : null;
-  const sky = useMemo(() => transits(now), [now]);
   if (!me || !chart) return null;
 
   const hour = now.getHours();
   const hello = hour < 12 ? t.goodMorning : hour < 18 ? t.goodAfternoon : t.goodEvening;
   const list = PRACTICES[lang][chart.type];
   const p = list[dayOfYear(now) % list.length];
-  const sun = sky.find((a) => a.planet === 'Sun')!;
-  const moon = sky.find((a) => a.planet === 'Moon')!;
-  const earth = sky.find((a) => a.planet === 'Earth')!;
-  const earthGate = L.gate(earth.gate);
-  const sunGate = L.gate(sun.gate);
-  const moonGate = L.gate(moon.gate);
-  const centre = GATE_CENTRE[sun.gate];
-  const completes = hangingGates(chart).filter((h) => h.other === sun.gate);
   const dateStr = now.toLocaleDateString(lang === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
@@ -78,24 +69,7 @@ export default function Today() {
         </Section>
       ) : null}
 
-      <Section label={t.skyTitle} title={t.sunIn(sun.gate, sunGate.name)}>
-        <Txt v="small">{t.skyLead}</Txt>
-        <Txt>{sunGate.text}</Txt>
-        <Txt v="italic" style={{ marginTop: 4 }}>{t.earthIn(earth.gate, earthGate.name)}</Txt>
-        <Txt>{earthGate.text}</Txt>
-        <Card style={{ marginTop: 6 }}>
-          <View style={{ gap: 10 }}>
-            <Txt v="label" color={C.red}>{t.whatMeans}</Txt>
-            {chart.gates.includes(earth.gate) ? <Txt>{t.youCarry}</Txt> : null}
-            {chart.gates.includes(sun.gate) ? <Txt>{t.youCarry}</Txt> : null}
-            {completes.map((h) => (
-              <Txt key={h.key}>{t.completes(L.channel(h.key).name)}</Txt>
-            ))}
-            <Txt>{chart.defined[centre] ? t.definedCentre(L.centre(centre)) : t.openCentre(L.centre(centre))}</Txt>
-          </View>
-        </Card>
-        <Txt v="small" style={{ marginTop: 8 }}>{t.moonIn(moon.gate, moonGate.name)}</Txt>
-      </Section>
+      <SkyToday chart={chart} now={now} />
     </Screen>
   );
 }

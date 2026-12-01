@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { CHANNELS_DEEP } from '../content/channels-deep';
 import { DEEP_UI, LINES_DEEP } from '../content/deep';
 import { GateDetail } from './GateDetail';
+import { PLANETS_DEEP } from '../content/planets-deep';
 import { CENTRES, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
@@ -153,7 +154,8 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
                     <Txt v="medium" style={{ flex: 1 }}>{`${planets[a.planet]?.name ?? a.planet} · ${g?.name}`}</Txt>
                     <Txt v="medium" color={color}>{`${a.gate}.${a.line}`}</Txt>
                   </View>
-                  <Txt v="small">{planets[a.planet]?.text}</Txt>
+                  <Txt v="small">{PLANETS_DEEP[lang][a.planet]?.rules ?? planets[a.planet]?.text}</Txt>
+                  <Txt v="small" color={color}>{PLANETS_DEEP[lang][a.planet]?.[side]}</Txt>
                   <Txt v="small">{`${t.line} ${a.line}, ${lines[String(a.line)]?.name}: ${lines[String(a.line)]?.text}`}</Txt>
                   <GateDetail gate={a.gate} chart={chart} />
                 </Card>
