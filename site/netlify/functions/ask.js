@@ -80,9 +80,13 @@ exports.handler = async (event) => {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 3000, thinking: { type: 'disabled' }, system: system(lang, chart, name), messages: clean }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 3000, system: system(lang, chart, name), messages: clean }),
   });
-  if (!r.ok) return { statusCode: 502, body: JSON.stringify({ error: 'upstream' }) };
+  if (!r.ok) {
+    let detail = '';
+    try { detail = (await r.json())?.error?.message?.slice(0, 200) || ''; } catch {}
+    return { statusCode: 502, body: JSON.stringify({ error: 'upstream', status: r.status, detail }) };
+  }
   const j = await r.json();
   let text = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
   // Plain text for the app: no markdown symbols, no em dashes.
@@ -92,6 +96,6 @@ exports.handler = async (event) => {
     const cut = Math.max(...['. ', '.\n', '? ', '! ', '؟', '!\n', '?\n'].map((p) => text.lastIndexOf(p)));
     if (cut > text.length / 2) text = text.slice(0, cut + 1);
   }
-  if (!text) return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: 'empty', stop: j.stop_reason }) };
+  if (!text) return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: 'empty', stop: j.stop_reason, kinds: (j.content || []).map((c) => c.type) }) };
   return { statusCode: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) };
 };
