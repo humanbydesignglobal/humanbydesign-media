@@ -128,22 +128,11 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
       </>
     );
   } else if (pick?.kind === 'gate') {
-    const g = pick.gate, acts = actsOf(g);
+    const g = pick.gate;
     kicker = `${x.gate} ${g}`;
     title = L.gate(g)?.name ?? String(g);
     body = (
       <>
-        <Txt v="small">{x.sits(L.centre(GATE_CENTRE[g]))}</Txt>
-        {acts.length ? (
-          <View style={{ marginTop: 10, gap: 4 }}>
-            <Txt v="label" color={C.red}>{x.active}</Txt>
-            {acts.map(({ a, side }, i) => (
-              <Txt key={i} v="small" color={side === 'design' ? C.red : C.ink}>
-                {`${planets[a.planet]?.name ?? a.planet} · ${side === 'design' ? x.design : x.personality} · ${x.line} ${a.line}`}
-              </Txt>
-            ))}
-          </View>
-        ) : null}
         <View style={{ marginTop: 12 }}><GateDetail gate={g} chart={chart} /></View>
       </>
     );
@@ -160,7 +149,7 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
         <Para h={x.ask} body={PLANETS_DEEP[lang][a.planet]?.ask} italic />
         <Para h={`${x.line} ${a.line} · ${ln?.name ?? ''}`} body={ln?.text} />
         <Txt v="title" style={{ marginTop: 22, fontSize: 22, lineHeight: 30 }}>{`${x.gate} ${a.gate} · ${L.gate(a.gate)?.name ?? ''}`}</Txt>
-        <GateDetail gate={a.gate} chart={chart} />
+        <GateDetail gate={a.gate} chart={chart} skipActs />
       </>
     );
   } else if (pick?.kind === 'side') {

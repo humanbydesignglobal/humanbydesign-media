@@ -3,7 +3,7 @@
 import { router } from 'expo-router';
 import React, { useMemo } from 'react';
 import { Pressable, View } from 'react-native';
-import { GATE_GUIDE } from '../content/gate-guide';
+import { GATE_GUIDE, gateCentre } from '../content/gate-guide';
 import { analyseGates, transits, type Chart, type CentreId } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
@@ -30,6 +30,8 @@ const X = {
     none: 'Today\'s sky does not complete any channel for you. A good day to notice your own, consistent energy.',
     slow: 'moves slowly, so this lasts for a while',
     more: 'Read the full gate',
+    carry: (who: string) => `You carry this gate yourself (${who}), so this week turns up a theme that is already yours.`,
+    lands: (c: string, def: boolean) => (def ? `For you it lands in your defined ${c}, where you already have steady energy.` : `For you it lands in your open ${c}, so you may feel it more through other people than from yourself.`),
   },
   ar: {
     title: 'بالسما اليوم',
@@ -48,16 +50,19 @@ const X = {
     none: 'سما اليوم ما عم تكمّل ولا channel إلك. نهار حلو لتنتبه لطاقتك الثابتة.',
     slow: 'بيتحرّك ببطء، فهيدا بيطوّل',
     more: 'اقرا الـ gate كامل',
+    carry: (who: string) => `هالـ gate عندك إنت كمان (${who})، فهالجمعة بتعلّي موضوع أصلاً إلك.`,
+    lands: (c: string, def: boolean) => (def ? `عندك بتنزل بالـ ${c} الملوّن، وين عندك طاقة ثابتة أصلاً.` : `عندك بتنزل بالـ ${c} المفتوح، فيمكن تحسّها من الناس أكتر من ما تحسّها من حالك.`),
   },
 };
 
-function Planet({ head, role, g, more }: { head: string; role: string; g: number; more: string }) {
+function Planet({ head, role, g, more, mine }: { head: string; role: string; g: number; more: string; mine: string }) {
   const { lang } = useApp();
   const L = useLabels();
   return (
     <Pressable onPress={() => router.push(`/learn/gate/${g}`)} style={{ gap: 6 }}>
       <Txt v="title" style={{ fontSize: 22, lineHeight: 30 }}>{head}</Txt>
       <Txt v="small" color={C.muted}>{role}</Txt>
+      <Txt v="medium" color={C.red}>{mine}</Txt>
       <Txt>{L.gate(g)?.text}</Txt>
       <Txt v="small">{GATE_GUIDE[g]?.[lang].about}</Txt>
       <Txt v="small" color={C.red}>{more}</Txt>
@@ -81,6 +86,13 @@ export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
   const newCentres = (Object.keys(together.defined) as CentreId[]).filter((k) => together.defined[k] && !chart.defined[k]);
   const lit = sky.filter((a) => FAST.includes(a.planet) && mine.has(a.gate));
   const centres = c.centres as Record<string, { does: string }>;
+  const sideName = (side: 'personality' | 'design') => (side === 'design' ? 'Design' : 'Personality');
+  const mineText = (g: number) => {
+    const acts = [...chart.personality.filter((a) => a.gate === g).map((a) => ({ a, side: 'personality' as const })), ...chart.design.filter((a) => a.gate === g).map((a) => ({ a, side: 'design' as const }))];
+    if (acts.length) return x.carry(acts.map(({ a, side }) => `${pName(a.planet)} ${sideName(side)} ${g}.${a.line}`).join(lang === 'ar' ? '، ' : ', '));
+    const ce = gateCentre(g);
+    return ce ? x.lands(L.centre(ce), !!chart.defined[ce]) : '';
+  };
 
   const skyFor = (gates: number[]) => {
     const ps = sky.filter((a) => gates.includes(a.gate) && !mine.has(a.gate)).map((a) => a.planet);
@@ -92,8 +104,8 @@ export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
     <Section label={x.title}>
       <Txt v="small">{x.lead}</Txt>
       <Card style={{ gap: 18 }}>
-        <Planet head={x.sun(sun.gate, L.gate(sun.gate)?.name ?? '')} role={x.sunRole} g={sun.gate} more={x.more} />
-        <Planet head={x.earth(earth.gate, L.gate(earth.gate)?.name ?? '')} role={x.earthRole} g={earth.gate} more={x.more} />
+        <Planet head={x.sun(sun.gate, L.gate(sun.gate)?.name ?? '')} role={x.sunRole} g={sun.gate} more={x.more} mine={mineText(sun.gate)} />
+        <Planet head={x.earth(earth.gate, L.gate(earth.gate)?.name ?? '')} role={x.earthRole} g={earth.gate} more={x.more} mine={mineText(earth.gate)} />
       </Card>
       <Card style={{ marginTop: 10, gap: 12 }}>
         <Txt v="label" color={C.red}>{x.forYou}</Txt>
@@ -108,7 +120,7 @@ export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
         {!newChannels.length && !lit.length ? <Txt>{x.none}</Txt> : null}
       </Card>
       <Card style={{ marginTop: 10 }}>
-        <Planet head={x.moon(moon.gate, L.gate(moon.gate)?.name ?? '')} role={x.moonRole} g={moon.gate} more={x.more} />
+        <Planet head={x.moon(moon.gate, L.gate(moon.gate)?.name ?? '')} role={x.moonRole} g={moon.gate} more={x.more} mine={mineText(moon.gate)} />
       </Card>
     </Section>
   );
