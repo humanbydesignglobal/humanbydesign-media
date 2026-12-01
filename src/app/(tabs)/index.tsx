@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { IconGear } from '../../components/icons';
 import { useLabels } from '../../components/ChartView';
 import { Lock } from '../../components/Lock';
+import { MorningAsk } from '../../components/MorningCard';
 import { TypeSeal } from '../../components/TypeSeal';
 import { Card, Section, Screen, Txt, useDir } from '../../components/ui';
 import { AUTH_CHECK, PRACTICES } from '../../content/daily';
@@ -46,6 +47,7 @@ export default function Today() {
       </View>
       <Txt v="display" style={{ marginTop: 6 }}>{hello}{lang === 'ar' ? '،' : ','}</Txt>
       <Txt v="hand" style={{ marginTop: 2 }}>{me.name}</Txt>
+      <MorningAsk />
 
       <Section label={t.todayFor}>
         {can.dailyTips ? (

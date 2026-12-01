@@ -41,7 +41,15 @@
           "backgroundColor": "#1C1511"
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false,
+          "color": "#D7261E",
+          "defaultChannel": "morning"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

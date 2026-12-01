@@ -1,0 +1,26 @@
+PURPOSE AND AUDIENCE
+Human by Design helps people understand themselves through Human Design, a self-reflection system that maps how a person's energy works from their birth date, exact birth time and birth place. It is for curious adults who want practical, plain-language guidance on how they work, decide, rest and relate. The problem it solves: Human Design charts are full of jargon and are usually read once and forgotten. The app explains each part of the user's own chart in plain words and turns it into a short daily practice. It is for self-reflection only: no medical, psychological or financial advice, and no predictions.
+
+HOW TO USE (no account, no login)
+1. Open the app, tap Make my chart, enter any first name, birth date, birth time and birth place (example: Maya, 14/03/1992, 09:30, Beirut). Data stays on the device.
+2. Today tab: a daily practice for the user's type, an authority check-in and the sky.
+3. My chart tab: the bodygraph and the full reading (type, strategy, authority, profile, centres, channels, gates).
+4. My people tab: add another person with their birth details to see their design and how the two meet.
+5. Ask tab: one free question about your design, answered by AI; unlimited with Gold.
+6. Learn tab: lessons and a library.
+7. Paid content: tap any locked item, or Settings (gear icon on Today) > See plans, to open the paywall. Silver and Gold are auto-renewable subscriptions (monthly or yearly) with a free first week. My Chart (one-time, non-consumable) unlocks the full reading; My People (consumable) adds one person. Restore purchases is on the paywall.
+The app has no account creation, no login and no user-generated content shared with other users.
+
+EXTERNAL SERVICES
+- Apple In-App Purchase, with RevenueCat to check subscription status.
+- Anthropic Claude API for the Ask feature, called through our own server (humanbydesign.global, Netlify Functions). Only the question, the first name and a summary of the chart are sent. Nothing is stored.
+- Open-Meteo geocoding API to find birth places and their time zones.
+- All chart calculations run on the device.
+
+REGIONS
+The app works the same in every region where it is available. The language (English or Arabic) is the user's choice. At launch it is not offered in China mainland or the EU.
+
+REGULATION
+Not a regulated industry. All texts are our own. Human Design terms are the standard terms of the system created by Ra Uru Hu.
+
+A screen recording on a physical iPhone is attached.

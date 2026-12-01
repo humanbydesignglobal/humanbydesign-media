@@ -8,6 +8,7 @@ import { chart, localToUtc, parseBirth, type Chart } from '../engine/hd';
 import { STRINGS, type Lang, type Strings } from '../i18n/strings';
 import { access, NO_ENTITLEMENTS, PRODUCTS, type Entitlements, type ProductKey } from '../billing/plans';
 import { buy, initStore, restore, type BuyResult } from '../billing/store';
+import { scheduleMornings } from '../notify/morning';
 import EN from '../content/en.json';
 import AR from '../content/ar.json';
 
@@ -44,6 +45,9 @@ interface Ctx {
   noteAiUsed: () => void;
   learned: string[];
   markLearned: (id: string) => void;
+  /** Morning message: null until they've been asked. */
+  morning: boolean | null;
+  setMorning: (on: boolean) => void;
 }
 
 const KEY = 'hbd.v1';
@@ -72,6 +76,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [startedAt, setStartedAt] = useState<number>(openedAt);
   const [aiUsed, setAiUsed] = useState(0);
   const [learned, setLearned] = useState<string[]>([]);
+  const [morning, setMorning] = useState<boolean | null>(null);
   const [storeEnt, setStoreEnt] = useState<Entitlements>(NO_ENTITLEMENTS);
   // Development preview only: purchases made while the store isn't connected.
   const [previewEnt, setPreviewEnt] = useState<Entitlements>(NO_ENTITLEMENTS);
@@ -89,6 +94,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         if (s.startedAt) setStartedAt(s.startedAt);
         if (s.aiUsed) setAiUsed(s.aiUsed);
         if (Array.isArray(s.learned)) setLearned(s.learned);
+        if (typeof s.morning === 'boolean') setMorning(s.morning);
         if (__DEV__ && s.previewEnt) setPreviewEnt(s.previewEnt);
       })
       .catch(() => {})
@@ -97,8 +103,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!ready) return;
-    AsyncStorage.setItem(KEY, JSON.stringify({ v: 1, lang, me, people, startedAt, aiUsed, learned, previewEnt: __DEV__ ? previewEnt : undefined })).catch(() => {});
-  }, [ready, lang, me, people, startedAt, aiUsed, learned, previewEnt]);
+    AsyncStorage.setItem(KEY, JSON.stringify({ v: 1, lang, me, people, startedAt, aiUsed, learned, morning, previewEnt: __DEV__ ? previewEnt : undefined })).catch(() => {});
+  }, [ready, lang, me, people, startedAt, aiUsed, learned, morning, previewEnt]);
+
+  // Re-plan the next month of morning messages whenever the app opens or the person, language or setting changes.
+  useEffect(() => {
+    if (!ready || !me || morning === null) return;
+    let c: Chart;
+    try { c = computeChart(me); } catch { return; }
+    scheduleMornings({ on: morning, lang, name: me.name, type: c.type, authority: c.authority });
+  }, [ready, me, lang, morning]);
 
   const saveMe = useCallback((p: Omit<Profile, 'id' | 'createdAt'>) => {
     setMe((old) => ({ ...p, id: old?.id ?? uid(), createdAt: old?.createdAt ?? Date.now() }));
@@ -142,7 +156,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const value: Ctx = {
     ready, lang, rtl: lang === 'ar', t: STRINGS[lang], c: (lang === 'ar' ? AR : EN) as Content,
     setLang: setLangState, me, people, saveMe, addPerson, removePerson, chartOf: computeChart,
-    ent, can, purchase, restorePurchases, aiUsed, noteAiUsed, learned, markLearned,
+    ent, can, purchase, restorePurchases, aiUsed, noteAiUsed, learned, markLearned, morning, setMorning,
   };
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
