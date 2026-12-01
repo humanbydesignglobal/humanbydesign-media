@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { CHANNELS_DEEP } from '../content/channels-deep';
 import { DEEP_UI, LINES_DEEP } from '../content/deep';
 import { GateDetail } from './GateDetail';
+import { ProfileMore } from './ProfileMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
 import { CENTRES, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
@@ -77,6 +78,7 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
       {/* 3. Profile */}
       <Section label={D.chapterProfile} title={chart.profile}>
         <Txt>{(c.profiles as Record<string, string>)[chart.profile]}</Txt>
+        <ProfileMore id={chart.profile} />
         {([[p1, D.conscious, 'conscious'], [p2, D.unconscious, 'unconscious']] as const).map(([n, label, side]) => (
           <Card key={side} style={{ marginTop: 12 }}>
             <Txt v="label" color={side === 'conscious' ? C.ink : C.red}>{`${label} · ${t.line} ${n} · ${lines[n]?.name}`}</Txt>

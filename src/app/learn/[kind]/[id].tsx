@@ -7,9 +7,10 @@ import { Listen } from '../../../components/Listen';
 import { TypeSeal } from '../../../components/TypeSeal';
 import { Button, Card, Pill, Screen, Section, Txt, useDir } from '../../../components/ui';
 import { CHANNELS_DEEP } from '../../../content/channels-deep';
-import { DEEP_UI } from '../../../content/deep';
+import { DEEP_UI, LINES_DEEP } from '../../../content/deep';
 import { CENTRE_LABELS, TYPE_LABELS, WITH_TYPE } from '../../../content/extra';
 import { GateDetail } from '../../../components/GateDetail';
+import { ProfileMore } from '../../../components/ProfileMore';
 import { LESSONS } from '../../../content/lessons';
 import type { Kind } from '../../../content/library';
 import { GATE_CENTRE, type AuthorityId, type CentreId, type TypeId } from '../../../engine/hd';
@@ -139,7 +140,7 @@ function CentreView({ id }: { id: CentreId }) {
 }
 
 function ProfileView({ id }: { id: string }) {
-  const { t, c } = useApp();
+  const { t, c, lang } = useApp();
   const mine = useMine();
   const lines = c.lines as Record<string, { name: string; text: string }>;
   const [a, b] = id.split('/');
@@ -148,11 +149,15 @@ function ProfileView({ id }: { id: string }) {
       <Txt v="display" style={{ fontSize: 44 }}>{id}</Txt>
       <YoursPill show={mine?.profile === id} />
       <Txt>{(c.profiles as Record<string, string>)[id]}</Txt>
+      <ProfileMore id={id} />
       <Section label={t.linesL}>
-        {[a, b].map((n) => (
-          <Card key={n}>
-            <Txt v="medium">{`${t.line} ${n} · ${lines[n]?.name}`}</Txt>
-            <Txt>{lines[n]?.text}</Txt>
+        {([[a, 'conscious'], [b, 'unconscious']] as const).map(([n, side]) => (
+          <Card key={side} style={{ gap: 6 }}>
+            <Txt v="medium" color={side === 'unconscious' ? C.red : C.ink}>{`${side === 'conscious' ? DEEP_UI[lang].conscious : DEEP_UI[lang].unconscious} · ${t.line} ${n} · ${lines[n]?.name}`}</Txt>
+            <Txt v="italic">{LINES_DEEP[lang][n]?.core}</Txt>
+            <Txt>{LINES_DEEP[lang][n]?.[side]}</Txt>
+            <Txt v="small">{`${DEEP_UI[lang].gift}: ${LINES_DEEP[lang][n]?.gift}`}</Txt>
+            <Txt v="small">{`${DEEP_UI[lang].challenge}: ${LINES_DEEP[lang][n]?.challenge}`}</Txt>
           </Card>
         ))}
       </Section>
