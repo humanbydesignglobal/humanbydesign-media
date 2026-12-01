@@ -1,14 +1,66 @@
-// The deeper profile sections: life angle, work, love, living it well, and one thing to try.
+// A profile, read for THIS person first (Cici, 1 Dec 2026: explain in relevance to the person).
+// If it is their profile: where each number comes from in their chart (Personality Sun and
+// Design Sun, with the gate), how they live each line, their life angle, and how their type and
+// profile work together. Then "About this profile": the general text, work, love, living it, try.
 import React from 'react';
 import { View } from 'react-native';
+import { LINES_DEEP } from '../content/deep';
 import { ANGLE_TEXT, PROFILE_ANGLE, PROFILES_DEEP } from '../content/profiles-deep';
+import type { Chart, TypeId } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
+import { useLabels } from './ChartView';
 import { Txt } from './ui';
 
+const SOCIAL = ['4', '5', '2', '6', '3', '1'];
+
 const X = {
-  en: { angle: 'Your life angle', work: 'Work and purpose', love: 'Love and friendship', live: 'Living it well', try: 'Try this' },
-  ar: { angle: 'زاوية حياتك', work: 'الشغل والهدف', love: 'الحبّ والصداقة', live: 'كيف تعيشه منيح', try: 'جرّب' },
+  en: {
+    yours: 'In your chart', about: 'About this profile',
+    angle: 'Life angle', work: 'Work and purpose', love: 'Love and friendship', live: 'Living it well', try: 'Try this',
+    first: (n: string, g: number, name: string) => `Your first number, ${n}, comes from your Personality (black) Sun in gate ${g}, ${name}. You consciously live your core theme the line ${n} way.`,
+    second: (n: string, g: number, name: string) => `Your second number, ${n}, comes from your Design (red) Sun in gate ${g}, ${name}. Your body lives this theme the line ${n} way, often before you notice it.`,
+    angleYou: (a: string) => `Your life angle: ${a}.`,
+    typeLine: (t: string, n: string, s: string) => `As a ${t} with a line ${n}: ${s}`,
+    what: {
+      Generator: 'the things you respond to',
+      'Manifesting Generator': 'the things you respond to',
+      Projector: 'the invitations you wait for',
+      Manifestor: 'the moves you initiate',
+      Reflector: 'the right places and people',
+    } as Record<TypeId, string>,
+    how: {
+      '1': 'feel right once you have done your research.',
+      '2': 'often come when someone calls out a talent you take for granted.',
+      '3': 'become clear by trying things and seeing what works.',
+      '4': 'often come through people who already know you.',
+      '5': 'often come from strangers who see you as the one who can fix things.',
+      '6': 'change across your three life phases, from trying, to observing, to leading by example.',
+    } as Record<string, string>,
+  },
+  ar: {
+    yours: 'بخريطتك', about: 'عن هالـ profile',
+    angle: 'زاوية الحياة', work: 'الشغل والهدف', love: 'الحبّ والصداقة', live: 'كيف تعيشه منيح', try: 'جرّب',
+    first: (n: string, g: number, name: string) => `الرقم الأوّل عندك، ${n}، جايي من الشمس بالـ Personality (الأسود) بالـ gate ${g}، ${name}. بتعيش موضوعك الأساسي بوعي على طريقة الخط ${n}.`,
+    second: (n: string, g: number, name: string) => `الرقم التاني عندك، ${n}، جايي من الشمس بالـ Design (الأحمر) بالـ gate ${g}، ${name}. جسمك بيعيش هالموضوع على طريقة الخط ${n}، غالباً قبل ما تنتبه.`,
+    angleYou: (a: string) => `زاوية حياتك: ${a}.`,
+    typeLine: (t: string, n: string, s: string) => `كـ ${t} مع خط ${n}: ${s}`,
+    what: {
+      Generator: 'الشغلات اللي بتجاوب عليها',
+      'Manifesting Generator': 'الشغلات اللي بتجاوب عليها',
+      Projector: 'الدعوات اللي بتستنّاها',
+      Manifestor: 'الخطوات اللي بتبلّشها',
+      Reflector: 'المطارح والناس الصح',
+    } as Record<TypeId, string>,
+    how: {
+      '1': 'بتحسّها صح بعد ما تعمل بحثك.',
+      '2': 'غالباً بتجي لما حدا ينادي على موهبة إنت شايفها عادية.',
+      '3': 'بتوضح لما تجرّب وتشوف شو بيمشي.',
+      '4': 'غالباً بتجي عبر ناس بيعرفوك أصلاً.',
+      '5': 'غالباً بتجي من غرب بيشوفوك الشخص اللي بيصلّح الشغلات.',
+      '6': 'بتتغيّر عبر مراحل حياتك التلاتة، من التجربة، للمراقبة، لإنك تكون مثال.',
+    } as Record<string, string>,
+  },
 };
 
 function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean }) {
@@ -21,13 +73,37 @@ function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean
   );
 }
 
-export function ProfileMore({ id }: { id: string }) {
-  const { lang } = useApp();
+export function ProfileMore({ id, chart }: { id: string; chart?: Chart | null }) {
+  const { lang, c } = useApp();
+  const L = useLabels();
   const x = X[lang];
   const d = PROFILES_DEEP[lang][id];
   const angle = PROFILE_ANGLE[id] ? ANGLE_TEXT[lang][PROFILE_ANGLE[id]] : null;
+  const general = (c.profiles as Record<string, string>)[id];
+
+  let personal: React.ReactNode = null;
+  if (chart && chart.profile === id) {
+    const [n1, n2] = id.split('/');
+    const pSun = chart.personality.find((a) => a.planet === 'Sun');
+    const dSun = chart.design.find((a) => a.planet === 'Sun');
+    const social = SOCIAL.find((n) => n === n1 || n === n2) ?? n2;
+    const what = x.what[chart.type];
+    personal = (
+      <View style={{ gap: 10, marginBottom: 18 }}>
+        <Txt v="label" color={C.red}>{x.yours}</Txt>
+        {pSun ? <Txt>{`${x.first(n1, pSun.gate, L.gate(pSun.gate)?.name ?? '')} ${LINES_DEEP[lang][n1]?.conscious ?? ''}`}</Txt> : null}
+        {dSun ? <Txt>{`${x.second(n2, dSun.gate, L.gate(dSun.gate)?.name ?? '')} ${LINES_DEEP[lang][n2]?.unconscious ?? ''}`}</Txt> : null}
+        {angle ? <Txt>{x.angleYou(angle.name)}</Txt> : null}
+        <Txt v="medium">{x.typeLine(L.type(chart.type).name, social, `${what.charAt(0).toUpperCase() + what.slice(1)} ${x.how[social]}`)}</Txt>
+      </View>
+    );
+  }
+
   return (
     <View>
+      {personal}
+      {personal ? <Txt v="label" color={C.red}>{x.about}</Txt> : null}
+      {general ? <Txt style={{ marginTop: personal ? 6 : 0 }}>{general}</Txt> : null}
       {angle ? <Block h={`${x.angle}: ${angle.name}`} body={angle.text} /> : null}
       <Block h={x.work} body={d?.work} />
       <Block h={x.love} body={d?.love} />

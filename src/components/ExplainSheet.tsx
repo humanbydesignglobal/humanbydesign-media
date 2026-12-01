@@ -78,30 +78,19 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
   const x = X[lang];
   const planets = c.planets as Record<string, { name: string; text: string }>;
   const lines = c.lines as Record<string, { name: string; text: string }>;
-  const centres = c.centres as Record<string, { does: string; defined: string; open: string; trap?: string; wisdom?: string; question?: string }>;
   const channels = c.channels as Record<string, { name: string; text: string }>;
 
-  const actsOf = (g: number) => [
-    ...chart.personality.filter((a) => a.gate === g).map((a) => ({ a, side: 'personality' as const })),
-    ...chart.design.filter((a) => a.gate === g).map((a) => ({ a, side: 'design' as const })),
-  ];
 
   let kicker = '';
   let title = '';
   let body: React.ReactNode = null;
 
   if (pick?.kind === 'centre') {
-    const k = pick.id, def = !!chart.defined[k], d = centres[k];
+    const k = pick.id;
     kicker = x.centre;
     title = L.centre(k);
     body = (
       <>
-        <Txt v="label" color={def ? C.red : C.muted}>{def ? x.definedHere : x.openHere}</Txt>
-        <Para h={x.whatItDoes} body={d?.does} />
-        <Para body={def ? d?.defined : d?.open} />
-        {!def ? <Para h={x.trap} body={d?.trap} /> : null}
-        {!def ? <Para h={x.wise} body={d?.wisdom} /> : null}
-        {!def ? <Para h={x.ask} body={d?.question} italic /> : null}
         <CentreMore id={k} chart={chart} />
       </>
     );
@@ -109,12 +98,11 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
     const key = channels[`${pick.a}-${pick.b}`] ? `${pick.a}-${pick.b}` : `${pick.b}-${pick.a}`;
     const ch = L.channel(key);
     const deep = CHANNELS_DEEP[lang][key];
-    const onA = actsOf(pick.a).length > 0, onB = actsOf(pick.b).length > 0;
     kicker = `${x.channel} \u202A${key}\u202C`;
     title = ch?.name ?? key;
     body = (
       <>
-        <Txt v="label" color={onA && onB ? C.red : C.muted}>{onA && onB ? x.chOn : onA ? x.chHalf(pick.a) : onB ? x.chHalf(pick.b) : x.chOff}</Txt>
+        <ChannelMore id={key} part="personal" chart={chart} />
         <Txt v="small" style={{ marginTop: 6 }}>{`${L.centre(GATE_CENTRE[pick.a])} ↔ ${L.centre(GATE_CENTRE[pick.b])}`}</Txt>
         <Para body={ch?.text} />
         <ChannelMore id={key} part="top" />

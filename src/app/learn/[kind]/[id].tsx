@@ -134,10 +134,9 @@ function CentreView({ id }: { id: CentreId }) {
       <Txt v="display" style={{ fontSize: 38 }}>{CENTRE_LABELS[lang][id]}</Txt>
       {mine ? <View style={{ flexDirection: 'row' }}><Pill text={`${t.yoursL}: ${mine.defined[id] ? t.defined : t.open}`} red /></View> : null}
       <Txt v="italic">{x.does}</Txt>
+      <CentreMore id={id} chart={mine} />
       <Section label={t.definedL}><Txt>{x.defined}</Txt></Section>
       <Section label={t.openL}><Txt>{x.open}</Txt></Section>
-      <Section label={t.questionL}><Txt v="italic">{x.question}</Txt></Section>
-      <CentreMore id={id} chart={mine} />
     </View>
   );
 }
@@ -151,8 +150,7 @@ function ProfileView({ id }: { id: string }) {
     <View style={{ gap: 14 }}>
       <Txt v="display" style={{ fontSize: 44 }}>{id}</Txt>
       <YoursPill show={mine?.profile === id} />
-      <Txt>{(c.profiles as Record<string, string>)[id]}</Txt>
-      <ProfileMore id={id} />
+      <ProfileMore id={id} chart={mine} />
       <Section label={t.linesL}>
         {([[a, 'conscious'], [b, 'unconscious']] as const).map(([n, side]) => (
           <Card key={side} style={{ gap: 6 }}>
@@ -179,6 +177,7 @@ function ChannelView({ id }: { id: string }) {
       <Txt v="label">{id}</Txt>
       <Txt v="display" style={{ fontSize: 38 }}>{ch.name}</Txt>
       <YoursPill show={!!mine?.channels.some((x) => x.key === id)} />
+      <ChannelMore id={id} part="personal" chart={mine} />
       <Txt v="small">{t.connects(CENTRE_LABELS[lang][GATE_CENTRE[a]], CENTRE_LABELS[lang][GATE_CENTRE[b]])}</Txt>
       <Txt>{ch.text}</Txt>
       <ChannelMore id={id} part="top" />

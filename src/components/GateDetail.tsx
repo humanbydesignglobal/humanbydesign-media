@@ -9,7 +9,8 @@ import { Pressable, View } from 'react-native';
 import { GATE_GUIDE, gateCentre, gatePartners } from '../content/gate-guide';
 import { GATES_DEEP } from '../content/gates-deep';
 import { PLANETS_DEEP } from '../content/planets-deep';
-import { CENTRE_GATES, type Activation, type Chart, type TypeId } from '../engine/hd';
+import { TYPE_USE } from '../content/type-use';
+import { CENTRE_GATES, type Activation, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
@@ -30,13 +31,6 @@ const X = {
     full: (p: number, name: string) => `With your gate ${p}, it completes the ${name} channel. This is a defined, consistent part of how you work.`,
     hanging: (p: number, name: string) => `You don't have gate ${p}. When you are with someone who does, or when a transit brings it, the ${name} channel switches on between you. You may feel drawn to people who carry it.`,
     useIt: 'Using it as a',
-    typeHint: {
-      Generator: 'Let this energy respond to what life brings you, and check your gut before you commit it.',
-      'Manifesting Generator': 'Respond first, then let the people around you know before you move fast with it.',
-      Projector: 'Share it where you are recognised and invited. That is where people value it most.',
-      Manifestor: 'Tell the people it affects before you act on it, so it can move freely.',
-      Reflector: 'Notice how it shows up with different people and in different places, and give big decisions about it a full lunar cycle.',
-    } as Record<TypeId, string>,
     notActive: (c: string, def: boolean) => `You don't carry this gate. It sits in your ${c}, which is ${def ? 'defined' : 'open'} in your chart.`,
     partnerYou: (p: number, name: string) => `You do carry gate ${p}, its partner in the ${name} channel. So people who have this gate complete that channel for you, and you may feel a real pull towards them.`,
     meet: 'You meet this energy through other people and the daily transits, so notice who brings it into your life.',
@@ -55,13 +49,6 @@ const X = {
     full: (p: number, name: string) => `مع الـ gate ${p} تبعك، بتكمّل channel الـ ${name}. هيدا جزء ملوّن وثابت من طريقة شغلك.`,
     hanging: (p: number, name: string) => `ما عندك الـ gate ${p}. لما تكون مع حدا عندو ياها، أو لما يجيبها transit، channel الـ ${name} بتشتغل بيناتكن. يمكن تحسّ حالك منجذب لناس حاملينها.`,
     useIt: 'كيف تستعملها كـ',
-    typeHint: {
-      Generator: 'خلّي هالطاقة تجاوب عاللي بتجيبلك ياه الحياة، واسأل بطنك قبل ما تلتزم فيها.',
-      'Manifesting Generator': 'جاوب أوّل، وبعدين خبّر الناس اللي حواليك قبل ما تتحرّك فيها بسرعة.',
-      Projector: 'شاركها وين بيعترفوا فيك وبيعزموك. هونيك الناس بيقدّروها أكتر.',
-      Manifestor: 'خبّر الناس اللي بتأثّر عليهم قبل ما تتصرّف فيها، لحتى تمشي بحرّية.',
-      Reflector: 'انتبه كيف بتبيّن مع ناس مختلفين وبمطارح مختلفة، وعطي القرارات الكبيرة فيها دورة قمر كاملة.',
-    } as Record<TypeId, string>,
     notActive: (c: string, def: boolean) => `ما عندك هالـ gate. موجودة بالـ ${c} عندك، وهوّي ${def ? 'ملوّن' : 'مفتوح'} بخريطتك.`,
     partnerYou: (p: number, name: string) => `بس عندك الـ gate ${p}، شريكتها بـ channel الـ ${name}. يعني الناس اللي عندهم هالـ gate بيكمّلولك هالـ channel، ويمكن تحسّ بجذبة حقيقيّة صوبهم.`,
     meet: 'بتلتقي هالطاقة عبر ناس تانيين وعبر الـ transits اليوميّة، فانتبه مين بيجيبها لحياتك.',
@@ -120,7 +107,7 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs }: { gat
               <Txt color={onChannel ? C.red : undefined}>{has(p.partner) ? x.full(p.partner, `${chName(p.key, p.name)} ‪${p.key}‬`) : x.hanging(p.partner, `${chName(p.key, p.name)} ‪${p.key}‬`)}</Txt>
             </Pressable>
           ))}
-          <Txt>{`${x.useIt} ${L.type(chart.type).name}: ${x.typeHint[chart.type]}`}</Txt>
+          <Txt>{`${x.useIt} ${L.type(chart.type).name}: ${TYPE_USE[lang][chart.type]}`}</Txt>
         </View>
       );
     } else {

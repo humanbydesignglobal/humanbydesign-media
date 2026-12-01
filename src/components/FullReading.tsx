@@ -79,8 +79,7 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
 
       {/* 3. Profile */}
       <Section label={D.chapterProfile} title={chart.profile}>
-        <Txt>{(c.profiles as Record<string, string>)[chart.profile]}</Txt>
-        <ProfileMore id={chart.profile} />
+        <ProfileMore id={chart.profile} chart={chart} />
         {([[p1, D.conscious, 'conscious'], [p2, D.unconscious, 'unconscious']] as const).map(([n, label, side]) => (
           <Card key={side} style={{ marginTop: 12 }}>
             <Txt v="label" color={side === 'conscious' ? C.ink : C.red}>{`${label} · ${t.line} ${n} · ${lines[n]?.name}`}</Txt>
@@ -100,7 +99,6 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
       {/* 5. Centres, personal */}
       <Section label={D.chapterCentres}>
         {CENTRES.map((k) => {
-          const x = c.centres[k];
           const def = !!chart.defined[k];
           return (
             <Card key={k}>
@@ -109,11 +107,6 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
                 <Txt v="medium" style={{ flex: 1 }}>{L.centre(k)}</Txt>
                 <Txt v="small">{def ? t.defined : t.open}</Txt>
               </View>
-              <Txt v="small">{x.does}</Txt>
-              <Para h={def ? D.yourDefined : D.yourOpen} body={def ? x.defined : x.open} />
-              {!def ? <Para h={D.trapL} body={x.trap} /> : null}
-              {!def ? <Para h={D.wiseL} body={x.wisdom} /> : null}
-              {!def ? <Para h={D.askL} body={x.question} italic /> : null}
               <CentreMore id={k} chart={chart} />
             </Card>
           );
@@ -133,6 +126,7 @@ export function FullReading({ chart, unlocked, lockedText, ctaPrice }: { chart: 
                 <Txt v="medium" color={C.red}>{ch.key}</Txt>
               </View>
               <Txt v="small">{`${L.centre(ch.from)} ↔ ${L.centre(ch.to)}${circ ? ' · ' + D.circuit(lang === 'ar' ? CIRCUIT_AR[circ] ?? circ : circ) : ''}`}</Txt>
+              <ChannelMore id={ch.key} part="personal" chart={chart} />
               <Txt>{lc.text}</Txt>
               <ChannelMore id={ch.key} part="top" />
               <Para body={CHANNELS_DEEP[lang][ch.key]?.life} />
