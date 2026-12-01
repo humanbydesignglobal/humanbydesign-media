@@ -6,16 +6,18 @@ import React from 'react';
 import { View } from 'react-native';
 import { CHANNEL_GUIDE, CIRCUIT_TEXT, ENERGY_TEXT, channelEnergy } from '../content/channel-guide';
 import { TYPE_USE } from '../content/type-use';
+import { CHANNELS_DEEP } from '../content/channels-deep';
 import { GATE_CENTRE, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { TAB_LABELS, Tabs } from './Tabs';
 
 const X = {
   en: {
     yours: 'In your chart', about: 'About this channel',
-    what: 'What it is', energy: 'Kind of energy', circuit: 'Circuit', together: 'With other people', try: 'Try this',
+    what: 'What it is', gift: 'Gift', watch: 'Watch for', energy: 'Kind of energy', circuit: 'Circuit', together: 'With other people', try: 'Try this',
     defined: (a: string, b: string) => `This channel is defined in your chart: ${a} and ${b}. It works the same way every day, a consistent part of how you operate.`,
     links: (c1: string, c2: string) => `It connects your ${c1} and ${c2}.`,
     only: (c: string) => `It is the only channel defining your ${c}, so without it that centre would be open.`,
@@ -27,7 +29,7 @@ const X = {
   },
   ar: {
     yours: 'بخريطتك', about: 'عن هالـ channel',
-    what: 'شو هيّي', energy: 'نوع الطاقة', circuit: 'الدايرة', together: 'مع الناس', try: 'جرّب',
+    what: 'شو هيّي', gift: 'الهديّة', watch: 'انتبه لـ', energy: 'نوع الطاقة', circuit: 'الدايرة', together: 'مع الناس', try: 'جرّب',
     defined: (a: string, b: string) => `هالـ channel ملوّنة بخريطتك: ${a} و${b}. بتشتغل بنفس الطريقة كل يوم، جزء ثابت من طريقة شغلك.`,
     links: (c1: string, c2: string) => `بتربط الـ ${c1} والـ ${c2} عندك.`,
     only: (c: string) => `هيّي الـ channel الوحيدة اللي ملوّنة الـ ${c} عندك، فمن دونها كان هالمركز مفتوح.`,
@@ -49,7 +51,7 @@ function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean
   );
 }
 
-export function ChannelMore({ id, part, chart }: { id: string; part?: 'top' | 'bottom' | 'personal'; chart?: Chart | null }) {
+export function ChannelMore({ id, part, chart }: { id: string; part?: 'personal'; chart?: Chart | null }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -58,8 +60,8 @@ export function ChannelMore({ id, part, chart }: { id: string; part?: 'top' | 'b
   const circ = (c.circuitOf as Record<string, string>)[id];
   const planets = c.planets as Record<string, { name: string }>;
 
-  if (part === 'personal') {
-    if (!chart) return null;
+  let personal: React.ReactNode = null;
+  if (chart) {
     const [a, b] = id.split('-').map(Number);
     const who = (gate: number) => [
       ...chart.personality.filter((v) => v.gate === gate).map((v) => `${planets[v.planet]?.name ?? v.planet} Personality ${gate}.${v.line}`),
@@ -69,9 +71,8 @@ export function ChannelMore({ id, part, chart }: { id: string; part?: 'top' | 'b
     const ca = GATE_CENTRE[a], cb = GATE_CENTRE[b];
     const onlyDefines = [ca, cb].filter((ce) => chart.channels.filter((ch) => ch.key !== id && (ch.from === ce || ch.to === ce)).length === 0);
     const openOnes = [ca, cb].filter((ce) => !chart.defined[ce]).map((ce) => L.centre(ce)).join(lang === 'ar' ? ' والـ ' : ' and ');
-    return (
+    personal = (
       <View style={{ gap: 10 }}>
-        <Txt v="label" color={C.red}>{x.yours}</Txt>
         {hasA && hasB ? (
           <>
             <Txt v="medium">{x.defined(x.gate(a, who(a)), x.gate(b, who(b)))}</Txt>
@@ -87,23 +88,39 @@ export function ChannelMore({ id, part, chart }: { id: string; part?: 'top' | 'b
             {openOnes ? <Txt>{x.noneOpen(openOnes)}</Txt> : null}
           </>
         )}
-        <Txt v="label" color={C.red} style={{ marginTop: 14 }}>{x.about}</Txt>
       </View>
     );
   }
+  if (part === 'personal') return <>{personal}</>;
 
-  const top = (
-    <>
-      <Block h={x.what} body={g?.about} />
+  const deep = CHANNELS_DEEP[lang][id];
+  const [a, b] = id.split('-').map(Number);
+  const T = TAB_LABELS[lang];
+  const meaning = (
+    <View>
+      <Txt v="small" color={C.muted}>{`${L.centre(GATE_CENTRE[a])} \u2194 ${L.centre(GATE_CENTRE[b])}`}</Txt>
+      <Txt style={{ marginTop: 6 }}>{L.channel(id)?.text}</Txt>
+      <Txt style={{ marginTop: 8 }}>{g?.about}</Txt>
       <Block h={`${x.energy}: ${e.name}`} body={e.text} />
       {circ ? <Block h={x.circuit} body={CIRCUIT_TEXT[lang][circ]} /> : null}
-    </>
+    </View>
   );
-  const bottom = (
-    <>
+  const life = (
+    <View>
+      <Txt>{deep?.life}</Txt>
+      <Block h={x.gift} body={deep?.gift} />
+      <Block h={x.watch} body={deep?.watch} />
       <Block h={x.together} body={g?.together} />
       <Block h={x.try} body={g?.try} italic />
-    </>
+    </View>
   );
-  return <View>{part === 'top' ? top : part === 'bottom' ? bottom : <>{top}{bottom}</>}</View>;
+  return (
+    <Tabs
+      tabs={[
+        { key: 'you', label: T.you, node: personal },
+        { key: 'meaning', label: T.meaning, node: meaning },
+        { key: 'life', label: T.life, node: life },
+      ]}
+    />
+  );
 }

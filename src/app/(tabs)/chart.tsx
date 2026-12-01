@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import { priceOf } from '../../billing/store';
-import { ChartBody, ChartHeader, GateList } from '../../components/ChartView';
-import { FullReading } from '../../components/FullReading';
+import { ChartBody, ChartHeader } from '../../components/ChartView';
 import { LifeTheme, Segmented, WorkBest, useChartTabs, type ChartTab } from '../../components/Purpose';
 import { Screen } from '../../components/ui';
 import { useApp } from '../../state/AppState';
 
 export default function MyChart() {
-  const { me, chartOf, can } = useApp();
+  const { me, chartOf } = useApp();
   const tabs = useChartTabs();
   const [tab, setTab] = useState<ChartTab>('design');
   if (!me) return null;
@@ -19,8 +17,6 @@ export default function MyChart() {
       {tab === 'design' ? (
         <>
           <ChartBody chart={chart} />
-          <FullReading chart={chart} unlocked={can.fullReading} ctaPrice={priceOf('my_chart')} />
-          <GateList chart={chart} />
         </>
       ) : tab === 'theme' ? (
         <LifeTheme chart={chart} />

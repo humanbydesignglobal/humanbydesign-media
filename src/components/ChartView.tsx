@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { AUTH_LABELS, CENTRE_LABELS, CHANNEL_AR, DEF_LABELS, TYPE_LABELS } from '../content/extra';
-import { CENTRES, type Chart, type CentreId } from '../engine/hd';
+import { type Chart, type CentreId } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C, F } from '../theme';
 import { Bodygraph } from './Bodygraph';
+import { DesignMenu } from './DesignMenu';
 import { ExplainSheet, type Pick } from './ExplainSheet';
 import { TypeSeal } from './TypeSeal';
-import { Card, Pill, Section, Txt, useDir } from './ui';
+import { Pill, Txt, useDir } from './ui';
 
 export function useLabels() {
   const { lang, c } = useApp();
@@ -48,14 +49,10 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
   );
 }
 
-export function ChartBody({ chart }: { chart: Chart }) {
-  const { t, c } = useApp();
-  const L = useLabels();
+export function ChartBody({ chart, who = 'me', name }: { chart: Chart; who?: string; name?: string }) {
+  const { t } = useApp();
   const { row } = useDir();
   const { width } = useWindowDimensions();
-  const T = L.type(chart.type);
-  const profile = (c.profiles as Record<string, string>)[chart.profile];
-  const [openCentre, setOpenCentre] = useState<CentreId | null>(null);
 
   return (
     <View>
@@ -68,76 +65,7 @@ export function ChartBody({ chart }: { chart: Chart }) {
         <Txt v="small" center color={C.muted} style={{ marginTop: 8, paddingHorizontal: 24 }}>{t.tapChart}</Txt>
       </View>
 
-      <Section label={t.strategy} title={T.strategy}>
-        <View style={{ flexDirection: row, gap: 10 }}>
-          <Card style={{ flex: 1 }}>
-            <Txt v="small">{t.signature}</Txt>
-            <Txt v="medium">{T.signature}</Txt>
-          </Card>
-          <Card style={{ flex: 1 }}>
-            <Txt v="small">{t.notSelf}</Txt>
-            <Txt v="medium">{T.notSelf}</Txt>
-          </Card>
-        </View>
-        <Card dark>
-          <Txt v="hand" color={C.redDark}>{t.experiment}</Txt>
-          <Txt color={C.cream}>{c.types[chart.type].experiment}</Txt>
-        </Card>
-      </Section>
-
-      <Section label={t.authority} title={L.auth(chart.authority)}>
-        <Txt>{c.authorities[chart.authority].summary}</Txt>
-      </Section>
-
-      <Section label={t.profile} title={chart.profile}>
-        {profile ? <Txt>{profile}</Txt> : null}
-      </Section>
-
-      <Section label={t.definition} title={L.def(chart.definition)}>
-        <Txt>{(c.definitions as Record<string, string>)[chart.definition]}</Txt>
-      </Section>
-
-      <Section label={t.centres}>
-        <Txt v="small">{t.centresLead}</Txt>
-        {CENTRES.map((k) => {
-          const isDef = !!chart.defined[k];
-          const x = c.centres[k];
-          const open = openCentre === k;
-          return (
-            <Card key={k} onPress={() => setOpenCentre(open ? null : k)}>
-              <View style={{ flexDirection: row, alignItems: 'center', gap: 12 }}>
-                <View style={{ width: 14, height: 14, borderRadius: 3, borderWidth: 1.5, borderColor: C.ink, backgroundColor: isDef ? C.red : C.white }} />
-                <Txt v="medium" style={{ flex: 1 }}>{L.centre(k)}</Txt>
-                <Txt v="small">{isDef ? t.defined : t.open}</Txt>
-              </View>
-              <Txt v="small">{x.does}</Txt>
-              {open ? (
-                <View style={{ gap: 10, marginTop: 4 }}>
-                  <Txt>{isDef ? x.defined : x.open}</Txt>
-                  <Txt v="label">{t.ask}</Txt>
-                  <Txt v="italic" style={{ fontSize: 20, lineHeight: 30 }}>{x.question}</Txt>
-                </View>
-              ) : null}
-            </Card>
-          );
-        })}
-      </Section>
-
-      <Section label={t.channels}>
-        {chart.channels.length ? <Txt v="small">{t.channelsLead}</Txt> : <Txt>{t.noChannels}</Txt>}
-        {chart.channels.map((ch) => {
-          const x = L.channel(ch.key);
-          return (
-            <Card key={ch.key}>
-              <View style={{ flexDirection: row, alignItems: 'baseline', gap: 10 }}>
-                <Txt v="title" style={{ fontSize: 24, lineHeight: 34, flex: 1 }}>{x.name}</Txt>
-                <Txt v="small">{ch.key}</Txt>
-              </View>
-              <Txt>{x.text}</Txt>
-            </Card>
-          );
-        })}
-      </Section>
+      <DesignMenu chart={chart} who={who} name={name} />
     </View>
   );
 }
@@ -200,29 +128,5 @@ function Legend({ color, text }: { color: string; text: string }) {
       <View style={{ width: 18, height: 5, borderRadius: 3, backgroundColor: color }} />
       <Txt v="small" style={{ fontSize: 12 }}>{text}</Txt>
     </View>
-  );
-}
-
-export function GateList({ chart }: { chart: Chart }) {
-  const { t } = useApp();
-  const L = useLabels();
-  const { row } = useDir();
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <Section label={t.gates}>
-      {chart.gates.map((g) => {
-        const x = L.gate(g);
-        const isOpen = open === g;
-        return (
-          <Pressable key={g} onPress={() => setOpen(isOpen ? null : g)} style={{ paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line, gap: 6 }}>
-            <View style={{ flexDirection: row, gap: 12, alignItems: 'baseline' }}>
-              <Txt v="medium" style={{ width: 34 }}>{g}</Txt>
-              <Txt style={{ flex: 1 }}>{x?.name}</Txt>
-            </View>
-            {isOpen ? <Txt v="small">{x?.text}</Txt> : null}
-          </Pressable>
-        );
-      })}
-    </Section>
   );
 }

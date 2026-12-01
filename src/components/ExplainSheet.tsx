@@ -2,12 +2,12 @@
 // Design / Personality columns, and this sheet explains what it means in this chart.
 import React from 'react';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
-import { CHANNELS_DEEP } from '../content/channels-deep';
-import { GATE_CENTRE, type Activation, type CentreId, type Chart } from '../engine/hd';
+import { type Activation, type CentreId, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { GateDetail } from './GateDetail';
+import { TAB_LABELS } from './Tabs';
 import { CentreMore } from './CentreMore';
 import { ChannelMore } from './ChannelMore';
 import { PLANETS_DEEP } from '../content/planets-deep';
@@ -89,57 +89,32 @@ export function ExplainSheet({ chart, pick, onClose }: { chart: Chart; pick: Pic
     const k = pick.id;
     kicker = x.centre;
     title = L.centre(k);
-    body = (
-      <>
-        <CentreMore id={k} chart={chart} />
-      </>
-    );
+    body = <CentreMore key={k} id={k} chart={chart} />;
   } else if (pick?.kind === 'channel') {
     const key = channels[`${pick.a}-${pick.b}`] ? `${pick.a}-${pick.b}` : `${pick.b}-${pick.a}`;
-    const ch = L.channel(key);
-    const deep = CHANNELS_DEEP[lang][key];
     kicker = `${x.channel} \u202A${key}\u202C`;
-    title = ch?.name ?? key;
-    body = (
-      <>
-        <ChannelMore id={key} part="personal" chart={chart} />
-        <Txt v="small" style={{ marginTop: 6 }}>{`${L.centre(GATE_CENTRE[pick.a])} ↔ ${L.centre(GATE_CENTRE[pick.b])}`}</Txt>
-        <Para body={ch?.text} />
-        <ChannelMore id={key} part="top" />
-        <Para h={x.inLife} body={deep?.life} />
-        <Para h={x.gift} body={deep?.gift} />
-        <Para h={x.watch} body={deep?.watch} />
-        <ChannelMore id={key} part="bottom" />
-        {[pick.a, pick.b].map((g) => (
-          <Txt key={g} v="small" style={{ marginTop: 10 }}>{`${x.gate} ${g} · ${L.gate(g)?.name}: ${L.gate(g)?.text}`}</Txt>
-        ))}
-      </>
-    );
+    title = L.channel(key)?.name ?? key;
+    body = <ChannelMore key={key} id={key} chart={chart} />;
   } else if (pick?.kind === 'gate') {
     const g = pick.gate;
     kicker = `${x.gate} ${g}`;
     title = L.gate(g)?.name ?? String(g);
-    body = (
-      <>
-        <View style={{ marginTop: 12 }}><GateDetail gate={g} chart={chart} /></View>
-      </>
-    );
+    body = <GateDetail key={g} gate={g} chart={chart} />;
   } else if (pick?.kind === 'row') {
     const a = pick.act, side = pick.side === 'design' ? x.design : x.personality;
     const p = planets[a.planet], ln = lines[String(a.line)];
     kicker = x.planetIn(p?.name ?? a.planet, side);
     title = `${a.gate}.${a.line} · ${L.gate(a.gate)?.name ?? ''}`;
-    body = (
-      <>
+    const planetTab = (
+      <View>
         <Txt v="small" color={pick.side === 'design' ? C.red : C.ink}>{pick.side === 'design' ? x.designTitle : x.personalityTitle}</Txt>
         <Para h={p?.name} body={PLANETS_DEEP[lang][a.planet]?.rules ?? p?.text} />
         <Para body={PLANETS_DEEP[lang][a.planet]?.[pick.side]} />
-        <Para h={x.ask} body={PLANETS_DEEP[lang][a.planet]?.ask} italic />
         <Para h={`${x.line} ${a.line} · ${ln?.name ?? ''}`} body={ln?.text} />
-        <Txt v="title" style={{ marginTop: 22, fontSize: 22, lineHeight: 30 }}>{`${x.gate} ${a.gate} · ${L.gate(a.gate)?.name ?? ''}`}</Txt>
-        <GateDetail gate={a.gate} chart={chart} skipActs />
-      </>
+        <Para h={x.ask} body={PLANETS_DEEP[lang][a.planet]?.ask} italic />
+      </View>
     );
+    body = <GateDetail key={pick.side + a.planet} gate={a.gate} chart={chart} skipActs lead={{ key: 'planet', label: TAB_LABELS[lang].planet, node: planetTab }} />;
   } else if (pick?.kind === 'side') {
     kicker = pick.side === 'design' ? x.design : x.personality;
     title = pick.side === 'design' ? x.designTitle : x.personalityTitle;

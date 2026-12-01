@@ -2,8 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { BackLink } from '../../components/BackLink';
-import { ChartBody, ChartHeader, GateList, useLabels } from '../../components/ChartView';
-import { FullReading } from '../../components/FullReading';
+import { ChartBody, ChartHeader, useLabels } from '../../components/ChartView';
 import { LifeTheme, Segmented, WorkBest, useChartTabs, type ChartTab } from '../../components/Purpose';
 import { Button, Card, Section, Screen, Txt, useDir } from '../../components/ui';
 import { CONNECTION_TEXT, WITH_TYPE } from '../../content/extra';
@@ -15,7 +14,7 @@ const ORDER: ConnectionKind[] = ['spark', 'shared', 'teach', 'bend'];
 
 export default function Person() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { people, me, t, lang, chartOf, removePerson, can } = useApp();
+  const { people, me, t, lang, chartOf, removePerson } = useApp();
   const L = useLabels();
   const { row } = useDir();
   const [confirm, setConfirm] = useState(false);
@@ -92,9 +91,7 @@ export default function Person() {
           <Segmented value={sub} options={chartTabs} onChange={setSub} />
           {sub === 'design' ? (
             <>
-              <ChartBody chart={chart} />
-              <FullReading chart={chart} unlocked={can.peopleFullReading} lockedText={t.peopleReadingLocked(p.name)} />
-              <GateList chart={chart} />
+              <ChartBody chart={chart} who={p.id} name={p.name} />
             </>
           ) : sub === 'theme' ? (
             <LifeTheme chart={chart} />

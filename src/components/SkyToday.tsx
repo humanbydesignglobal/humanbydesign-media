@@ -8,7 +8,7 @@ import { analyseGates, transits, type Chart, type CentreId } from '../engine/hd'
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
-import { Card, Section, Txt } from './ui';
+import { Button, Card, Section, Txt } from './ui';
 
 const FAST = ['Sun', 'Earth', 'Moon', 'Mercury', 'Venus', 'Mars'];
 
@@ -30,7 +30,10 @@ const X = {
     none: 'Today\'s sky does not complete any channel for you. A good day to notice your own, consistent energy.',
     slow: 'moves slowly, so this lasts for a while',
     more: 'Read the full gate',
-    carry: (who: string) => `You carry this gate yourself (${who}), so this week turns up a theme that is already yours.`,
+    summary: (ch: number, ce: number, lit: number) => [lit ? `${lit} of your own gates are lit up` : '', ch ? `${ch} channel${ch > 1 ? 's' : ''} completed for you` : '', ce ? `${ce} open centre${ce > 1 ? 's' : ''} filled` : ''].filter(Boolean).join(', ') + '.',
+    quiet: 'A quiet sky for you today: a good day to notice your own steady energy.',
+    seeAll: "See today's sky",
+    carry: (who: string, moon?: boolean) => `You carry this gate yourself (${who}), so ${moon ? 'the next few hours turn' : 'this week turns'} up a theme that is already yours.`,
     lands: (c: string, def: boolean) => (def ? `For you it lands in your defined ${c}, where you already have steady energy.` : `For you it lands in your open ${c}, so you may feel it more through other people than from yourself.`),
   },
   ar: {
@@ -50,7 +53,10 @@ const X = {
     none: 'سما اليوم ما عم تكمّل ولا channel إلك. نهار حلو لتنتبه لطاقتك الثابتة.',
     slow: 'بيتحرّك ببطء، فهيدا بيطوّل',
     more: 'اقرا الـ gate كامل',
-    carry: (who: string) => `هالـ gate عندك إنت كمان (${who})، فهالجمعة بتعلّي موضوع أصلاً إلك.`,
+    summary: (ch: number, ce: number, lit: number) => [lit ? `${lit} من الـ gates تبعك مضويين` : '', ch ? `${ch} channel كاملة إلك` : '', ce ? `${ce} مركز مفتوح ملوّن` : ''].filter(Boolean).join('، ') + '.',
+    quiet: 'سما هادية إلك اليوم: نهار حلو لتنتبه لطاقتك الثابتة.',
+    seeAll: 'شوف سما اليوم',
+    carry: (who: string, moon?: boolean) => `هالـ gate عندك إنت كمان (${who})، ف${moon ? 'الكم ساعة الجايين بيعلّوا' : 'هالجمعة بتعلّي'} موضوع أصلاً إلك.`,
     lands: (c: string, def: boolean) => (def ? `عندك بتنزل بالـ ${c} الملوّن، وين عندك طاقة ثابتة أصلاً.` : `عندك بتنزل بالـ ${c} المفتوح، فيمكن تحسّها من الناس أكتر من ما تحسّها من حالك.`),
   },
 };
@@ -70,7 +76,7 @@ function Planet({ head, role, g, more, mine }: { head: string; role: string; g: 
   );
 }
 
-export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
+export function SkyToday({ chart, now, compact }: { chart: Chart; now: Date; compact?: boolean }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -88,8 +94,9 @@ export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
   const centres = c.centres as Record<string, { does: string }>;
   const sideName = (side: 'personality' | 'design') => (side === 'design' ? 'Design' : 'Personality');
   const mineText = (g: number) => {
+    const isMoon = g === moon.gate && g !== sun.gate && g !== earth.gate;
     const acts = [...chart.personality.filter((a) => a.gate === g).map((a) => ({ a, side: 'personality' as const })), ...chart.design.filter((a) => a.gate === g).map((a) => ({ a, side: 'design' as const }))];
-    if (acts.length) return x.carry(acts.map(({ a, side }) => `${pName(a.planet)} ${sideName(side)} ${g}.${a.line}`).join(lang === 'ar' ? '، ' : ', '));
+    if (acts.length) return x.carry(acts.map(({ a, side }) => `${pName(a.planet)} ${sideName(side)} ${g}.${a.line}`).join(lang === 'ar' ? '، ' : ', '), isMoon);
     const ce = gateCentre(g);
     return ce ? x.lands(L.centre(ce), !!chart.defined[ce]) : '';
   };
@@ -99,6 +106,24 @@ export function SkyToday({ chart, now }: { chart: Chart; now: Date }) {
     const names = [...new Set(ps)].map(pName).join(lang === 'ar' ? ' و' : ' and ');
     return ps.every((p) => !FAST.includes(p)) ? `${names} (${x.slow})` : names;
   };
+
+  if (compact) {
+    const rows = [[x.sun, sun.gate], [x.earth, earth.gate], [x.moon, moon.gate]] as const;
+    return (
+      <Section label={x.title}>
+        <Card style={{ gap: 0, paddingVertical: 8 }}>
+          {rows.map(([f, g], i) => (
+            <Pressable key={i} onPress={() => router.push(`/learn/gate/${g}`)} style={{ paddingVertical: 12, gap: 2, borderBottomWidth: i < 2 ? 1 : 0, borderColor: C.line }}>
+              <Txt v="medium">{f(g, L.gate(g)?.name ?? '')}</Txt>
+              <Txt v="small" color={C.muted}>{mineText(g)}</Txt>
+            </Pressable>
+          ))}
+        </Card>
+        <Txt>{newChannels.length || newCentres.length || lit.length ? x.summary(newChannels.length, newCentres.length, lit.length) : x.quiet}</Txt>
+        <Button kind="ghost" title={x.seeAll} onPress={() => router.push('/sky')} />
+      </Section>
+    );
+  }
 
   return (
     <Section label={x.title}>

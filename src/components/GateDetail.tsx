@@ -15,6 +15,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { TAB_LABELS, Tabs, type TabDef } from './Tabs';
 
 type Side = 'personality' | 'design';
 
@@ -67,7 +68,7 @@ function Block({ h, body, italic }: { h: string; body?: string; italic?: boolean
   );
 }
 
-export function GateDetail({ gate, chart, skipLead, onChannel, skipActs }: { gate: number; chart?: Chart | null; skipLead?: boolean; onChannel?: (key: string) => void; skipActs?: boolean }) {
+export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, initial }: { gate: number; chart?: Chart | null; skipLead?: boolean; onChannel?: (key: string) => void; skipActs?: boolean; lead?: TabDef; initial?: string }) {
   const { lang, c } = useApp();
   const L = useLabels();
   const x = X[lang];
@@ -93,7 +94,6 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs }: { gat
       const inCentre = CENTRE_GATES[centre].filter((g) => chart.gates.includes(g)).length;
       personal = (
         <View style={{ gap: 10, marginTop: 4 }}>
-          <Txt v="label" color={C.red}>{x.yours}</Txt>
           {!skipActs && acts.map(({ a, side }) => (
             <View key={side + a.planet} style={{ gap: 4 }}>
               <Txt v="medium" color={side === 'design' ? C.red : C.ink}>{x.act(side, planets[a.planet]?.name ?? a.planet, a.line)}</Txt>
@@ -114,7 +114,6 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs }: { gat
       const carried = partners.filter((p) => has(p.partner));
       personal = (
         <View style={{ gap: 10, marginTop: 4 }}>
-          <Txt v="label" color={C.red}>{x.notYoursH}</Txt>
           <Txt>{x.notActive(L.centre(centre), def)}</Txt>
           {carried.map((p) => (
             <Pressable key={p.key} disabled={!onChannel} onPress={() => onChannel?.(p.key)}>
@@ -127,28 +126,40 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs }: { gat
     }
   }
 
-  return (
+  const T = TAB_LABELS[lang];
+  const meaning = (
     <View>
-      {personal}
-      <View style={{ marginTop: personal ? 18 : 0 }}>
-        {personal ? <Txt v="label" color={C.red}>{x.general}</Txt> : null}
-        {guide ? <Txt v="small" color={C.muted} style={{ marginTop: 4 }}>{`${x.iching}: ${guide.iching[lang]}`}</Txt> : null}
-        {!skipLead ? <Txt style={{ marginTop: 6 }}>{L.gate(gate)?.text}</Txt> : null}
-        <Txt style={{ marginTop: 6 }}>{text?.about}</Txt>
-        <Block h={x.life} body={text?.life} />
-        <Block h={x.gift} body={deep?.gift} />
-        <Block h={x.shadow} body={deep?.shadow} />
-        {!personal ? (
-          <View style={{ gap: 6, marginTop: 12 }}>
-            {partners.map((p) => (
-              <Pressable key={p.key} disabled={!onChannel} onPress={() => onChannel?.(p.key)}>
-                <Txt v="medium" color={onChannel ? C.red : undefined}>{`${chName(p.key, p.name)} ‪${p.key}‬`}</Txt>
-              </Pressable>
-            ))}
-          </View>
-        ) : null}
-        <Block h={x.try} body={text?.try} italic />
-      </View>
+      {guide ? <Txt v="small" color={C.muted}>{`${x.iching}: ${guide.iching[lang]}`}</Txt> : null}
+      {!skipLead ? <Txt style={{ marginTop: 6 }}>{L.gate(gate)?.text}</Txt> : null}
+      <Txt style={{ marginTop: 6 }}>{text?.about}</Txt>
+      {!personal ? (
+        <View style={{ gap: 6, marginTop: 12 }}>
+          {partners.map((p) => (
+            <Pressable key={p.key} disabled={!onChannel} onPress={() => onChannel?.(p.key)}>
+              <Txt v="medium" color={onChannel ? C.red : undefined}>{`${chName(p.key, p.name)} \u202A${p.key}\u202C`}</Txt>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
     </View>
+  );
+  const life = (
+    <View>
+      <Txt>{text?.life}</Txt>
+      <Block h={x.gift} body={deep?.gift} />
+      <Block h={x.shadow} body={deep?.shadow} />
+      <Block h={x.try} body={text?.try} italic />
+    </View>
+  );
+  return (
+    <Tabs
+      initial={initial}
+      tabs={[
+        ...(lead ? [lead] : []),
+        { key: 'you', label: T.you, node: personal },
+        { key: 'meaning', label: T.meaning, node: meaning },
+        { key: 'life', label: T.life, node: life },
+      ]}
+    />
   );
 }

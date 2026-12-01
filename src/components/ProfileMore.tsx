@@ -11,13 +11,14 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { TAB_LABELS, Tabs } from './Tabs';
 
 const SOCIAL = ['4', '5', '2', '6', '3', '1'];
 
 const X = {
   en: {
     yours: 'In your chart', about: 'About this profile',
-    angle: 'Life angle', work: 'Work and purpose', love: 'Love and friendship', live: 'Living it well', try: 'Try this',
+    angle: 'Life angle', conscious: 'Conscious', unconscious: 'Unconscious', line: 'Line', work: 'Work and purpose', love: 'Love and friendship', live: 'Living it well', try: 'Try this',
     first: (n: string, g: number, name: string) => `Your first number, ${n}, comes from your Personality (black) Sun in gate ${g}, ${name}. You consciously live your core theme the line ${n} way.`,
     second: (n: string, g: number, name: string) => `Your second number, ${n}, comes from your Design (red) Sun in gate ${g}, ${name}. Your body lives this theme the line ${n} way, often before you notice it.`,
     angleYou: (a: string) => `Your life angle: ${a}.`,
@@ -40,7 +41,7 @@ const X = {
   },
   ar: {
     yours: 'بخريطتك', about: 'عن هالـ profile',
-    angle: 'زاوية الحياة', work: 'الشغل والهدف', love: 'الحبّ والصداقة', live: 'كيف تعيشه منيح', try: 'جرّب',
+    angle: 'زاوية الحياة', conscious: 'واعي', unconscious: 'لاواعي', line: 'خط', work: 'الشغل والهدف', love: 'الحبّ والصداقة', live: 'كيف تعيشه منيح', try: 'جرّب',
     first: (n: string, g: number, name: string) => `الرقم الأوّل عندك، ${n}، جايي من الشمس بالـ Personality (الأسود) بالـ gate ${g}، ${name}. بتعيش موضوعك الأساسي بوعي على طريقة الخط ${n}.`,
     second: (n: string, g: number, name: string) => `الرقم التاني عندك، ${n}، جايي من الشمس بالـ Design (الأحمر) بالـ gate ${g}، ${name}. جسمك بيعيش هالموضوع على طريقة الخط ${n}، غالباً قبل ما تنتبه.`,
     angleYou: (a: string) => `زاوية حياتك: ${a}.`,
@@ -89,8 +90,7 @@ export function ProfileMore({ id, chart }: { id: string; chart?: Chart | null })
     const social = SOCIAL.find((n) => n === n1 || n === n2) ?? n2;
     const what = x.what[chart.type];
     personal = (
-      <View style={{ gap: 10, marginBottom: 18 }}>
-        <Txt v="label" color={C.red}>{x.yours}</Txt>
+      <View style={{ gap: 10 }}>
         {pSun ? <Txt>{`${x.first(n1, pSun.gate, L.gate(pSun.gate)?.name ?? '')} ${LINES_DEEP[lang][n1]?.conscious ?? ''}`}</Txt> : null}
         {dSun ? <Txt>{`${x.second(n2, dSun.gate, L.gate(dSun.gate)?.name ?? '')} ${LINES_DEEP[lang][n2]?.unconscious ?? ''}`}</Txt> : null}
         {angle ? <Txt>{x.angleYou(angle.name)}</Txt> : null}
@@ -99,16 +99,37 @@ export function ProfileMore({ id, chart }: { id: string; chart?: Chart | null })
     );
   }
 
-  return (
+  const [n1, n2] = id.split('/');
+  const lines = c.lines as Record<string, { name: string }>;
+  const T = TAB_LABELS[lang];
+  const meaning = (
     <View>
-      {personal}
-      {personal ? <Txt v="label" color={C.red}>{x.about}</Txt> : null}
-      {general ? <Txt style={{ marginTop: personal ? 6 : 0 }}>{general}</Txt> : null}
+      {general ? <Txt>{general}</Txt> : null}
       {angle ? <Block h={`${x.angle}: ${angle.name}`} body={angle.text} /> : null}
-      <Block h={x.work} body={d?.work} />
+      {([[n1, 'conscious'], [n2, 'unconscious']] as const).map(([n, side]) => (
+        <View key={side} style={{ gap: 4, marginTop: 12 }}>
+          <Txt v="label" color={side === 'conscious' ? C.ink : C.red}>{`${side === 'conscious' ? x.conscious : x.unconscious} · ${x.line} ${n} · ${lines[n]?.name ?? ''}`}</Txt>
+          <Txt>{`${LINES_DEEP[lang][n]?.core ?? ''} ${LINES_DEEP[lang][n]?.gift ?? ''}`}</Txt>
+        </View>
+      ))}
+    </View>
+  );
+  const life = (
+    <View>
+      <Txt v="label" color={C.red}>{x.work}</Txt>
+      <Txt style={{ marginTop: 4 }}>{d?.work}</Txt>
       <Block h={x.love} body={d?.love} />
       <Block h={x.live} body={d?.live} />
       <Block h={x.try} body={d?.try} italic />
     </View>
+  );
+  return (
+    <Tabs
+      tabs={[
+        { key: 'you', label: T.you, node: personal },
+        { key: 'meaning', label: T.meaning, node: meaning },
+        { key: 'life', label: T.life, node: life },
+      ]}
+    />
   );
 }

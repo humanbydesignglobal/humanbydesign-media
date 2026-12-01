@@ -11,6 +11,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt } from './ui';
+import { TAB_LABELS, Tabs } from './Tabs';
 
 const AUTH_CENTRE: Partial<Record<string, CentreId>> = {
   Emotional: 'SolarPlexus', Sacral: 'Sacral', Splenic: 'Spleen', 'Ego Manifested': 'Heart', 'Ego Projected': 'Heart', 'Self-Projected': 'G',
@@ -77,15 +78,27 @@ export function CentreMore({ id, chart }: { id: CentreId; chart?: Chart | null }
     </>
   );
 
+  const T = TAB_LABELS[lang];
+  const meaning = (
+    <View>
+      <Txt>{base?.does}</Txt>
+      {general}
+    </View>
+  );
   if (!chart) {
     return (
-      <View>
-        <Block h={x.how} body={d.about} />
-        <Txt v="small" color={C.muted} style={{ marginTop: 6 }}>{`${d.kind}. ${d.body} ${x.note}`}</Txt>
-        <Block h={x.feelsDefined} body={d.definedLife} />
-        <Block h={x.feelsOpen} body={d.openLife} />
-        <Block h={x.empty} body={d.emptyLife} />
-      </View>
+      <Tabs
+        tabs={[
+          { key: 'meaning', label: T.meaning, node: meaning },
+          { key: 'life', label: T.life, node: (
+            <View>
+              <Block h={x.feelsDefined} body={d.definedLife} />
+              <Block h={x.feelsOpen} body={d.openLife} />
+              <Block h={x.empty} body={d.emptyLife} />
+            </View>
+          ) },
+        ]}
+      />
     );
   }
 
@@ -97,26 +110,32 @@ export function CentreMore({ id, chart }: { id: CentreId; chart?: Chart | null }
     .map((ch) => `${L.channel(ch.key)?.name ?? ch.name} ‪${ch.key}‬`).join(lang === 'ar' ? '، ' : ', ');
   const isAuth = AUTH_CENTRE[chart.authority] === id;
 
-  return (
-    <View>
-      <View style={{ gap: 10, marginTop: 4 }}>
-        <Txt v="label" color={C.red}>{x.yours}</Txt>
+  const you = (
+      <View style={{ gap: 10 }}>
         <Txt v="medium">{def ? x.defined(name) : myGates.length ? x.open(name) : x.emptyIs(name)}</Txt>
         {def && chans ? <Txt>{x.via(chans)}</Txt> : null}
         {myGates.length ? <Txt>{def ? x.gates(gateList) : x.gatesOpen(gateList)}</Txt> : null}
         {isAuth ? <Txt>{x.authority(L.auth(chart.authority))}</Txt> : null}
         {id === 'Sacral' ? <Txt>{def ? x.sacralYes(L.type(chart.type).name) : x.sacralNo}</Txt> : null}
         <Block h={x.feels} body={def ? d.definedLife : myGates.length ? d.openLife : d.emptyLife} />
-        {!def ? <Block h={x.trap} body={base?.trap} /> : null}
-        {!def ? <Block h={x.wise} body={base?.wisdom} /> : null}
-        {!def ? <Block h={x.ask} body={base?.question} italic /> : null}
-        <Block h={x.try} body={def ? d.tryDefined : d.tryOpen} italic />
       </View>
-      <View style={{ marginTop: 18 }}>
-        <Txt v="label" color={C.red}>{x.about}</Txt>
-        <Txt style={{ marginTop: 6 }}>{base?.does}</Txt>
-        {general}
-      </View>
+  );
+  const inLife = (
+    <View>
+      {!def ? <Txt v="label" color={C.red}>{x.trap}</Txt> : null}
+      {!def ? <Txt style={{ marginTop: 4 }}>{base?.trap}</Txt> : null}
+      {!def ? <Block h={x.wise} body={base?.wisdom} /> : null}
+      {!def ? <Block h={x.ask} body={base?.question} italic /> : null}
+      <Block h={x.try} body={def ? d.tryDefined : d.tryOpen} italic />
     </View>
+  );
+  return (
+    <Tabs
+      tabs={[
+        { key: 'you', label: T.you, node: you },
+        { key: 'life', label: T.life, node: inLife },
+        { key: 'meaning', label: T.meaning, node: meaning },
+      ]}
+    />
   );
 }

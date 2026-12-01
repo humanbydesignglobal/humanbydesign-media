@@ -5,11 +5,10 @@ import { BackLink } from '../../../components/BackLink';
 import { useLabels } from '../../../components/ChartView';
 import { Listen } from '../../../components/Listen';
 import { TypeSeal } from '../../../components/TypeSeal';
-import { Button, Card, Pill, Screen, Section, Txt, useDir } from '../../../components/ui';
-import { CHANNELS_DEEP } from '../../../content/channels-deep';
-import { DEEP_UI, LINES_DEEP } from '../../../content/deep';
+import { Button, Card, Pill, Screen, Txt, useDir } from '../../../components/ui';
 import { CENTRE_LABELS, TYPE_LABELS, WITH_TYPE } from '../../../content/extra';
 import { GateDetail } from '../../../components/GateDetail';
+import { TAB_LABELS, Tabs } from '../../../components/Tabs';
 import { ProfileMore } from '../../../components/ProfileMore';
 import { CentreMore } from '../../../components/CentreMore';
 import { ChannelMore } from '../../../components/ChannelMore';
@@ -97,15 +96,28 @@ function TypeView({ id }: { id: TypeId }) {
         </View>
       </View>
       <YoursPill show={mine?.type === id} />
-      <Txt style={{ marginTop: 16 }}>{x.summary}</Txt>
-      <View style={{ flexDirection: row, gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
-        <Card style={{ flex: 1, minWidth: 140 }}><Txt v="small">{t.strategyL}</Txt><Txt v="medium">{T.strategy}</Txt></Card>
-        <Card style={{ flex: 1, minWidth: 140 }}><Txt v="small">{t.signatureL}</Txt><Txt v="medium">{T.signature}</Txt></Card>
-        <Card style={{ flex: 1, minWidth: 140 }}><Txt v="small">{t.notSelfL}</Txt><Txt v="medium">{T.notSelf}</Txt></Card>
-      </View>
-      <Section label={t.auraL}><Txt>{x.aura}</Txt></Section>
-      <Section label={t.experiment}><Card dark><Txt color={C.cream}>{x.experiment}</Txt></Card></Section>
-      <Section label={t.beingWithL(T.name)}><Txt>{WITH_TYPE[lang][id]}</Txt></Section>
+      <Tabs
+        tabs={[
+          { key: 'o', label: TAB_LABELS[lang].overview, node: (
+            <View style={{ gap: 12 }}>
+              <Txt>{x.summary}</Txt>
+              <View style={{ flexDirection: row, gap: 10, flexWrap: 'wrap' }}>
+                <Card style={{ flex: 1, minWidth: 140 }}><Txt v="small">{t.strategyL}</Txt><Txt v="medium">{T.strategy}</Txt></Card>
+                <Card style={{ flex: 1, minWidth: 140 }}><Txt v="small">{t.signatureL}</Txt><Txt v="medium">{T.signature}</Txt></Card>
+                <Card style={{ flex: 1, minWidth: 140 }}><Txt v="small">{t.notSelfL}</Txt><Txt v="medium">{T.notSelf}</Txt></Card>
+              </View>
+            </View>
+          ) },
+          { key: 'a', label: TAB_LABELS[lang].living, node: (
+            <View style={{ gap: 12 }}>
+              <Txt v="label" color={C.red}>{t.auraL}</Txt>
+              <Txt>{x.aura}</Txt>
+              <Card dark><Txt v="hand" color={C.redDark}>{t.experiment}</Txt><Txt color={C.cream}>{x.experiment}</Txt></Card>
+            </View>
+          ) },
+          { key: 'w', label: TAB_LABELS[lang].others, node: <Txt>{WITH_TYPE[lang][id]}</Txt> },
+        ]}
+      />
     </View>
   );
 }
@@ -126,68 +138,42 @@ function AuthView({ id }: { id: AuthorityId }) {
 }
 
 function CentreView({ id }: { id: CentreId }) {
-  const { t, c, lang } = useApp();
+  const { t, lang } = useApp();
   const mine = useMine();
-  const x = c.centres[id];
   return (
-    <View style={{ gap: 14 }}>
+    <View style={{ gap: 10 }}>
       <Txt v="display" style={{ fontSize: 38 }}>{CENTRE_LABELS[lang][id]}</Txt>
       {mine ? <View style={{ flexDirection: 'row' }}><Pill text={`${t.yoursL}: ${mine.defined[id] ? t.defined : t.open}`} red /></View> : null}
-      <Txt v="italic">{x.does}</Txt>
       <CentreMore id={id} chart={mine} />
-      <Section label={t.definedL}><Txt>{x.defined}</Txt></Section>
-      <Section label={t.openL}><Txt>{x.open}</Txt></Section>
     </View>
   );
 }
 
 function ProfileView({ id }: { id: string }) {
-  const { t, c, lang } = useApp();
   const mine = useMine();
-  const lines = c.lines as Record<string, { name: string; text: string }>;
-  const [a, b] = id.split('/');
   return (
-    <View style={{ gap: 14 }}>
+    <View style={{ gap: 10 }}>
       <Txt v="display" style={{ fontSize: 44 }}>{id}</Txt>
       <YoursPill show={mine?.profile === id} />
       <ProfileMore id={id} chart={mine} />
-      <Section label={t.linesL}>
-        {([[a, 'conscious'], [b, 'unconscious']] as const).map(([n, side]) => (
-          <Card key={side} style={{ gap: 6 }}>
-            <Txt v="medium" color={side === 'unconscious' ? C.red : C.ink}>{`${side === 'conscious' ? DEEP_UI[lang].conscious : DEEP_UI[lang].unconscious} · ${t.line} ${n} · ${lines[n]?.name}`}</Txt>
-            <Txt v="italic">{LINES_DEEP[lang][n]?.core}</Txt>
-            <Txt>{LINES_DEEP[lang][n]?.[side]}</Txt>
-            <Txt v="small">{`${DEEP_UI[lang].gift}: ${LINES_DEEP[lang][n]?.gift}`}</Txt>
-            <Txt v="small">{`${DEEP_UI[lang].challenge}: ${LINES_DEEP[lang][n]?.challenge}`}</Txt>
-          </Card>
-        ))}
-      </Section>
     </View>
   );
 }
 
 function ChannelView({ id }: { id: string }) {
-  const { t, lang } = useApp();
   const L = useLabels();
   const mine = useMine();
   const ch = L.channel(id);
   const [a, b] = id.split('-').map(Number);
   return (
-    <View style={{ gap: 14 }}>
-      <Txt v="label">{id}</Txt>
+    <View style={{ gap: 10 }}>
+      <Txt v="label">{`\u202A${id}\u202C`}</Txt>
       <Txt v="display" style={{ fontSize: 38 }}>{ch.name}</Txt>
       <YoursPill show={!!mine?.channels.some((x) => x.key === id)} />
-      <ChannelMore id={id} part="personal" chart={mine} />
-      <Txt v="small">{t.connects(CENTRE_LABELS[lang][GATE_CENTRE[a]], CENTRE_LABELS[lang][GATE_CENTRE[b]])}</Txt>
-      <Txt>{ch.text}</Txt>
-      <ChannelMore id={id} part="top" />
-      <Txt>{CHANNELS_DEEP[lang][id]?.life}</Txt>
-      <Card><Txt v="label" color={C.red}>{DEEP_UI[lang].gift}</Txt><Txt>{CHANNELS_DEEP[lang][id]?.gift}</Txt></Card>
-      <Card><Txt v="label" color={C.red}>{DEEP_UI[lang].trapL}</Txt><Txt>{CHANNELS_DEEP[lang][id]?.watch}</Txt></Card>
-      <ChannelMore id={id} part="bottom" />
-      <Section>
+      <ChannelMore id={id} chart={mine} />
+      <View style={{ gap: 10, marginTop: 20 }}>
         {[a, b].map((g) => <GateLink key={g} g={g} />)}
-      </Section>
+      </View>
     </View>
   );
 }
@@ -198,13 +184,12 @@ function GateView({ id }: { id: number }) {
   const mine = useMine();
   const x = L.gate(id);
   return (
-    <View style={{ gap: 14 }}>
+    <View style={{ gap: 10 }}>
       <Txt v="label">{`${t.gate} ${id}`}</Txt>
       <Txt v="display" style={{ fontSize: 38 }}>{x?.name}</Txt>
       <YoursPill show={!!mine?.gates.includes(id)} />
       <Txt v="small">{t.inCentre(CENTRE_LABELS[lang][GATE_CENTRE[id]])}</Txt>
-      <Txt>{x?.text}</Txt>
-      <GateDetail gate={id} chart={mine} skipLead onChannel={(k) => go('channel', k)} />
+      <GateDetail gate={id} chart={mine} onChannel={(k) => go('channel', k)} />
     </View>
   );
 }
