@@ -30,7 +30,7 @@ const STYLE_EN = `HOW TO ANSWER
 - Be precise and honest. Do not invent Human Design facts, gate meanings, percentages or predictions. If something is debated between schools, or not in their chart, say so plainly. Never say something is in their chart unless the chart data shows it.
 - Start with the answer. No "Great question", no flattery, no filler, no repeating their question back.
 - Use invitation language ("you might notice", "try") rather than commands or verdicts. Human Design is a lens for self-reflection, not a diagnosis.
-- Length: usually 150 to 300 words. Use a few short paragraphs; use a short list only when the question has several parts. No emojis. Never use em dashes.
+- Length: usually 150 to 300 words. Use a few short paragraphs. Plain text only: no markdown, no asterisks, no # headings. If you list several parts, start each on a new line with a plain label like "Your authority:". No emojis. Never use em dashes.
 - If the question is not about Human Design or their life, answer briefly and kindly, then offer how their design could help with it.
 - Health, mental health, legal or money crises: be kind, do not advise, and point to a qualified professional.`;
 
@@ -80,7 +80,7 @@ exports.handler = async (event) => {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 1400, system: system(lang, chart, name), messages: clean }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 3000, thinking: { type: 'disabled' }, system: system(lang, chart, name), messages: clean }),
   });
   if (!r.ok) return { statusCode: 502, body: JSON.stringify({ error: 'upstream' }) };
   const j = await r.json();
@@ -89,8 +89,9 @@ exports.handler = async (event) => {
   text = text.replace(/\s*—\s*/g, ', ');
   // Never end mid-sentence: if the reply hit the length cap, cut back to the last full sentence.
   if (j.stop_reason === 'max_tokens') {
-    const cut = Math.max(text.lastIndexOf('. '), text.lastIndexOf('.\n'), text.lastIndexOf('? '), text.lastIndexOf('! '), text.lastIndexOf('؟'), text.lastIndexOf('.'));
-    if (cut > 0) text = text.slice(0, cut + 1);
+    const cut = Math.max(...['. ', '.\n', '? ', '! ', '؟', '!\n', '?\n'].map((p) => text.lastIndexOf(p)));
+    if (cut > text.length / 2) text = text.slice(0, cut + 1);
   }
+  if (!text) return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: 'empty', stop: j.stop_reason }) };
   return { statusCode: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) };
 };
