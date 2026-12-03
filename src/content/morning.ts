@@ -172,7 +172,7 @@ export const MORNING_AUTH: Record<Lang, ByAuth> = {
 
 export const MORNING_ALL: Record<Lang, string[]> = {
   en: [
-    'You are not lazy. You are not too much. You might just be living someone else\'s design.',
+    'Notice one moment today where you acted fully like yourself, and how it felt.',
     'Breathe first. You are still you before the day gets loud.',
     'Notice one thing today that is not yours to carry, and put it down.',
     'Your open centres pick up other people\'s energy. Ask: is this feeling mine?',
@@ -184,7 +184,7 @@ export const MORNING_ALL: Record<Lang, string[]> = {
     'Every type is needed. Yours included, exactly as it is.',
   ],
   ar: [
-    'إنت مش كسلان. ومش زيادة عن اللزوم. يمكن بس عم تعيش تصميم حدا غيرك.',
+    'انتبه اليوم للحظة تصرّفت فيها متل حالك عالآخر، وكيف حسّيت.',
     'تنفّس أول. إنت بعدك إنت قبل ما يعلى صوت النهار.',
     'انتبه اليوم لشي واحد مش إلك تحمله، وحطّه عنك.',
     'المراكز المفتوحة عندك بتلقط طاقة غيرك. اسأل: هالشعور إلي؟',

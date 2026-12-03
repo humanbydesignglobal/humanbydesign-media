@@ -3,8 +3,8 @@ export type Lang = 'en' | 'ar';
 const en = {
   brand: 'Human by Design',
   tagline: 'Come home to your own design',
-  welcomeTitle: 'You are not lazy. You are not too much.',
-  welcomeItalic: 'You might just be living someone else’s design.',
+  welcomeTitle: 'You were born with a design.',
+  welcomeItalic: 'This is where you learn to read it.',
   welcomeLead: 'Your chart, read for you. A small thought each day for your design. And the people you love, understood.',
   begin: 'Make my chart',
   chooseLang: 'العربية',
@@ -157,8 +157,8 @@ type Strings = typeof en;
 const ar: Strings = {
   brand: 'Human by Design',
   tagline: 'ارجع عتصميمك إنت',
-  welcomeTitle: 'إنت مش كسلان. ومش "زيادة".',
-  welcomeItalic: 'يمكن بس عم تعيش تصميم حدا غيرك.',
+  welcomeTitle: 'إنت انخلقت مع تصميم.',
+  welcomeItalic: 'وهون بتتعلّم تقراه.',
   welcomeLead: 'خريطتك، مقروءة إلك. فكرة صغيرة كل يوم عحسب تصميمك. والناس يلي بتحبّهن، مفهومين أكتر.',
   begin: 'اعملّي خريطتي',
   chooseLang: 'English',
