@@ -23,7 +23,7 @@ export default function Welcome() {
         <Txt color={C.mutedDark} style={{ marginTop: 8 }}>{t.welcomeLead}</Txt>
       </View>
       <View style={{ gap: 14 }}>
-        <Button kind="light" title={t.begin} onPress={() => router.push('/birth')} />
+        <Button kind="light" title={t.begin} onPress={() => router.push('/signin')} />
         <Txt v="hand" center color={C.redDark}>{t.tagline}</Txt>
       </View>
     </Screen>

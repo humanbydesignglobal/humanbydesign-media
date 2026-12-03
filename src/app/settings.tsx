@@ -4,6 +4,7 @@ import React from 'react';
 import { Image, Linking, Pressable, View } from 'react-native';
 import { BackLink } from '../components/BackLink';
 import { MorningSetting } from '../components/MorningCard';
+import { AccountSection } from '../components/AccountSection';
 import { Button, Card, Divider, Screen, Txt, useDir } from '../components/ui';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
@@ -34,6 +35,8 @@ export default function Settings() {
       </View>
 
       <MorningSetting />
+
+      <AccountSection />
 
       <Txt v="label" style={{ marginTop: 30, marginBottom: 12 }}>{t.plan}</Txt>
       <Card>

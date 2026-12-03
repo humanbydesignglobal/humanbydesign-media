@@ -90,3 +90,25 @@ export async function restore(): Promise<Entitlements | null> {
     return null;
   }
 }
+
+/** Ties purchases to the signed-in account, so they follow the person to a new phone. */
+export async function linkAccount(uid: string): Promise<Entitlements | null> {
+  if (!apiKey) return null;
+  try {
+    if (!configured) { Purchases.configure({ apiKey }); configured = true; }
+    const { customerInfo } = await Purchases.logIn(uid);
+    return toEntitlements(customerInfo);
+  } catch {
+    return null;
+  }
+}
+
+export async function unlinkAccount(): Promise<void> {
+  if (!apiKey || !configured) return;
+  try {
+    if (!(await Purchases.isAnonymous())) await Purchases.logOut();
+  } catch {
+    // already anonymous
+  }
+}
+

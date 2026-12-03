@@ -9,9 +9,12 @@ import { C, F } from '../../theme';
 export const unstable_settings = { initialRouteName: 'index' };
 
 export default function TabsLayout() {
-  const { me, t, rtl } = useApp();
+  const { me, t, rtl, account, accountReady } = useApp();
   const insets = useSafeAreaInsets();
-  if (!me) return <Redirect href="/welcome" />;
+  if (!accountReady) return null;
+  // No account: new people start at the welcome screen; people already using the app sign in.
+  if (!account) return <Redirect href={me ? '/signin' : '/welcome'} />;
+  if (!me) return <Redirect href="/birth" />;
   const screens = [
     { name: 'index', title: t.tToday, Icon: IconToday },
     { name: 'chart', title: t.tChart, Icon: IconChart },

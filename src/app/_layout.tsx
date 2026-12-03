@@ -21,7 +21,7 @@ import { C } from '../theme';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Root() {
-  const { ready } = useApp();
+  const { ready, accountReady } = useApp();
   const [fontsLoaded] = useFonts({
     InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic,
     Inter_300Light, Inter_400Regular, Inter_500Medium,
@@ -29,7 +29,7 @@ function Root() {
     IBMPlexSansArabic_300Light, IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium,
     ArefRuqaa_400Regular, Amiri_400Regular, Amiri_400Regular_Italic,
   });
-  const done = ready && fontsLoaded;
+  const done = ready && accountReady && fontsLoaded;
   useEffect(() => { if (done) SplashScreen.hideAsync().catch(() => {}); }, [done]);
   if (!done) return null;
   return (
@@ -38,6 +38,7 @@ function Root() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="signin" options={{ gestureEnabled: false }} />
         <Stack.Screen name="birth" />
         <Stack.Screen name="add-person" options={{ presentation: 'modal' }} />
         <Stack.Screen name="person/[id]" />
