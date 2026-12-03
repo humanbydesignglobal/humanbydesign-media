@@ -3,7 +3,7 @@
 // it adds the person to the Beehiiv newsletter, so nobody has to be added by hand.
 // Needs BEEHIIV_API_KEY in Netlify's environment variables (pasted by Cici).
 const PUB_ID = process.env.BEEHIIV_PUB_ID || 'pub_c8ad582e-ecf2-4e73-b34d-31d42a6e811e';
-const FORMS = ['signup', 'chart-guide'];
+const FORMS = ['signup', 'chart-guide', 'app-signup'];
 
 exports.handler = async (event) => {
   let payload = {};
@@ -12,6 +12,8 @@ exports.handler = async (event) => {
   const data = payload.data || {};
   const email = String(data.email || '').trim().toLowerCase();
   if (!FORMS.includes(form) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { statusCode: 200, body: '' };
+  // App sign-ups join the newsletter only when they left "Send me Cici's emails" ticked.
+  if (form === 'app-signup' && data.newsletter !== 'yes') return { statusCode: 200, body: '' };
   if (!process.env.BEEHIIV_API_KEY) { console.log('beehiiv: BEEHIIV_API_KEY not set'); return { statusCode: 200, body: '' }; }
 
   try {

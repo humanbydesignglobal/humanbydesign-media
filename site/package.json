@@ -1,0 +1,8 @@
+{
+  "name": "humanbydesign-site",
+  "private": true,
+  "description": "Server functions for humanbydesign.global (Netlify). The site itself is static.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
