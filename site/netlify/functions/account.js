@@ -142,7 +142,8 @@ exports.handler = async (event) => {
     }
 
     if (b.action === 'apple') {
-      const a = await verifyApple(b.identityToken);
+      let a;
+      try { a = await verifyApple(b.identityToken); } catch (e) { console.log('apple token', e.message); return json(400, { error: 'apple' }); }
       let uid = await store.get('apple/' + a.sub);
       if (!uid && a.email && !a.relay) uid = await store.get('email/' + a.email);
       let u = uid ? await store.get('user/' + uid, { type: 'json' }) : null;
