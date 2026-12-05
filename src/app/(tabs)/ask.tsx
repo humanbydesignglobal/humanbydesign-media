@@ -4,6 +4,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Lock } from '../../components/Lock';
 import { Txt, useDir } from '../../components/ui';
+import { GenZ } from '../../components/GenZ';
 import { useApp } from '../../state/AppState';
 import { C, F } from '../../theme';
 
@@ -69,6 +70,7 @@ export default function Ask() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.paper }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView ref={scroll} contentContainerStyle={{ paddingTop: insets.top + 18, paddingHorizontal: 24, paddingBottom: 24, gap: 14, maxWidth: 640, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
         <Txt v="display">{t.askTitle}</Txt>
+        <GenZ k="ask" side="start" rot={-5} />
         <Txt v="small">{t.askLead}</Txt>
         {msgs.length === 0 && left > 0 && ASK_URL ? (
           <View style={{ gap: 10, marginTop: 8 }}>

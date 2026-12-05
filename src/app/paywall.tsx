@@ -5,6 +5,7 @@ import { type ProductKey, type Tier } from '../billing/plans';
 import { hasFreeTrial, previewPurchases, priceOf, storeConnected } from '../billing/store';
 import { BackLink } from '../components/BackLink';
 import { Button, Screen, Txt, useDir } from '../components/ui';
+import { GenZ } from '../components/GenZ';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 
@@ -83,6 +84,7 @@ export default function Paywall() {
       <View style={{ alignItems: 'center', gap: 14, marginTop: 4 }}>
         <Image source={require('../../assets/seal.png')} style={{ width: 64, height: 64 }} />
         <Txt v="display" center color={C.cream} style={{ fontSize: 38 }}>{t.pwTitle}</Txt>
+        <GenZ k="paywall" dark side="center" rot={-4} />
         <Txt center color={C.mutedDark}>{t.pwLead}</Txt>
       </View>
 

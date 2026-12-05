@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { Button, Screen, Txt, useDir } from '../components/ui';
+import { GenZ } from '../components/GenZ';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 
@@ -20,6 +21,7 @@ export default function Welcome() {
         <Txt v="label" color={C.redDark}>{t.brand}</Txt>
         <Txt v="display" color={C.cream}>{t.welcomeTitle}</Txt>
         <Txt v="italic" color={C.cream} style={{ fontSize: 28, lineHeight: lang === 'ar' ? 44 : 32 }}>{t.welcomeItalic}</Txt>
+        <GenZ k="welcome" dark side="end" rot={-5} style={{ marginTop: 6 }} />
         <Txt color={C.mutedDark} style={{ marginTop: 8 }}>{t.welcomeLead}</Txt>
       </View>
       <View style={{ gap: 14 }}>

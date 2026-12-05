@@ -8,6 +8,7 @@ import { MorningAsk } from '../../components/MorningCard';
 import { SkyToday } from '../../components/SkyToday';
 import { TypeSeal } from '../../components/TypeSeal';
 import { Card, Section, Screen, Txt, useDir } from '../../components/ui';
+import { GenZ } from '../../components/GenZ';
 import { AUTH_CHECK, PRACTICES } from '../../content/daily';
 import { useApp } from '../../state/AppState';
 import { C } from '../../theme';
@@ -38,6 +39,7 @@ export default function Today() {
       </View>
       <Txt v="display" style={{ marginTop: 6 }}>{hello}{lang === 'ar' ? '،' : ','}</Txt>
       <Txt v="hand" style={{ marginTop: 2 }}>{me.name}</Txt>
+      <GenZ k="today" side="end" rot={-6} style={{ marginTop: -30 }} />
       <MorningAsk />
 
       <Section label={t.todayFor}>

@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { TypeSeal } from '../../components/TypeSeal';
 import { Card, Field, Screen, Section, Txt, useDir } from '../../components/ui';
+import { GenZ } from '../../components/GenZ';
 import { buildLibrary, type Entry, type Kind } from '../../content/library';
 import { LESSONS } from '../../content/lessons';
 import type { TypeId } from '../../engine/hd';
@@ -31,6 +32,7 @@ export default function Learn() {
   return (
     <Screen>
       <Txt v="display">{t.learnTitle}</Txt>
+      <GenZ k="learn" side="center" rot={-3} />
       <Txt v="small" style={{ marginTop: 8 }}>{t.learnLead}</Txt>
       <View style={{ marginTop: 18 }}>
         <Field placeholder={t.searchPh} value={q} onChangeText={setQ} autoCorrect={false} accessibilityLabel={t.searchPh} />

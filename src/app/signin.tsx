@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, View } from 'react-native';
 import { AccountError, call, type Session } from '../account/api';
 import { Button, Field, Screen, Txt, useDir } from '../components/ui';
+import { GenZ } from '../components/GenZ';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
 
@@ -130,6 +131,7 @@ export default function SignIn() {
       <View style={{ gap: 10, marginTop: 24, marginBottom: 26 }}>
         <Txt v="label" color={C.red}>{x.kicker}</Txt>
         <Txt v="display">{me ? x.newTitle : x.title}</Txt>
+        <GenZ k="signin" side="end" rot={3} />
         <Txt>{me ? x.newLead : x.lead}</Txt>
       </View>
 

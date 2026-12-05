@@ -4,11 +4,14 @@ import { View } from 'react-native';
 import { C } from '../theme';
 import { Button, Card, Txt } from './ui';
 import { useApp } from '../state/AppState';
+import { GenZ } from './GenZ';
 
 /** A gentle locked block that opens the plans screen. */
-export function Lock({ title, text, cta, onPress }: { title?: string; text: string; cta: string; onPress?: () => void }) {
+export function Lock({ title, text, cta, onPress, note }: { title?: string; text: string; cta: string; onPress?: () => void; note?: boolean }) {
+  const { lang } = useApp();
   return (
     <Card dark style={{ gap: 14, paddingVertical: 26 }}>
+      {note ? <GenZ k="lock" dark side="end" rot={-4} size={lang === 'ar' ? 18 : 25} /> : null}
       {title ? <Txt v="hand" color={C.redDark}>{title}</Txt> : null}
       <Txt color={C.cream}>{text}</Txt>
       <View style={{ marginTop: 4 }}>
@@ -40,5 +43,5 @@ export function ReadingLock({ name, kind = 'mine' }: { name?: string; kind?: 'mi
   const { lang } = useApp();
   const x = RL[lang];
   const text = kind === 'other' ? x.other(name ?? '') : x[kind];
-  return <Lock text={text} cta={x.cta} />;
+  return <Lock text={text} cta={x.cta} note />;
 }

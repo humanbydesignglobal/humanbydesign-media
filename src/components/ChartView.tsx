@@ -10,6 +10,7 @@ import { ReadingLock } from './Lock';
 import { ExplainSheet, type Pick } from './ExplainSheet';
 import { TypeSeal } from './TypeSeal';
 import { Pill, Txt, useDir } from './ui';
+import { GenZ } from './GenZ';
 
 export function useLabels() {
   const { lang, c } = useApp();
@@ -39,6 +40,7 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
         <TypeSeal type={chart.type} size={72} />
         <Txt v="display" style={{ flex: 1 }}>{T.name}</Txt>
       </View>
+      {other ? null : <GenZ type={chart.type} side="end" rot={-4} style={{ marginTop: -6 }} />}
       <Txt v="italic" color={C.muted}>{T.gift}</Txt>
       <View style={{ flexDirection: row, flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
         <Pill text={chart.profile} red />

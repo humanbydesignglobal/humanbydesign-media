@@ -5,6 +5,7 @@ import { BackLink } from '../../components/BackLink';
 import { ChartBody, ChartHeader, useLabels } from '../../components/ChartView';
 import { LifeTheme, Segmented, WorkBest, useChartTabs, type ChartTab } from '../../components/Purpose';
 import { Button, Card, Section, Screen, Txt, useDir } from '../../components/ui';
+import { GenZ } from '../../components/GenZ';
 import { CONNECTION_TEXT, WITH_TYPE } from '../../content/extra';
 import { connection, type ConnectionKind } from '../../engine/hd';
 import { useApp } from '../../state/AppState';
@@ -56,6 +57,7 @@ export default function Person() {
         <Section label={t.together} title={t.togetherType(L.type(conn.together.type).name)}>
           <Card dark>
             <Txt v="hand" color={C.redDark}>{t.beingWith(p.name)}</Txt>
+            <GenZ k="person" dark side="end" rot={5} size={lang === 'ar' ? 18 : 25} />
             <Txt color={C.cream}>{WITH_TYPE[lang][chart.type]}</Txt>
           </Card>
           <Txt v="label" style={{ marginTop: 18 }}>{t.howMeet}</Txt>

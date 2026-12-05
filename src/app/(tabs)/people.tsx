@@ -5,6 +5,7 @@ import { priceOf } from '../../billing/store';
 import { useLabels } from '../../components/ChartView';
 import { TypeSeal } from '../../components/TypeSeal';
 import { Button, Card, Screen, Txt, useDir } from '../../components/ui';
+import { GenZ } from '../../components/GenZ';
 import { useApp } from '../../state/AppState';
 import { C } from '../../theme';
 
@@ -22,6 +23,7 @@ export default function People() {
   return (
     <Screen>
       <Txt v="display">{t.peopleTitle}</Txt>
+      <GenZ k="people" side="end" rot={4} />
       <Txt v="small" style={{ marginTop: 8, marginBottom: 24 }}>{t.peopleLead}</Txt>
       <View style={{ gap: 12 }}>
         {people.length === 0 ? (
