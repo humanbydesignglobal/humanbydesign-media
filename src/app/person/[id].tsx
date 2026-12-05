@@ -32,7 +32,7 @@ export default function Person() {
     <Screen>
       <BackLink />
       <View style={{ marginTop: 10 }}>
-        <ChartHeader chart={chart} name={p.name} other />
+        <ChartHeader chart={chart} name={p.name} other who={p.id} />
       </View>
 
       <View style={{ flexDirection: row, marginTop: 24, backgroundColor: C.paper2, borderRadius: 999, padding: 4 }}>

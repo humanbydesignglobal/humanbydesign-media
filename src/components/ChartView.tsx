@@ -5,7 +5,7 @@ import { type Chart, type CentreId } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C, F } from '../theme';
 import { Bodygraph } from './Bodygraph';
-import { DesignMenu } from './DesignMenu';
+import { DesignMenu, openTopic } from './DesignMenu';
 import { ReadingLock } from './Lock';
 import { ExplainSheet, type Pick } from './ExplainSheet';
 import { TypeSeal } from './TypeSeal';
@@ -27,8 +27,8 @@ export function useLabels() {
   };
 }
 
-export function ChartHeader({ chart, name, other }: { chart: Chart; name?: string; other?: boolean }) {
-  const { t, c, lang } = useApp();
+export function ChartHeader({ chart, name, other, who = 'me' }: { chart: Chart; name?: string; other?: boolean; who?: string }) {
+  const { t, c } = useApp();
   const L = useLabels();
   const { row } = useDir();
   const T = L.type(chart.type);
@@ -42,16 +42,15 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
       </View>
       {other ? null : <GenZ type={chart.type} side="end" rot={-4} style={{ marginTop: -6 }} />}
       <Txt v="italic" color={C.muted}>{T.gift}</Txt>
-      <View style={{ gap: 6, marginTop: 4 }}>
+      <View style={{ flexDirection: row, flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
         {([
-          [chart.profile, 'profile', true, -3],
-          [L.auth(chart.authority), 'authority', false, 2],
-          [L.def(chart.definition), 'definition', false, -2],
-        ] as const).map(([txt, term, red, rot]) => (
-          <View key={term} style={{ flexDirection: row, alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          [chart.profile, 'profile', true],
+          [L.auth(chart.authority), 'authority', false],
+          [L.def(chart.definition), 'definition', false],
+        ] as const).map(([txt, topic, red]) => (
+          <Pressable key={topic} onPress={() => openTopic(topic, who)} accessibilityRole="button" hitSlop={6} style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
             <Pill text={txt} red={red} />
-            <GenZ term={term} side="start" rot={rot} size={lang === 'ar' ? 17 : 23} style={{ marginVertical: 0 }} />
-          </View>
+          </Pressable>
         ))}
       </View>
       <Txt style={{ marginTop: 6 }}>{c.types[chart.type].summary}</Txt>
