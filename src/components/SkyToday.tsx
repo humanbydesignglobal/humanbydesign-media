@@ -9,6 +9,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Button, Card, Section, Txt } from './ui';
+import { GenZ } from './GenZ';
 import { ReadingLock } from './Lock';
 
 const FAST = ['Sun', 'Earth', 'Moon', 'Mercury', 'Venus', 'Mars'];
@@ -112,6 +113,7 @@ export function SkyToday({ chart, now, compact, locked }: { chart: Chart; now: D
     const rows = [[x.sun, sun.gate], [x.earth, earth.gate], [x.moon, moon.gate]] as const;
     return (
       <Section label={x.title}>
+        <GenZ term="gates" side="end" rot={-3} size={lang === 'ar' ? 17 : 23} style={{ marginTop: -4, marginBottom: 4 }} />
         <Card style={{ gap: 0, paddingVertical: 8 }}>
           {rows.map(([f, g], i) => (
             <Pressable key={i} onPress={() => router.push(`/learn/gate/${g}`)} style={{ paddingVertical: 12, gap: 2, borderBottomWidth: i < 2 ? 1 : 0, borderColor: C.line }}>

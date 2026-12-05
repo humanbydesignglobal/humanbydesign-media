@@ -9,6 +9,7 @@ import { BackLink } from '../../components/BackLink';
 import { useLabels } from '../../components/ChartView';
 import { openTopic, TOPIC_LABELS, TOPICS, type Topic } from '../../components/DesignMenu';
 import { ExplainSheet, type Pick } from '../../components/ExplainSheet';
+import { GenZ } from '../../components/GenZ';
 import { Lock, ReadingLock } from '../../components/Lock';
 import { ProfileMore } from '../../components/ProfileMore';
 import { TAB_LABELS, Tabs } from '../../components/Tabs';
@@ -170,6 +171,7 @@ export default function Reading() {
       <BackLink />
       <Txt v="label" style={{ marginTop: 10 }}>{`${i + 1}/${TOPICS.length} · ${X[topic]}${who === 'me' ? '' : ` · ${person.name}`}`}</Txt>
       <Txt v="display" style={{ fontSize: 36, lineHeight: lang === 'ar' ? 54 : 40, marginTop: 4 }}>{title}</Txt>
+      <GenZ term={topic} side="end" rot={-4} />
       <View style={{ marginTop: 8 }}>{body}</View>
       <View style={{ flexDirection: row, gap: 10, marginTop: 30 }}>
         {prev ? <View style={{ flex: 1 }}><Button kind="ghost" title={`${X.prev}: ${X[prev]}`} onPress={() => openTopic(prev, who, true)} /></View> : null}

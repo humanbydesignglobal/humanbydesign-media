@@ -5,18 +5,18 @@
 import React from 'react';
 import { Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useApp } from '../state/AppState';
-import { NOTES, TYPE_NOTES, type NoteKey } from '../content/genz';
+import { NOTES, TERM_NOTES, TYPE_NOTES, type NoteKey, type TermKey } from '../content/genz';
 import type { TypeId } from '../engine/hd';
 import { C, F } from '../theme';
 
 type Side = 'start' | 'center' | 'end';
 
-export function GenZ({ k, type, side = 'end', rot = -4, dark, style, size }: {
-  k?: NoteKey; type?: TypeId; side?: Side; rot?: number; dark?: boolean;
+export function GenZ({ k, term, type, side = 'end', rot = -4, dark, style, size }: {
+  k?: NoteKey; term?: TermKey; type?: TypeId; side?: Side; rot?: number; dark?: boolean;
   style?: StyleProp<ViewStyle>; size?: number;
 }) {
   const { lang, rtl } = useApp();
-  const pair = type ? TYPE_NOTES[type] : k ? NOTES[k] : null;
+  const pair = type ? TYPE_NOTES[type] : term ? TERM_NOTES[term] : k ? NOTES[k] : null;
   if (!pair) return null;
   const ar = lang === 'ar';
   const txt = `(${ar ? pair.ar : pair.en})`;

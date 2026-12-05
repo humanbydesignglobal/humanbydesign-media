@@ -28,7 +28,7 @@ export function useLabels() {
 }
 
 export function ChartHeader({ chart, name, other }: { chart: Chart; name?: string; other?: boolean }) {
-  const { t, c } = useApp();
+  const { t, c, lang } = useApp();
   const L = useLabels();
   const { row } = useDir();
   const T = L.type(chart.type);
@@ -42,10 +42,17 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
       </View>
       {other ? null : <GenZ type={chart.type} side="end" rot={-4} style={{ marginTop: -6 }} />}
       <Txt v="italic" color={C.muted}>{T.gift}</Txt>
-      <View style={{ flexDirection: row, flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
-        <Pill text={chart.profile} red />
-        <Pill text={L.auth(chart.authority)} />
-        <Pill text={L.def(chart.definition)} />
+      <View style={{ gap: 6, marginTop: 4 }}>
+        {([
+          [chart.profile, 'profile', true, -3],
+          [L.auth(chart.authority), 'authority', false, 2],
+          [L.def(chart.definition), 'definition', false, -2],
+        ] as const).map(([txt, term, red, rot]) => (
+          <View key={term} style={{ flexDirection: row, alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <Pill text={txt} red={red} />
+            <GenZ term={term} side="start" rot={rot} size={lang === 'ar' ? 17 : 23} style={{ marginVertical: 0 }} />
+          </View>
+        ))}
       </View>
       <Txt style={{ marginTop: 6 }}>{c.types[chart.type].summary}</Txt>
     </View>
@@ -53,7 +60,7 @@ export function ChartHeader({ chart, name, other }: { chart: Chart; name?: strin
 }
 
 export function ChartBody({ chart, who = 'me', name, locked }: { chart: Chart; who?: string; name?: string; locked?: boolean }) {
-  const { t } = useApp();
+  const { t, lang } = useApp();
   const { row } = useDir();
   const { width } = useWindowDimensions();
 
@@ -64,6 +71,10 @@ export function ChartBody({ chart, who = 'me', name, locked }: { chart: Chart; w
         <View style={{ flexDirection: row, gap: 16, marginTop: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Legend color={C.red} text={t.legendDes} />
           <Legend color={C.ink} text={t.legendPer} />
+        </View>
+        <View style={{ alignItems: 'center', marginTop: 2 }}>
+          <GenZ term="design" side="center" rot={-2} size={lang === 'ar' ? 17 : 22} style={{ marginVertical: 0 }} />
+          <GenZ term="personality" side="center" rot={2} size={lang === 'ar' ? 17 : 22} style={{ marginVertical: 0 }} />
         </View>
         <Txt v="small" center color={C.muted} style={{ marginTop: 8, paddingHorizontal: 24 }}>{locked ? t.tapChartFree : t.tapChart}</Txt>
       </View>

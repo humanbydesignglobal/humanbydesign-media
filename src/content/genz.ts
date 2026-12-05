@@ -22,6 +22,26 @@ export const NOTES: Record<NoteKey, Pair> = {
   sky: { en: "today's vibe, decoded", ar: 'مزاج اليوم، مفكوك' },
 };
 
+// Explainers: what each part of the chart means, in a few plain words
+// (Cici, 5 Dec 2026: "add more of the gen z comments to more easily explain,
+// e.g. the authority is how you make decisions, the 2/4 is your personality").
+export type TermKey =
+  | 'type' | 'strategy' | 'authority' | 'profile' | 'definition'
+  | 'centres' | 'channels' | 'gates' | 'design' | 'personality';
+
+export const TERM_NOTES: Record<TermKey, Pair> = {
+  type: { en: 'your energy type', ar: 'نوع طاقتك' },
+  strategy: { en: 'how things flow for you', ar: 'كيف الأمور بتمشي معك' },
+  authority: { en: 'how you make decisions', ar: 'كيف بتاخد قراراتك' },
+  profile: { en: 'your personality, in 2 numbers', ar: 'شخصيتك، برقمين' },
+  definition: { en: 'how your energy connects inside', ar: 'كيف طاقتك موصولة جوّاتك' },
+  centres: { en: '9 energy hubs. coloured = yours', ar: '٩ مراكز. الملوّن إلك' },
+  channels: { en: 'your built-in talents', ar: 'مواهبك يلي خلقت معك' },
+  gates: { en: '64 traits. the planets switch them on', ar: '٦٤ صفة، الكواكب بتشعّلها' },
+  design: { en: 'red = your body, on autopilot', ar: 'الأحمر = جسمك، عالأوتوماتيك' },
+  personality: { en: 'black = the you you know', ar: 'الأسود = إنت يلي بتعرفو' },
+};
+
 export const TYPE_NOTES: Record<TypeId, Pair> = {
   Manifestor: { en: 'main character energy', ar: 'بطل القصة، بلا منازع' },
   Generator: { en: 'your gut is never wrong', ar: 'بطنك ما بيغلط' },
