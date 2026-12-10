@@ -37,8 +37,8 @@ const EN_STYLE = StyleSheet.create({
   small: { fontFamily: F.sans, fontSize: 13.5, lineHeight: 20, color: C.muted },
   medium: { fontFamily: F.sansMedium, fontSize: 16, lineHeight: 23, color: C.ink },
   label: { fontFamily: F.sansMedium, fontSize: 11, letterSpacing: 1.8, textTransform: 'uppercase', color: C.red },
-  title: { fontFamily: F.serif, fontSize: 30, lineHeight: 33, color: C.ink, letterSpacing: -0.3 },
-  display: { fontFamily: F.serif, fontSize: 44, lineHeight: 45, color: C.ink, letterSpacing: -0.6 },
+  title: { fontFamily: F.serif, fontSize: 30, lineHeight: 38, color: C.ink, letterSpacing: -0.3 },
+  display: { fontFamily: F.serif, fontSize: 44, lineHeight: 54, color: C.ink, letterSpacing: -0.6 },
   italic: { fontFamily: F.serifItalic, fontSize: 24, lineHeight: 28, color: C.ink },
   hand: { fontFamily: F.hand, fontSize: 32, lineHeight: 32, color: C.red },
 });
