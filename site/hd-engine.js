@@ -104,5 +104,5 @@
       cross: [pers[0].gate, pers[1].gate, des[0].gate, des[1].gate]
     };
   }
-  root.HD = { chart: chart, localToUtc: localToUtc, GATE_CENTER: GATE_CENTER, CENTER_GATES: CENTER_GATES };
+  root.HD = { chart: chart, activations: activations, CHANNELS: CHANNELS, localToUtc: localToUtc, GATE_CENTER: GATE_CENTER, CENTER_GATES: CENTER_GATES };
 })(typeof window !== 'undefined' ? window : globalThis);

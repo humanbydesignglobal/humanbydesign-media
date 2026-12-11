@@ -3,6 +3,7 @@
   "private": true,
   "description": "Server functions for humanbydesign.global (Netlify). The site itself is static.",
   "dependencies": {
-    "@netlify/blobs": "^11.1.12"
+    "@netlify/blobs": "^11.1.12",
+    "astronomy-engine": "^2.1.19"
   }
 }

@@ -2,7 +2,11 @@
 // on humanbydesign.global. ANTHROPIC_API_KEY lives in Netlify (Cici pastes it; never typed by Claude).
 // Optional: ASK_MODEL to override the model, REVENUECAT_SECRET to verify Gold server-side (recommended).
 const MODEL = process.env.ASK_MODEL || 'claude-sonnet-5-5';
-const hits = new Map(); // simple per-IP cap per warm instance
+const hits = new Map();
+// Today's sky: the same engine as the website and the app's daily screen.
+let HD = null;
+try { globalThis.Astronomy = require('astronomy-engine'); require('../../hd-engine.js'); HD = globalThis.HD; } catch (e) { console.error('engine', e); }
+ // simple per-IP cap per warm instance
 
 // Reference so answers stay accurate to the system (Ra Uru Hu's Human Design).
 const GATES = '1 Self-Expression (G); 2 Direction (G); 3 Ordering (Sacral); 4 Formulization (Ajna); 5 Fixed Rhythms (Sacral); 6 Friction (SolarPlexus); 7 The Role of the Self (G); 8 Contribution (Throat); 9 Focus (Sacral); 10 Behaviour of the Self (G); 11 Ideas (Ajna); 12 Caution (Throat); 13 The Listener (G); 14 Power Skills (Sacral); 15 Extremes (G); 16 Skills (Throat); 17 Opinions (Ajna); 18 Correction (Spleen); 19 Wanting (Root); 20 The Now (Throat); 21 The Hunter (Heart); 22 Openness (SolarPlexus); 23 Assimilation (Throat); 24 Rationalization (Ajna); 25 The Spirit of the Self (G); 26 The Egoist (Heart); 27 Caring (Sacral); 28 The Game Player (Spleen); 29 Saying Yes (Sacral); 30 Feelings (SolarPlexus); 31 Influence (Throat); 32 Continuity (Spleen); 33 Privacy (Throat); 34 Power (Sacral); 35 Change (Throat); 36 Crisis (SolarPlexus); 37 Friendship (SolarPlexus); 38 The Fighter (Root); 39 Provocation (Root); 40 Aloneness (Heart); 41 Contraction (Root); 42 Growth (Sacral); 43 Insight (Ajna); 44 Alertness (Spleen); 45 The Gatherer (Throat); 46 Determination of the Self (G); 47 Realization (Ajna); 48 Depth (Spleen); 49 Principles (SolarPlexus); 50 Values (Spleen); 51 Shock (Heart); 52 Stillness (Root); 53 Beginnings (Root); 54 Ambition (Root); 55 Spirit (SolarPlexus); 56 Stimulation (Throat); 57 Intuitive Clarity (Spleen); 58 Vitality (Root); 59 Sexuality (Sacral); 60 Acceptance (Root); 61 Inner Truth (Head); 62 Details (Throat); 63 Doubt (Head); 64 Confusion (Head)';
@@ -52,7 +56,31 @@ function chartText(chart, name) {
   ].join('\n');
 }
 
-function system(lang, chart, name) {
+function skyText(chart, tz) {
+  let zone = 'Asia/Dubai';
+  try { if (tz) { new Intl.DateTimeFormat('en', { timeZone: String(tz) }); zone = String(tz); } } catch {}
+  const now = new Date();
+  const date = new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(now);
+  const lines = [`Today is ${date} (${zone}).`];
+  if (!HD || !HD.activations) return lines.concat('Today\'s transits could not be calculated; say so briefly and answer from the chart.').join('\n');
+  const sky = HD.activations(now);
+  lines.push('TODAY\'S TRANSITS (planet gate.line, calculated now): ' + sky.map((a) => `${a.planet} ${a.gate}.${a.line} (${HD.GATE_CENTER[a.gate]})`).join(', ') + '.');
+  const mine = new Set();
+  [].concat(chart?.personality || [], chart?.design || []).forEach((x) => { const m = String(x).match(/(\d+)\.\d/); if (m) mine.add(Number(m[1])); });
+  const skyGates = new Set(sky.map((a) => a.gate));
+  if (mine.size) {
+    const made = HD.CHANNELS.filter(([a, b]) => !(mine.has(a) && mine.has(b)) && ((mine.has(a) && skyGates.has(b)) || (mine.has(b) && skyGates.has(a))))
+      .map(([a, b, n]) => `${a}-${b} ${n} (${mine.has(a) ? `your gate ${a} + transit gate ${b}` : `transit gate ${a} + your gate ${b}`})`);
+    const both = HD.CHANNELS.filter(([a, b]) => !mine.has(a) && !mine.has(b) && skyGates.has(a) && skyGates.has(b)).map(([a, b, n]) => `${a}-${b} ${n}`);
+    lines.push('Channels today\'s transits complete with this chart: ' + (made.join('; ') || 'none') + '.');
+    lines.push('Channels the sky makes on its own today (felt by everyone): ' + (both.join('; ') || 'none') + '.');
+    lines.push('Transit gates that land on gates already in this chart: ' + ([...skyGates].filter((g) => mine.has(g)).join(', ') || 'none') + '.');
+  }
+  lines.push('Use this for any question about today, the date, the sky or transits. Never say you cannot see the date or the transits. The Moon moves to a new gate about every 12 hours; the Sun about every 6 days.');
+  return lines.join('\n');
+}
+
+function system(lang, chart, name, tz) {
   return [
     'You are the voice of Human by Design (humanbydesign.global), founded by Cici, a Human Design teacher. You are a clear, knowledgeable teacher: warm, direct and informative. You explain the real mechanics of Human Design in plain words, like a great teacher would to an intelligent adult.',
     STYLE_EN,
@@ -61,6 +89,7 @@ function system(lang, chart, name) {
       : 'LANGUAGE: Reply in clear, warm English.',
     'REFERENCE (use it, do not recite it):' + REFERENCE,
     'THIS PERSON\'S CHART:\n' + chartText(chart, name),
+    'TODAY:\n' + skyText(chart, tz),
   ].join('\n\n');
 }
 
@@ -74,13 +103,13 @@ exports.handler = async (event) => {
   if (hits.get(k) > 60) return { statusCode: 429, body: JSON.stringify({ error: 'limit' }) };
   let body;
   try { body = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400, body: 'bad json' }; }
-  const { lang, chart, name, messages } = body;
+  const { lang, chart, name, messages, tz } = body;
   if (!Array.isArray(messages) || !messages.length) return { statusCode: 400, body: 'no messages' };
   const clean = messages.slice(-10).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content).slice(0, 2000) }));
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 3000, system: system(lang, chart, name), messages: clean }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 3000, system: system(lang, chart, name, tz), messages: clean }),
   });
   if (!r.ok) {
     let detail = '';
@@ -99,3 +128,4 @@ exports.handler = async (event) => {
   if (!text) return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: 'empty', stop: j.stop_reason, kinds: (j.content || []).map((c) => c.type) }) };
   return { statusCode: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) };
 };
+exports._skyText = skyText; // for tests
