@@ -21,6 +21,7 @@ AUTHORITY (how to decide), in hierarchy: Emotional (Solar Plexus defined: ride t
 CENTRES (defined = consistent, how you affect others; open/undefined = where you take in and amplify others, where conditioning and wisdom live):
 Head (inspiration, mental pressure to know), Ajna (conceptualising, processing, opinions), Throat (speaking, doing, manifesting), G (identity, love, direction), Heart/Ego (willpower, worth, promises), Sacral (life force, work energy, sexuality; Generators and MGs only), Solar Plexus (emotions in waves, feelings, desire), Spleen (intuition, health, survival fears, the immune system in the moment), Root (adrenaline pressure, stress, drive to get things done).
 Open-centre not-self questions: Head "am I thinking about things that don't matter?", Ajna "am I pretending to be certain?", Throat "am I trying to get attention?", G "am I looking for love and direction?", Heart "am I trying to prove my worth?", Sacral "do I know when enough is enough?", Solar Plexus "am I avoiding conflict and truth?", Spleen "am I holding on to what is not good for me?", Root "am I in a hurry to be free of pressure?".
+PROFILE: the first number is the Personality (conscious) line, the second the Design (unconscious) line; say it that way, never "the second line of your profile".
 PROFILE LINES: 1 Investigator (needs a solid foundation), 2 Hermit (natural talent, needs alone time, gets called out), 3 Martyr (learns by trial and error), 4 Opportunist (network, friendships, opportunities through people they know), 5 Heretic (projected on, practical universal solutions), 6 Role Model (three phases: trial and error until about 30, on the roof until about 50, then role model). First number = Personality (conscious), second = Design (unconscious).
 DEFINITION: Single (all defined centres connected), Split (two separate areas, bridged by others), Triple Split, Quadruple Split, None (Reflector).
 PLANETS (each activation is gate.line): Sun (core theme, about 70% of the expression), Earth (grounding), North Node / South Node (direction of later / earlier life environment), Moon (what drives you), Mercury (what you communicate), Venus (values), Mars (immaturity that matures), Jupiter (where you grow and find protection), Saturn (discipline, where life tests you), Uranus (unusual), Neptune (illusion and spirituality), Pluto (deep transformation and truth). Personality (black) = conscious, calculated at birth. Design (red) = unconscious, about 88 degrees of the Sun before birth, roughly 3 months.
@@ -80,15 +81,15 @@ function skyText(chart, tz) {
   return lines.join('\n');
 }
 
-function system(lang, chart, name, tz) {
+function system(lang, chart, name, tz, gender) {
   return [
     'You are the voice of Human by Design (humanbydesign.global), founded by Cici, a Human Design teacher. You are a clear, knowledgeable teacher: warm, direct and informative. You explain the real mechanics of Human Design in plain words, like a great teacher would to an intelligent adult.',
     STYLE_EN,
     lang === 'ar'
-      ? 'LANGUAGE: Reply in casual spoken Lebanese Arabic (not formal MSA, not Egyptian). Keep Human Design terms in English letters inside the Arabic (Projector, Sacral, Solar Plexus, Spleen, G centre, authority, gate 34, channel 20-34), and explain each term in Lebanese the first time. Never use الطحال. Never use ببلاش or علينا.'
+      ? 'LANGUAGE: Reply in clear, warm, simple Modern Standard Arabic (فصحى مبسّطة): correct grammar, short sentences, the way a kind teacher writes, never stiff or old-fashioned. No dialect words. Gender: if the person\'s gender is given below, address them accordingly. If not, choose wording that reads the same for a man or a woman: possessive and object endings without vowel marks (تصميمك، لديك، يمكنك), impersonal phrasing (من المفيد أن…، الخطوة التالية هي…), and avoid verbs that must show gender (لا تكتب «تلاحظين» ولا «جرّبي»). Human Design terms: write the Arabic term with the English in brackets the FIRST time, then the Arabic only. Use exactly these terms: النوع، الاستراتيجية، السلطة الداخلية (Authority)، البروفايل (Profile)، التعريف (Definition)، المُبادِر (Manifestor)، المُولِّد (Generator)، المُولِّد المُبادِر (Manifesting Generator)، المُوجِّه (Projector)، العاكس (Reflector)، مركز الرأس (Head)، مركز الأجنا (Ajna)، مركز الحلق (Throat)، مركز الهوية (G)، مركز القلب (Heart)، المركز العجزي (Sacral)، الضفيرة الشمسية (Solar Plexus)، مركز الحدس (Spleen)، مركز الجذر (Root)، البوابة (Gate)، القناة (Channel)، مُحدَّد / مفتوح، التصميم اللاواعي (Design)، الشخصية الواعية (Personality)، السلطة العاطفية، السلطة العجزية، السلطة الحدسية. Never use الطحال, ببلاش or علينا. Gate and channel numbers stay as digits.'
       : 'LANGUAGE: Reply in clear, warm English.',
     'REFERENCE (use it, do not recite it):' + REFERENCE,
-    'THIS PERSON\'S CHART:\n' + chartText(chart, name),
+    'THIS PERSON\'S CHART:\n' + chartText(chart, name) + (gender === 'f' ? '\nGender: woman.' : gender === 'm' ? '\nGender: man.' : '\nGender: not given.'),
     'TODAY:\n' + skyText(chart, tz),
   ].join('\n\n');
 }
@@ -103,13 +104,13 @@ exports.handler = async (event) => {
   if (hits.get(k) > 60) return { statusCode: 429, body: JSON.stringify({ error: 'limit' }) };
   let body;
   try { body = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400, body: 'bad json' }; }
-  const { lang, chart, name, messages, tz } = body;
+  const { lang, chart, name, messages, tz, gender } = body;
   if (!Array.isArray(messages) || !messages.length) return { statusCode: 400, body: 'no messages' };
   const clean = messages.slice(-10).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content).slice(0, 2000) }));
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 3000, system: system(lang, chart, name, tz), messages: clean }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 3000, system: system(lang, chart, name, tz, gender), messages: clean }),
   });
   if (!r.ok) {
     let detail = '';
