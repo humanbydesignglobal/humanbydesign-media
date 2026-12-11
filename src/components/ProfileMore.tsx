@@ -48,11 +48,11 @@ const X = {
     angleYou: (a: string) => `زاوية حياتك: ${a}.`,
     typeLine: (t: string, n: string, s: string) => `بوصفك ${t} مع الخط ${n}: ${s}`,
     what: {
-      Generator: 'الشغلات اللي بتجاوب عليها',
-      'Manifesting Generator': 'الشغلات اللي بتجاوب عليها',
-      Projector: 'الدعوات اللي بتستنّاها',
-      Manifestor: 'الخطوات اللي بتبلّشها',
-      Reflector: 'المطارح والناس الصح',
+      Generator: 'الأشياء التي تستجيب لها',
+      'Manifesting Generator': 'الأشياء التي تستجيب لها',
+      Projector: 'الدعوات التي تنتظرها',
+      Manifestor: 'الخطوات التي تبدؤها',
+      Reflector: 'الأماكن والأشخاص المناسبون',
     } as Record<TypeId, string>,
     how: {
       '1': 'تشعر أنها صحيحة بعد أن تُنهي بحثك.',
