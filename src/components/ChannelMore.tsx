@@ -29,16 +29,16 @@ const X = {
     gate: (g: number, who: string) => `gate ${g} (${who})`,
   },
   ar: {
-    yours: 'بخريطتك', about: 'عن هالـ channel',
-    what: 'شو هيّي', gift: 'الهديّة', watch: 'انتبه لـ', energy: 'نوع الطاقة', circuit: 'الدايرة', together: 'مع الناس', try: 'جرّب',
-    defined: (a: string, b: string) => `هالـ channel ملوّنة بخريطتك: ${a} و${b}. بتشتغل بنفس الطريقة كل يوم، جزء ثابت من طريقة شغلك.`,
-    links: (c1: string, c2: string) => `بتربط الـ ${c1} والـ ${c2} عندك.`,
-    only: (c: string) => `هيّي الـ channel الوحيدة اللي ملوّنة الـ ${c} عندك، فمن دونها كان هالمركز مفتوح.`,
-    hanging: (have: string, miss: number) => `عندك ${have}، بس ما عندك الـ gate ${miss}. هيدي hanging gate: الـ channel بتضوي لما تكون مع حدا عندو الـ gate ${miss}، أو لما يجيبها transit. يمكن تحسّ حالك منجذب لناس حاملينها، ومعهم بتحسّ هالطاقة بثبات.`,
-    none: 'ما عندك ولا gate من هالـ channel. بتلتقيها عبر ناس عندهم ياها.',
-    noneOpen: (list: string) => `حدّهم ممكن تضوي الـ ${list} المفتوح عندك لفترة. استمتع فيها، وتذكّر إنها إلهم.`,
-    use: (t: string) => `كيف تستعملها كـ ${t}:`,
-    gate: (g: number, who: string) => `الـ gate ${g} (${who})`,
+    yours: 'في خريطتك', about: 'عن هذه القناة',
+    what: 'ما هي', gift: 'الهبة', watch: 'انتبه إلى', energy: 'نوع الطاقة', circuit: 'الدائرة', together: 'مع الناس', try: 'جرّب',
+    defined: (a: string, b: string) => `هذه القناة مُحدَّدة في خريطتك: ${a} و${b}. تعمل بالطريقة نفسها كل يوم، جزءًا ثابتًا من طريقتك.`,
+    links: (c1: string, c2: string) => `تصل ${c1} بـ${c2} لديك.`,
+    only: (c: string) => `إنها القناة الوحيدة التي تُحدِّد ${c} لديك، ولولاها لكان هذا المركز مفتوحًا.`,
+    hanging: (have: string, miss: number) => `لديك ${have}، لكن ليست لديك البوابة ${miss}. هذه بوابة معلّقة (Hanging Gate): تضيء القناة حين تكون مع شخص يحمل البوابة ${miss}، أو حين يجلبها عبور كوكبي. قد تجد نفسك منجذبًا إلى من يحملونها، ومعهم تشعر بهذه الطاقة بثبات.`,
+    none: 'لا تملك أيًّا من بوابتي هذه القناة. تلتقيها عبر أشخاص يحملونها.',
+    noneOpen: (list: string) => `بقربهم قد يضيء ${list} المفتوح لديك لفترة. استمتع بذلك، وتذكّر أنها طاقتهم.`,
+    use: (t: string) => `كيف تستعملها بوصفك ${t}:`,
+    gate: (g: number, who: string) => `البوابة ${g} (${who})`,
   },
 };
 
@@ -71,7 +71,7 @@ export function ChannelMore({ id, part, chart, locked, lockName }: { id: string;
     const hasA = chart.gates.includes(a), hasB = chart.gates.includes(b);
     const ca = GATE_CENTRE[a], cb = GATE_CENTRE[b];
     const onlyDefines = [ca, cb].filter((ce) => chart.channels.filter((ch) => ch.key !== id && (ch.from === ce || ch.to === ce)).length === 0);
-    const openOnes = [ca, cb].filter((ce) => !chart.defined[ce]).map((ce) => L.centre(ce)).join(lang === 'ar' ? ' والـ ' : ' and ');
+    const openOnes = [ca, cb].filter((ce) => !chart.defined[ce]).map((ce) => L.centre(ce)).join(lang === 'ar' ? ' و' : ' and ');
     personal = (
       <View style={{ gap: 10 }}>
         {hasA && hasB ? (

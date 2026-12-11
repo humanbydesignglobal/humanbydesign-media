@@ -101,7 +101,7 @@ function LibSection({ label, items }: { label: string; items: Entry[] }) {
       </View>
       {items.length > 5 ? (
         <Pressable onPress={() => setAll(!all)} style={{ paddingVertical: 10 }}>
-          <Txt v="medium" color={C.red}>{all ? (lang === 'ar' ? 'أقل' : 'Show less') : (lang === 'ar' ? `شوف الكل (${items.length})` : `See all ${items.length}`)}</Txt>
+          <Txt v="medium" color={C.red}>{all ? (lang === 'ar' ? 'عرض أقل' : 'Show less') : (lang === 'ar' ? `عرض الكل (${items.length})` : `See all ${items.length}`)}</Txt>
         </Pressable>
       ) : null}
     </Section>
