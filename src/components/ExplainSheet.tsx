@@ -1,5 +1,6 @@
 // Tap anything on the bodygraph (a centre, a channel, a gate) or a row in the
 // Design / Personality columns, and this sheet explains what it means in this chart.
+import { GATE_LINES } from '../content/gate-lines';
 import React from 'react';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { type Activation, type CentreId, type Chart } from '../engine/hd';
@@ -111,7 +112,7 @@ export function ExplainSheet({ chart, pick, onClose, locked, lockName }: { chart
         <Txt v="small" color={pick.side === 'design' ? C.red : C.ink}>{pick.side === 'design' ? x.designTitle : x.personalityTitle}</Txt>
         <Para h={p?.name} body={PLANETS_DEEP[lang][a.planet]?.rules ?? p?.text} />
         <Para body={PLANETS_DEEP[lang][a.planet]?.[pick.side]} />
-        <Para h={`${x.line} ${a.line} · ${ln?.name ?? ''}`} body={ln?.text} />
+        <Para h={`${x.line} ${a.line} · ${ln?.name ?? ''}`} body={GATE_LINES[a.gate]?.[a.line]?.[lang] ?? ln?.text} />
         <Para h={x.ask} body={PLANETS_DEEP[lang][a.planet]?.ask} italic />
       </View>
     );

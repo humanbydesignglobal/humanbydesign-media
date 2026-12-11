@@ -8,6 +8,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 import { GATE_GUIDE, gateCentre, gatePartners } from '../content/gate-guide';
 import { GATES_DEEP } from '../content/gates-deep';
+import { GATE_LINES } from '../content/gate-lines';
 import { PLANETS_DEEP } from '../content/planets-deep';
 import { CENTRE_GATES, type Activation, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
@@ -98,7 +99,7 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, i
             <View key={side + a.planet} style={{ gap: 4 }}>
               <Txt v="medium" color={side === 'design' ? C.red : C.ink}>{x.act(side, planets[a.planet]?.name ?? a.planet, a.line)}</Txt>
               <Txt v="small">{PLANETS_DEEP[lang][a.planet]?.[side]}{a.planet === 'Sun' ? ` ${x.sunCore}` : ''}</Txt>
-              <Txt v="small">{`${x.lineIs(a.line, lines[String(a.line)]?.name ?? '')} ${lines[String(a.line)]?.text ?? ''}`}</Txt>
+              <Txt v="small">{`${x.lineIs(a.line, lines[String(a.line)]?.name ?? '')} ${GATE_LINES[gate]?.[a.line]?.[lang] ?? lines[String(a.line)]?.text ?? ''}`}</Txt>
             </View>
           ))}
           <Txt>{def ? x.inDefined(L.centre(centre)) : x.inOpen(L.centre(centre), inCentre)}</Txt>
