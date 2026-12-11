@@ -76,7 +76,7 @@ function skyText(chart, tz) {
     lines.push('Channels the sky makes on its own today (felt by everyone): ' + (both.join('; ') || 'none') + '.');
     lines.push('Transit gates that land on gates already in this chart: ' + ([...skyGates].filter((g) => mine.has(g)).join(', ') || 'none') + '.');
   }
-  lines.push('Use this for any question about today, the date, the sky or transits. Never say you cannot see the date or the transits. The Moon moves to a new gate about every 12 hours; the Sun about every 6 days.');
+  lines.push('Use this for any question about today, the date, the sky or transits. Never say you cannot see the date or the transits. The Moon moves to a new gate about every 10 hours; the Sun about every 5 to 6 days.');
   return lines.join('\n');
 }
 
