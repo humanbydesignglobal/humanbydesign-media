@@ -73,13 +73,13 @@ export default function Person() {
                 {profileHarmony(mine.profile, chart.profile, lang).map((x, i) => <Txt key={i}>{x}</Txt>)}
               </View>
               {(() => {
-                const inMe = feelThem(mine, chart, lang), inThem = feelThem(chart, mine, lang);
+                const inMe = feelThem(mine, chart, lang), inThem = feelThem(chart, mine, lang, true);
                 const join = (l: string[]) => l.join(lang === 'ar' ? '، و' : ', ').replace(/, ([^,]*)$/, lang === 'ar' ? '$1' : ' and $1');
                 return (
                   <View style={{ gap: 4 }}>
                     <Txt v="label" color={C.red}>{lang === 'ar' ? 'أين تشعران ببعضكما' : 'Where you feel each other'}</Txt>
-                    <Txt>{inMe.length ? (lang === 'ar' ? `بقرب ${p.name} تشعر بـ${join(inMe)}. هذا يعلّمك الكثير، لكنه ليس لك لتحمله.` : `Around ${p.name} you take in ${join(inMe)}. It can teach you a lot, but it is not yours to carry.`) : (lang === 'ar' ? `لا يُحدِّد ${p.name} أي مركز مفتوح لديك، فتبقى نفسك بقربه.` : `${p.name} defines none of your open centres, so you stay very much yourself around them.`)}</Txt>
-                    <Txt>{inThem.length ? (lang === 'ar' ? `ويشعر ${p.name} بقربك بـ${join(inThem)}.` : `${p.name} takes in ${join(inThem)} from you.`) : (lang === 'ar' ? `ولا تُحدِّد أنت أي مركز مفتوح لدى ${p.name}.` : `You define none of ${p.name}'s open centres.`)}</Txt>
+                    <Txt>{inMe.length ? (lang === 'ar' ? `بقرب ${p.name} تشعر ب${join(inMe)}. هذا يعلّمك الكثير، لكنه ليس لك لتحمله.` : `Around ${p.name} you take in ${join(inMe)}. It can teach you a lot, but it is not yours to carry.`) : (lang === 'ar' ? `لا يُحدِّد ${p.name} أي مركز مفتوح لديك، فتبقى نفسك بقربه.` : `${p.name} defines none of your open centres, so you stay very much yourself around them.`)}</Txt>
+                    <Txt>{inThem.length ? (lang === 'ar' ? `ويشعر ${p.name} بقربك ب${join(inThem)}.` : `${p.name} takes in ${join(inThem)} from you.`) : (lang === 'ar' ? `ولا تُحدِّد أنت أي مركز مفتوح لدى ${p.name}.` : `You define none of ${p.name}'s open centres.`)}</Txt>
                   </View>
                 );
               })()}

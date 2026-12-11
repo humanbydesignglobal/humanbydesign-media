@@ -15,10 +15,10 @@ const PAIR: Record<string, [string, string]> = {
   "Manifesting Generator|Manifestor": ["Two initiators. Both need to inform. When you do, you can move mountains; when you don't, you bump into each other.", "اثنان يبادران. كلاكما يحتاج إلى الإعلام. وحين تفعلان، تحرّكان الجبال، وحين لا تفعلان، تصطدمان ببعضكما."],
   "Manifesting Generator|Reflector": ["The Reflector feels the Manifesting Generator's speed intensely. Slow down for the big decisions, and enjoy the Reflector's surprise at your energy.", "يشعر العاكس بسرعة المُولِّد المُبادِر بقوة. تمهّلا في القرارات الكبرى، واستمتعا بدهشة العاكس من طاقتكما."],
   "Projector|Projector": ["Two guides. You see each other clearly and can recognise each other's gifts deeply. You both need rest, so protect it together rather than pushing each other.", "مُوجِّهان. تريان بعضكما بوضوح، وتستطيعان أن تعترفا بموهبة كلّ منكما بعمق. كلاكما يحتاج إلى الراحة، فاحمياها معًا بدل أن يدفع أحدكما الآخر."],
-  "Projector|Manifestor": ["The Manifestor moves; the Projector sees how to move better. Wait to be asked before guiding, and the Manifestor will value your view.", "المُبادِر يتحرّك، والمُوجِّه يرى كيف يتحرّك بشكل أفضل. انتظر أن تُسأل قبل أن توجّه، وسيقدّر المُبادِر رأيك."],
+  "Projector|Manifestor": ["The Manifestor moves; the Projector sees how to move better. It works when the Manifestor informs and the Projector waits to be asked before guiding.", "المُبادِر يتحرّك، والمُوجِّه يرى كيف يتحرّك بشكل أفضل. وينجح ذلك حين يُعلِم المُبادِر، وينتظر المُوجِّه أن يُسأل قبل أن يوجّه."],
   "Projector|Reflector": ["Two non-energy types. You can both feel drained around busy people. Create calm spaces together, and honour each other's need for rest and time.", "نوعان غير طاقيّين. قد تشعران بالاستنزاف قرب الأشخاص المشغولين. اصنعا معًا مساحات هادئة، واحترما حاجة كلّ منكما إلى الراحة والوقت."],
   "Manifestor|Manifestor": ["Two independent forces. You give each other space naturally. Inform each other even more than you would others, or you will feel blocked.", "قوّتان مستقلّتان. تمنحان بعضكما المساحة بشكل طبيعي. أَعلِما بعضكما أكثر ممّا تفعلان مع الآخرين، وإلا ستشعران بأن أحدكما يسدّ طريق الآخر."],
-  "Manifestor|Reflector": ["The Manifestor's impact is felt strongly by the Reflector. Inform early and gently, and let the Reflector take its time to respond.", "يشعر العاكس بأثر المُبادِر بقوة. أَعلِم باكرًا وبلطف، ودع العاكس يأخذ وقته في الردّ."],
+  "Manifestor|Reflector": ["The Reflector feels the Manifestor's impact strongly. It goes best when the Manifestor informs early and gently, and the Reflector has time to respond.", "يشعر العاكس بأثر المُبادِر بقوة. وتسير الأمور أفضل حين يُعلِم المُبادِر باكرًا وبلطف، ويأخذ العاكس وقته في الردّ."],
   "Reflector|Reflector": ["Rare and beautiful. You both reflect your environment, so the place you share matters more than anything. Choose your home and community with care.", "ثنائي نادر وجميل. كلاكما يعكس محيطه، فالمكان الذي تتشاركانه أهمّ من أي شيء. اختارا بيتكما ومجتمعكما بعناية."],
 };
 export function typePair(a: TypeId, b: TypeId, lang: Lang): string {
@@ -57,10 +57,21 @@ const CEN: Record<CentreId, [string, string]> = {
   Root: ["their pressure and drive to get things done", "ضغطه واندفاعه لإنجاز الأشياء"],
 };
 /** Centres the other person defines that are open in `me`: where I feel them most. */
-export function feelThem(me: Chart, them: Chart, lang: Lang): string[] {
+export function feelThem(me: Chart, them: Chart, lang: Lang, mine = false): string[] {
   const i = lang === 'ar' ? 1 : 0;
-  return (Object.keys(CEN) as CentreId[]).filter((c) => !me.defined[c] && them.defined[c]).map((c) => CEN[c][i]);
+  return (Object.keys(CEN) as CentreId[]).filter((c) => !me.defined[c] && them.defined[c]).map((c) => (mine ? CEN_YOU : CEN)[c][i]);
 }
+const CEN_YOU: Record<CentreId, [string, string]> = {
+  Head: ["your questions and mental pressure", "أسئلتك وضغطك الذهني"],
+  Ajna: ["your certainty and way of thinking", "يقينك وطريقة تفكيرك"],
+  Throat: ["your urge to speak and act", "رغبتك في الكلام والفعل"],
+  G: ["your sense of direction and identity", "إحساسك بالاتجاه والهوية"],
+  Heart: ["your willpower and self-worth", "قوة إرادتك وقيمتك لنفسك"],
+  Spleen: ["your sense of safety and wellbeing", "إحساسك بالأمان والعافية"],
+  SolarPlexus: ["your emotional waves", "موجاتك العاطفية"],
+  Sacral: ["your life force and work energy", "طاقة حياتك وعملك"],
+  Root: ["your pressure and drive to get things done", "ضغطك واندفاعك لإنجاز الأشياء"],
+};
 const AUTH: Record<AuthorityId, [string, string]> = {
   "Emotional": ["{n} decides through an emotional wave. Don't push for an answer the same day.", "يقرّر {n} عبر موجة عاطفية. لا تطلب جوابًا في اليوم نفسه."],
   "Sacral": ["{n} decides with the gut. Ask yes-or-no questions and listen to the first sound.", "يقرّر {n} بجسده. اطرح أسئلة جوابها نعم أو لا، وأصغِ إلى أول صوت."],
