@@ -59,7 +59,7 @@ export function Screen({ children, dark, scroll = true, style }: { children: Rea
   const pad = { paddingTop: insets.top + 18, paddingBottom: insets.bottom + 40, paddingHorizontal: S.pad };
   if (!scroll) return <View style={[{ flex: 1, backgroundColor: bg }, pad, style]}>{children}</View>;
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: bg }} contentContainerStyle={[pad, { maxWidth: 640, width: '100%', alignSelf: 'center' }, style]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1, backgroundColor: bg }} contentContainerStyle={[pad, { maxWidth: 640, width: '100%', alignSelf: 'center' }, style]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive">
       {children}
     </ScrollView>
   );
