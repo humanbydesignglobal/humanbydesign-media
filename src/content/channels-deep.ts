@@ -1,5 +1,5 @@
 // The 36 channels in depth: how each shows up in life, its gift, and what to watch for.
-// Human by Design's own words. EN + Lebanese AR.
+// Human by Design's own words. EN + Modern Standard Arabic.
 export interface ChannelDeep { life: string; gift: string; watch: string }
 type Lang = 'en' | 'ar';
 

@@ -6,6 +6,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { CHANNEL_GUIDE, CIRCUIT_TEXT, ENERGY_TEXT, channelEnergy } from '../content/channel-guide';
 import { CHANNELS_DEEP } from '../content/channels-deep';
+import { CHANNEL_MORE } from '../content/channel-more';
 import { GATE_CENTRE, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
@@ -17,7 +18,7 @@ import { TAB_LABELS, Tabs } from './Tabs';
 const X = {
   en: {
     yours: 'In your chart', about: 'About this channel',
-    what: 'What it is', gift: 'Gift', watch: 'Watch for', energy: 'Kind of energy', circuit: 'Circuit', together: 'With other people', try: 'Try this',
+    what: 'What it is', gift: 'Gift', watch: 'Watch for', energy: 'Kind of energy', circuit: 'Circuit', together: 'With other people', try: 'Try this', work: 'At work', love: 'In love',
     defined: (a: string, b: string) => `This channel is defined in your chart: ${a} and ${b}. It works the same way every day, a consistent part of how you operate.`,
     links: (c1: string, c2: string) => `It connects your ${c1} and ${c2}.`,
     only: (c: string) => `It is the only channel defining your ${c}, so without it that centre would be open.`,
@@ -29,7 +30,7 @@ const X = {
   },
   ar: {
     yours: 'في خريطتك', about: 'عن هذه القناة',
-    what: 'ما هي', gift: 'الهبة', watch: 'انتبه إلى', energy: 'نوع الطاقة', circuit: 'الدائرة', together: 'مع الناس', try: 'جرّب',
+    what: 'ما هي', gift: 'الهبة', watch: 'انتبه إلى', energy: 'نوع الطاقة', circuit: 'الدائرة', together: 'مع الناس', try: 'جرّب', work: 'في العمل', love: 'في الحب',
     defined: (a: string, b: string) => `هذه القناة مُحدَّدة في خريطتك: ${a} و${b}. تعمل بالطريقة نفسها كل يوم، جزءًا ثابتًا من طريقتك.`,
     links: (c1: string, c2: string) => `تصل ${c1} بـ${c2} لديك.`,
     only: (c: string) => `إنها القناة الوحيدة التي تُحدِّد ${c} لديك، ولولاها لكان هذا المركز مفتوحًا.`,
@@ -56,6 +57,7 @@ export function ChannelMore({ id, part, chart, locked, lockName }: { id: string;
   const L = useLabels();
   const x = X[lang];
   const g = CHANNEL_GUIDE[id]?.[lang];
+  const more = CHANNEL_MORE[lang][id];
   const e = ENERGY_TEXT[lang][channelEnergy(id)];
   const circ = (c.circuitOf as Record<string, string>)[id];
   const planets = c.planets as Record<string, { name: string }>;
@@ -80,7 +82,10 @@ export function ChannelMore({ id, part, chart, locked, lockName }: { id: string;
             {onlyDefines.map((ce) => <Txt key={ce}>{x.only(L.centre(ce))}</Txt>)}
           </>
         ) : hasA || hasB ? (
-          <Txt v="medium">{x.hanging(x.gate(hasA ? a : b, who(hasA ? a : b)), hasA ? b : a)}</Txt>
+          <>
+            <Txt v="medium">{x.hanging(x.gate(hasA ? a : b, who(hasA ? a : b)), hasA ? b : a)}</Txt>
+            {more?.half ? <Txt>{more.half}</Txt> : null}
+          </>
         ) : (
           <>
             <Txt v="medium">{x.none}</Txt>
@@ -109,6 +114,8 @@ export function ChannelMore({ id, part, chart, locked, lockName }: { id: string;
       <Txt>{deep?.life}</Txt>
       <Block h={x.gift} body={deep?.gift} />
       <Block h={x.watch} body={deep?.watch} />
+      <Block h={x.work} body={more?.work} />
+      <Block h={x.love} body={more?.love} />
       <Block h={x.together} body={g?.together} />
       <Block h={x.try} body={g?.try} italic />
     </View>
