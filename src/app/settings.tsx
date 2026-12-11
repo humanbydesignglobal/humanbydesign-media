@@ -55,6 +55,7 @@ export default function Settings() {
           <Image source={require('../../assets/seal.png')} style={{ width: 40, height: 40 }} />
           <Txt v="title" style={{ fontSize: 24, lineHeight: 34 }}>{t.brand}</Txt>
         </View>
+        <Txt v="title" style={{ fontSize: 26, lineHeight: 34 }}>{t.aboutHead}</Txt>
         <Txt>{t.aboutText}</Txt>
         <Pressable onPress={() => Linking.openURL('https://humanbydesign.global')}>
           <Txt v="medium" color={C.red}>{t.website}</Txt>
