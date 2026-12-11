@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import DRAW from '../content/draw.json';
+import { JX_THEME, LAX_LIVE, RAX_LIVE } from '../content/cross-deep';
 import { DIGESTION, ENVIRONMENT, MOTIVATION, PERSPECTIVE, PURPOSE_UI, RAX_THEME_AR, SENSE } from '../content/purpose';
 import { crossAngle, variables, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
@@ -48,18 +49,20 @@ export function LifeTheme({ chart }: { chart: Chart }) {
   const angle = crossAngle(chart);
   const g = chart.cross[0];
   const cr = c.cross as { raxName: Record<string, string>; laxName: Record<string, string>; raxTheme: Record<string, string>; laxTheme: Record<string, string>; jxName: Record<string, string> };
-  let name = '', theme = '';
+  let name = '', theme = '', live = '';
   if (angle === 'jux') {
     name = u.angle.jux.name(cr.jxName[String(g)] ?? '');
-    theme = L.gate(g)?.text ?? '';
+    theme = JX_THEME[g]?.[lang] ?? L.gate(g)?.text ?? '';
   } else if (angle === 'left') {
     const k = LAXG[String(g)];
     name = u.angle.left.name(cr.laxName[k] ?? k);
     theme = cr.laxTheme[k] ?? '';
+    live = LAX_LIVE[k]?.[lang] ?? '';
   } else {
     const k = RAXG[String(g)];
     name = u.angle.right.name(cr.raxName[k] ?? k);
     theme = lang === 'ar' ? RAX_THEME_AR[k] ?? cr.raxTheme[k] : cr.raxTheme[k];
+    live = RAX_LIVE[k]?.[lang] ?? '';
   }
   const { row } = useDir();
   return (
@@ -67,6 +70,7 @@ export function LifeTheme({ chart }: { chart: Chart }) {
       <Section label={u.crossLabel} title={name}>
         <Txt v="small">{[u.angle[angle].tag, `\u2066${chart.cross[0]}/${chart.cross[1]} | ${chart.cross[2]}/${chart.cross[3]}\u2069`].filter(Boolean).join(' · ')}</Txt>
         {theme ? <Txt v="italic" style={{ fontSize: 21, lineHeight: lang === 'ar' ? 34 : 27 }}>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Txt> : null}
+        {live ? <Txt>{live}</Txt> : null}
         <Txt>{u.crossIntro}</Txt>
         <Card dark>
           <Txt color={C.cream}>{u.angle[angle].text}</Txt>

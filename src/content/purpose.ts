@@ -162,7 +162,7 @@ export const MOTIVATION: Record<Lang, Record<number, Item>> = {
   },
 };
 
-// Right Angle cross themes in Lebanese (the website's Arabic is formal).
+// Right Angle cross themes in Arabic (فصحى).
 export const RAX_THEME_AR: Record<string, string> = {
   'The Sphinx': 'الاتجاه. حياتك تدور حول أن تجد الطريق، وتمسك به، وتدلّ عليه، لنفسك ولغيرك.',
   'Explanation': 'الفهم. أنت هنا لتأخذ ما تعرفه وتشرحه بطريقة تغيّر نظرة الناس إلى الأشياء.',
