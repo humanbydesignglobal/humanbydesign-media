@@ -10,6 +10,8 @@ import { TypeSeal } from '../../components/TypeSeal';
 import { Card, Section, Screen, Txt, useDir } from '../../components/ui';
 import { GenZ } from '../../components/GenZ';
 import { AUTH_CHECK, PRACTICES } from '../../content/daily';
+import { SUN_WEEK } from '../../content/sun-week';
+import { transits } from '../../engine/hd';
 import { useApp } from '../../state/AppState';
 import { C } from '../../theme';
 
@@ -27,6 +29,8 @@ export default function Today() {
   const hello = hour >= 5 && hour < 12 ? t.goodMorning : hour >= 12 && hour < 18 ? t.goodAfternoon : t.goodEvening;
   const list = PRACTICES[lang][chart.type];
   const p = list[dayOfYear(now) % list.length];
+  const sunGate = transits(now).find((a) => a.planet === 'Sun')?.gate ?? 1;
+  const sunName = L.gate(sunGate)?.name ?? '';
   const dateStr = now.toLocaleDateString(lang === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
@@ -58,6 +62,10 @@ export default function Today() {
             <View style={{ gap: 4 }}>
               <Txt v="label" color={C.redDark}>{t.sitWith}</Txt>
               <Txt v="italic" color={C.cream} style={{ fontSize: 19, lineHeight: lang === 'ar' ? 32 : 26 }}>{p.ask}</Txt>
+            </View>
+            <View style={{ borderTopWidth: 1, borderColor: 'rgba(244,238,230,0.18)', paddingTop: 14, gap: 4 }}>
+              <Txt v="label" color={C.redDark}>{lang === 'ar' ? `شمس هذا الأسبوع · البوابة ${sunGate}، ${sunName}` : `This week's Sun · Gate ${sunGate}, ${sunName}`}</Txt>
+              <Txt color={C.cream} style={{ opacity: 0.92 }}>{SUN_WEEK[sunGate][lang]}</Txt>
             </View>
           </Card>
         ) : (
