@@ -37,5 +37,5 @@ export function Tabs({ tabs, initial }: { tabs: TabDef[]; initial?: string }) {
 
 export const TAB_LABELS = {
   en: { you: 'For you', meaning: 'Meaning', life: 'In life', planet: 'Planet', overview: 'Overview', living: 'Living it', workLove: 'Work & love', others: 'With others' },
-  ar: { you: 'إلك', meaning: 'المعنى', life: 'بالحياة', planet: 'الكوكب', overview: 'لمحة', living: 'كيف تعيشه', workLove: 'شغل وحبّ', others: 'مع غيرك' },
+  ar: { you: 'لك', meaning: 'المعنى', life: 'في الحياة', planet: 'الكوكب', overview: 'لمحة', living: 'كيف تعيشه', workLove: 'العمل والحب', others: 'مع الآخرين' },
 };

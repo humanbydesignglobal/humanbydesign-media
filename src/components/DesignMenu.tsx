@@ -15,7 +15,7 @@ export type Topic = (typeof TOPICS)[number];
 
 export const TOPIC_LABELS = {
   en: { type: 'Type & strategy', authority: 'Authority', profile: 'Profile', definition: 'Definition', centres: 'Centres', channels: 'Channels', gates: 'Planets & gates', menu: 'Your design, chapter by chapter', menuOther: (n: string) => `${n}'s design, chapter by chapter`, prev: 'Previous', next: 'Next', defined: (n: number) => `${n} defined · ${9 - n} open`, count: (n: number) => `${n}` },
-  ar: { type: 'النوع والاستراتيجيّة', authority: 'الـ Authority', profile: 'الـ Profile', definition: 'الـ Definition', centres: 'المراكز', channels: 'الـ Channels', gates: 'الكواكب والـ gates', menu: 'تصميمك، فصل بفصل', menuOther: (n: string) => `تصميم ${n}، فصل بفصل`, prev: 'السابق', next: 'الجاي', defined: (n: number) => `${n} ملوّن · ${9 - n} مفتوح`, count: (n: number) => `${n}` },
+  ar: { type: 'النوع والاستراتيجية', authority: 'السلطة الداخلية (Authority)', profile: 'البروفايل (Profile)', definition: 'التعريف (Definition)', centres: 'المراكز', channels: 'القنوات (Channels)', gates: 'الكواكب والبوابات (Gates)', menu: 'تصميمك، فصلًا بفصل', menuOther: (n: string) => `تصميم ${n}، فصلًا بفصل`, prev: 'السابق', next: 'التالي', defined: (n: number) => `${n} مُحدَّدة · ${9 - n} مفتوحة`, count: (n: number) => `${n}` },
 };
 
 export const openTopic = (topic: Topic, who: string, replace?: boolean) => {
