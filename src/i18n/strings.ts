@@ -84,7 +84,7 @@ const en = {
   meTitle: 'Settings', language: 'Language', editMe: 'Change my birth details',
   about: 'About', aboutText: 'Human by Design teaches Human Design in plain, human language, so you can trust your own design again.',
   disclaimer: 'Human Design is a tool for self-reflection. It is not medical, psychological or financial advice. Human Design was founded by Ra Uru Hu.',
-  privacy: 'Your birth details stay on this phone.',
+  privacy: 'Birth details are saved privately to your account.',
   website: 'humanbydesign.global',
   version: 'Version',
   // paywall
@@ -232,7 +232,7 @@ const ar: Strings = {
   meTitle: 'الإعدادات', language: 'اللغة', editMe: 'غيّر معلومات ولادتي',
   about: 'عن Human by Design', aboutText: 'Human by Design بتعلّم الهيومان ديزاين بكلام بسيط وإنساني، لترجع تثق بتصميمك إنت.',
   disclaimer: 'الهيومان ديزاين أداة للتأمّل بالذات. مش نصيحة طبية ولا نفسية ولا مالية. الهيومان ديزاين أسّسو Ra Uru Hu.',
-  privacy: 'معلومات ولادتك بتضل عهالتلفون.',
+  privacy: 'تُحفظ بيانات الولادة بخصوصية في حسابك.',
   website: 'humanbydesign.global',
   version: 'النسخة',
   pwTitle: 'عيش تصميمك، كل يوم',

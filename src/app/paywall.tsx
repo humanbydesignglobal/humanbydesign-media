@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Image, Linking, Pressable, View } from 'react-native';
 import { type ProductKey, type Tier } from '../billing/plans';
@@ -7,13 +7,50 @@ import { BackLink } from '../components/BackLink';
 import { Button, Screen, Txt, useDir } from '../components/ui';
 import { GenZ } from '../components/GenZ';
 import { useApp } from '../state/AppState';
+import { useLabels } from '../components/ChartView';
+import type { PitchFrom } from '../components/Lock';
 import { C } from '../theme';
 
+// Buyer psychology (Cici, 12 Dec 2026: "when is the best time for us to pitch the silver and gold").
+// The plans screen speaks to the moment that opened it (see content/app-pitch-moments.md):
+// own chart -> the one-time reading first; daily sky -> keep the habit (Silver);
+// people -> Silver; Ask -> Gold. First purchase defaults to monthly: less risk for a new app.
+const PITCH = {
+  en: {
+    chart: { title: (ty: string) => `Your full ${ty} reading`, lead: 'Every centre, channel and gate in your chart, read for you, with what it means for your work, your love and your rest.' },
+    columns: { title: () => 'The 26 activations behind you', lead: 'The red and black columns show every planet in your design and personality, and which gate and line it switches on. Each one opens to a reading for you.' },
+    taste: { title: () => 'That was one chapter of seven', lead: 'The rest of your reading goes this deep: your authority, your profile, every centre, channel and gate in your chart.' },
+    daily: { title: () => 'Keep your mornings', lead: 'Your practice, your authority check-in and how today\'s sky meets your own chart, every single day.' },
+    people: { title: () => 'Understand the people you love', lead: 'Add everyone who matters. See their full design, and exactly where the two of you spark, lead and bend.' },
+    ask: { title: () => 'Keep the conversation going', lead: 'Ask anything, as often as you like. Every answer is written for your exact chart and today\'s sky.' },
+    settings: null,
+    trust: 'Written by Cici, Human Design teacher. Cancel any time in the App Store.',
+    first: 'Best for you right now',
+  },
+  ar: {
+    chart: { title: (ty: string) => `قراءتك الكاملة كـ${ty}`, lead: 'كل مركز وقناة وبوابة في خريطتك، مقروءة لك، مع ما تعنيه لعملك وحبّك وراحتك.' },
+    columns: { title: () => 'التفعيلات الستة والعشرون خلفك', lead: 'يُظهر العمودان الأحمر والأسود كل كوكب في تصميمك وشخصيتك، وأيّ بوابة وخط يفعّل. وكل واحد منها يفتح قراءةً لك.' },
+    taste: { title: () => 'كان هذا فصلًا من سبعة', lead: 'بقية قراءتك بهذا العمق: سلطتك الداخلية، البروفايل، وكل مركز وقناة وبوابة في خريطتك.' },
+    daily: { title: () => 'حافظ على صباحاتك', lead: 'تمرينك، وتفقّد سلطتك الداخلية، وكيف تلتقي سماء اليوم بخريطتك أنت، كل يوم.' },
+    people: { title: () => 'افهم من تحبّ', lead: 'أضف كل من يهمّك. شاهد تصميمه كاملًا، وأين تلتقيان بالضبط: أين تشتعل الشرارة، ومن يقود، ومن يلين.' },
+    ask: { title: () => 'تابع الحديث', lead: 'اسأل ما شئت، متى شئت. كل جواب مكتوب لخريطتك بالضبط ولسماء اليوم.' },
+    settings: null,
+    trust: 'كتبتها سيسي، معلّمة التصميم البشري. يمكنك الإلغاء في أي وقت من App Store.',
+    first: 'الأنسب لك الآن',
+  },
+};
+
 export default function Paywall() {
-  const { t, ent, purchase, restorePurchases } = useApp();
+  const { t, ent, purchase, restorePurchases, lang, me, chartOf } = useApp();
+  const { from } = useLocalSearchParams<{ from?: PitchFrom }>();
+  const L = useLabels();
   const { row } = useDir();
-  const [period, setPeriod] = useState<'month' | 'year'>('year');
-  const [tier, setTier] = useState<Tier>('gold');
+  const P = PITCH[lang];
+  const ctx = from && P[from] ? P[from] : null;
+  const typeName = me ? L.type(chartOf(me).type).name : '';
+  const chartFirst = from === 'chart' || from === 'columns' || from === 'taste';
+  const [period, setPeriod] = useState<'month' | 'year'>('month');
+  const [tier, setTier] = useState<Tier>(from === 'ask' ? 'gold' : 'silver');
   const [busy, setBusy] = useState<ProductKey | 'restore' | null>(null);
   const [msg, setMsg] = useState('');
 
@@ -83,10 +120,23 @@ export default function Paywall() {
       <BackLink light />
       <View style={{ alignItems: 'center', gap: 14, marginTop: 4 }}>
         <Image source={require('../../assets/seal.png')} style={{ width: 64, height: 64 }} />
-        <Txt v="display" center color={C.cream} style={{ fontSize: 38 }}>{t.pwTitle}</Txt>
+        <Txt v="display" center color={C.cream} style={{ fontSize: 38 }}>{ctx ? ctx.title(typeName) : t.pwTitle}</Txt>
         <GenZ k="paywall" dark side="center" rot={-4} />
-        <Txt center color={C.mutedDark}>{t.pwLead}</Txt>
+        <Txt center color={C.mutedDark}>{ctx ? ctx.lead : t.pwLead}</Txt>
+        <Txt v="small" center color={C.cream} style={{ opacity: 0.8 }}>{P.trust}</Txt>
       </View>
+
+      {chartFirst && !ent.myChart && ent.tier === null ? (
+        <View style={{ marginTop: 22, borderRadius: 20, borderWidth: 1.5, borderColor: C.redDark, backgroundColor: C.esp2, padding: 20, gap: 8 }}>
+          <Txt v="label" color={C.redDark}>{P.first}</Txt>
+          <View style={{ flexDirection: row, alignItems: 'baseline', justifyContent: 'space-between' }}>
+            <Txt v="title" color={C.cream} style={{ fontSize: 26, lineHeight: 34, flex: 1 }}>{t.onceChart}</Txt>
+            <Txt v="medium" color={C.cream}>{priceOf('my_chart')}</Txt>
+          </View>
+          <Txt color={C.mutedDark}>{t.onceChartNote}</Txt>
+          <Button kind="light" title={t.choose(priceOf('my_chart'))} loading={busy === 'my_chart'} onPress={() => go('my_chart')} />
+        </View>
+      ) : null}
 
       <View style={{ flexDirection: row, marginTop: 26, marginBottom: 16, backgroundColor: C.esp2, borderRadius: 999, padding: 4 }}>
         {(['month', 'year'] as const).map((p) => (
@@ -99,8 +149,7 @@ export default function Paywall() {
       </View>
 
       <View style={{ gap: 12 }}>
-        {tierCard('gold')}
-        {tierCard('silver')}
+        {from === 'ask' ? <>{tierCard('gold')}{tierCard('silver')}</> : <>{tierCard('silver')}{tierCard('gold')}</>}
       </View>
 
       <View style={{ marginTop: 18 }}>

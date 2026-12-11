@@ -17,7 +17,7 @@ export default function People() {
   async function buyPerson() {
     const r = await purchase('my_people');
     if (r.ok) router.push('/add-person');
-    else if (r.unavailable) router.push('/paywall');
+    else if (r.unavailable) router.push({ pathname: '/paywall', params: { from: 'people' } });
   }
 
   return (
@@ -54,7 +54,7 @@ export default function People() {
           <Card dark style={{ marginTop: 12, gap: 14, paddingVertical: 24 }}>
             <Txt color={C.cream}>{t.peopleLocked}</Txt>
             <Button kind="light" title={`${t.oncePeople} · ${priceOf('my_people')}`} onPress={buyPerson} />
-            <Button kind="outlineLight" title={t.managePlan} onPress={() => router.push('/paywall')} />
+            <Button kind="outlineLight" title={t.managePlan} onPress={() => router.push({ pathname: '/paywall', params: { from: 'people' } })} />
           </Card>
         )}
       </View>

@@ -9,7 +9,7 @@ import { useApp } from '../state/AppState';
 export default function AddPerson() {
   const { t, addPerson, can } = useApp();
   const [allowed] = useState(can.canAddPerson);
-  if (!allowed) return <Redirect href="/paywall" />;
+  if (!allowed) return <Redirect href={{ pathname: '/paywall', params: { from: 'people' } }} />;
   return (
     <Screen>
       <BackLink />

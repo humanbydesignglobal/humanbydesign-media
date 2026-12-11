@@ -20,6 +20,7 @@ export interface Profile {
   relation?: string;
   date: string; // YYYY-MM-DD
   time: string; // HH:MM, local time at the birth place
+  timeUnsure?: boolean; // they don't know the exact time: 12:00 is used and the chart says so
   place: Place;
   createdAt: number;
 }

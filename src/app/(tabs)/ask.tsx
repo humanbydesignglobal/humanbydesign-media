@@ -13,6 +13,36 @@ const ASK_URL =
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
+// Type-aware starter questions (audit 12 Dec): the first, free question is the moment Ask has to impress.
+const PROMPTS = {
+  en: {
+    sky: "What is today's sky doing to me?",
+    decide: 'How do I know if a decision is right for me?',
+    type: {
+      Generator: 'How do I find work that lights me up?',
+      'Manifesting Generator': 'Why do I start so many things and drop them?',
+      Projector: 'Why do I feel so tired after socialising?',
+      Manifestor: 'Why do people resist me when I just get on with things?',
+      Reflector: 'Why do I feel like a different person in different places?',
+    } as Record<string, string>,
+  },
+  ar: {
+    sky: 'ماذا تفعل سماء اليوم بي؟',
+    decide: 'كيف أعرف أن القرار صحيح لي؟',
+    type: {
+      Generator: 'كيف أجد عملًا يُشعل طاقتي؟',
+      'Manifesting Generator': 'لماذا أبدأ أشياء كثيرة ثم أتركها؟',
+      Projector: 'لماذا أتعب كثيرًا بعد الاختلاط بالناس؟',
+      Manifestor: 'لماذا يقاومني الناس حين أبادر وأنطلق؟',
+      Reflector: 'لماذا أشعر أني شخص مختلف في كل مكان؟',
+    } as Record<string, string>,
+  },
+};
+function askPrompts(lang: 'en' | 'ar', type: string) {
+  const P = PROMPTS[lang];
+  return [P.sky, P.type[type] ?? P.decide, P.decide];
+}
+
 export default function Ask() {
   const { t, lang, me, chartOf, can, noteAiUsed } = useApp();
   const { row, align, rtl } = useDir();
@@ -44,7 +74,7 @@ export default function Ask() {
       const r = await fetch(ASK_URL, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lang, name: me!.name, chart: summary, messages: next }),
+        body: JSON.stringify({ lang, name: me!.name, chart: summary, messages: next, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
       });
       if (r.status === 503) {
         setErr(t.askNotLive);
@@ -74,7 +104,7 @@ export default function Ask() {
         <Txt v="small">{t.askLead}</Txt>
         {msgs.length === 0 && left > 0 && ASK_URL ? (
           <View style={{ gap: 10, marginTop: 8 }}>
-            {t.askSuggest.map((s) => (
+            {askPrompts(lang, me ? chartOf(me).type : 'Generator').map((s) => (
               <Pressable key={s} onPress={() => send(s)} style={{ borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 14, backgroundColor: C.card }}>
                 <Txt>{s}</Txt>
               </Pressable>
@@ -101,7 +131,7 @@ export default function Ask() {
           </View>
         ) : null}
         {err ? <Txt color={C.red}>{err}</Txt> : null}
-        {left <= 0 ? <Lock text={t.askLocked} cta={t.managePlan} /> : null}
+        {left <= 0 ? <Lock text={t.askLocked} cta={t.managePlan} from="ask" /> : null}
       </ScrollView>
       {left > 0 ? (
         <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.card, gap: 6 }}>

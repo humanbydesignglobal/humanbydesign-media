@@ -24,7 +24,7 @@ export default function Today() {
   if (!me || !chart) return null;
 
   const hour = now.getHours();
-  const hello = hour < 12 ? t.goodMorning : hour < 18 ? t.goodAfternoon : t.goodEvening;
+  const hello = hour >= 5 && hour < 12 ? t.goodMorning : hour >= 12 && hour < 18 ? t.goodAfternoon : t.goodEvening;
   const list = PRACTICES[lang][chart.type];
   const p = list[dayOfYear(now) % list.length];
   const dateStr = now.toLocaleDateString(lang === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -61,7 +61,7 @@ export default function Today() {
             </View>
           </Card>
         ) : (
-          <Lock text={t.tipsLocked} cta={t.managePlan} />
+          <Lock text={t.tipsLocked} cta={t.managePlan} from="daily" />
         )}
       </Section>
 

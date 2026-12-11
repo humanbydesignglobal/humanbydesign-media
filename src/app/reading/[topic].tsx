@@ -45,6 +45,7 @@ export default function Reading() {
       title={t.fullReading}
       text={who === 'me' ? t.fullReadingLead : t.peopleReadingLocked(person.name)}
       cta={who === 'me' ? `${t.unlock} · ${priceOf('my_chart')}` : t.unlock}
+      from={who === 'me' ? 'chart' : 'people'}
     />
   );
   const i = TOPICS.indexOf(topic);
@@ -73,8 +74,20 @@ export default function Reading() {
               <Card dark><Txt v="hand" color={C.redDark}>{t.experiment}</Txt><Txt color={C.cream}>{ty.experiment}</Txt></Card>
             </View>
           ) },
-          { key: 'l', label: T.living, node: unlocked ? (
-            <View><Txt v="label" color={C.red}>{t.aura}</Txt><Txt style={{ marginTop: 4 }}>{ty.aura}</Txt><Para h={t.inRealLife} body={ty.strat} /><Para h={t.signals} body={ty.signs} /></View>
+          // Free taste: your own "Living it" is open to everyone, so the personal depth is felt before any price.
+          { key: 'l', label: T.living, node: unlocked || who === 'me' ? (
+            <View><Txt v="label" color={C.red}>{t.aura}</Txt><Txt style={{ marginTop: 4 }}>{ty.aura}</Txt><Para h={t.inRealLife} body={ty.strat} /><Para h={t.signals} body={ty.signs} />
+              {!unlocked ? (
+                <View style={{ marginTop: 20 }}>
+                  <Lock
+                    title={lang === 'ar' ? 'هذا مجرّد البداية' : 'This is just the start'}
+                    text={lang === 'ar' ? 'قرأت للتوّ فصلًا من قراءتك. الفصول الستة الأخرى بهذا العمق، من سلطتك الداخلية إلى كل بوابة في خريطتك.' : 'You just read one chapter of your reading. The other six go this deep, from your authority to every gate in your chart.'}
+                    cta={`${t.unlock} · ${priceOf('my_chart')}`}
+                    from="taste"
+                  />
+                </View>
+              ) : null}
+            </View>
           ) : lock },
           { key: 'w', label: T.workLove, node: unlocked ? (
             <View><Txt v="label" color={C.red}>{t.workMoney}</Txt><Txt style={{ marginTop: 4 }}>{ty.work}</Txt><Para h={t.loveRel} body={ty.love} /><Para h={t.restH} body={ty.rest} /></View>
@@ -112,7 +125,7 @@ export default function Reading() {
             const def = !!chart.defined[k];
             return (
               <Pressable key={k} onPress={() => setPick({ kind: 'centre', id: k })} style={{ flexDirection: row, alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderColor: C.line }}>
-                <View style={{ width: 14, height: 14, borderRadius: 3, borderWidth: 1.5, borderColor: C.ink, backgroundColor: def ? C.red : C.white }} />
+                <View style={{ width: 12, height: 12, borderRadius: 6, borderWidth: def ? 0 : 1, borderColor: C.muted, backgroundColor: def ? C.red : 'transparent' }} />
                 <View style={{ flex: 1 }}>
                   <Txt v="medium">{L.centre(k)}</Txt>
                   <Txt v="small" color={C.muted}>{(c.centres as Record<string, { does: string }>)[k]?.does}</Txt>

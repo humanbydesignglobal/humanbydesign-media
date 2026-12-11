@@ -8,7 +8,7 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Txt, useDir } from './ui';
-import { GenZ } from './GenZ';
+import { TERM_NOTES } from '../content/genz';
 
 export const TOPICS = ['type', 'authority', 'profile', 'definition', 'centres', 'channels', 'gates'] as const;
 export type Topic = (typeof TOPICS)[number];
@@ -52,7 +52,7 @@ export function DesignMenu({ chart, who, name, locked }: { chart: Chart; who: st
             <View style={{ flex: 1, gap: 2 }}>
               <Txt v="medium">{x[k]}</Txt>
               <Txt v="small" color={C.muted}>{value[k]}</Txt>
-              <GenZ term={k} side="start" rot={k.length % 2 ? -2 : 2} size={lang === 'ar' ? 16 : 21} style={{ marginVertical: 0 }} />
+              <Txt v="small" color={C.muted} style={{ fontStyle: 'italic' }}>{TERM_NOTES[k][lang]}</Txt>
             </View>
             {locked && k === 'gates' ? <Txt v="small" color={C.red}>Silver</Txt> : null}
             <Txt v="medium" color={C.red}>{row === 'row' ? '›' : '‹'}</Txt>

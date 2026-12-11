@@ -18,6 +18,7 @@ export function BirthForm({ initial, other, onDone }: { initial?: Profile | null
   const [h0, mi0] = (initial?.time ?? ':').split(':');
   const [day, setDay] = useState(d0 ?? ''), [month, setMonth] = useState(m0 ?? ''), [year, setYear] = useState(y0 ?? '');
   const [hour, setHour] = useState(h0 ?? ''), [minute, setMinute] = useState(mi0 ?? '');
+  const [unsure, setUnsure] = useState(!!initial?.timeUnsure);
   const [placeText, setPlaceText] = useState(initial ? label(initial.place, lang) : '');
   const [place, setPlace] = useState<Place | null>(initial?.place ?? null);
   const [results, setResults] = useState<Place[]>([]);
@@ -50,11 +51,12 @@ export function BirthForm({ initial, other, onDone }: { initial?: Profile | null
 
   function submit() {
     setErr('');
-    if (!name.trim() || !day || !month || !year || !hour || minute === '') return setErr(t.needAll);
+    const hh = unsure ? '12' : hour, mm = unsure ? '00' : minute;
+    if (!name.trim() || !day || !month || !year || !hh || mm === '') return setErr(t.needAll);
     if (!place) return setErr(t.pickPlace);
-    const date = `${year}-${pad(month)}-${pad(day)}`, time = `${pad(hour)}:${pad(minute)}`;
+    const date = `${year}-${pad(month)}-${pad(day)}`, time = `${pad(hh)}:${pad(mm)}`;
     if (!parseBirth(date, time)) return setErr(t.badDate);
-    const draft: Draft = { name: name.trim(), relation: relation.trim() || undefined, date, time, place };
+    const draft: Draft = { name: name.trim(), relation: relation.trim() || undefined, date, time, place, ...(unsure ? { timeUnsure: true } : {}) };
     try { computeChart(draft); } catch { return setErr(t.badDate); }
     onDone(draft);
   }
@@ -78,10 +80,17 @@ export function BirthForm({ initial, other, onDone }: { initial?: Profile | null
       <View style={{ gap: 6 }}>
         <Txt v="small">{t.time}</Txt>
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center', alignSelf: rtl ? 'flex-end' : 'flex-start', width: 200 }}>
-          <Field placeholder={t.hour} value={hour} onChangeText={num(setHour, 2)} keyboardType="number-pad" style={{ textAlign: 'center' }} />
+          <Field placeholder={t.hour} value={unsure ? '12' : hour} editable={!unsure} onChangeText={num(setHour, 2)} keyboardType="number-pad" style={{ textAlign: 'center', opacity: unsure ? 0.4 : 1 }} />
           <Txt v="medium">:</Txt>
-          <Field placeholder={t.minute} value={minute} onChangeText={num(setMinute, 2)} keyboardType="number-pad" style={{ textAlign: 'center' }} />
+          <Field placeholder={t.minute} value={unsure ? '00' : minute} editable={!unsure} onChangeText={num(setMinute, 2)} keyboardType="number-pad" style={{ textAlign: 'center', opacity: unsure ? 0.4 : 1 }} />
         </View>
+        <Pressable onPress={() => setUnsure(!unsure)} accessibilityRole="checkbox" accessibilityState={{ checked: unsure }} hitSlop={6} style={{ flexDirection: row, alignItems: 'center', gap: 10, marginTop: 4 }}>
+          <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: C.ink, backgroundColor: unsure ? C.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+            {unsure ? <Txt v="small" color={C.cream} style={{ lineHeight: 16 }}>✓</Txt> : null}
+          </View>
+          <Txt v="small" style={{ flex: 1 }}>{lang === 'ar' ? 'لا أعرف وقت ولادتي بالضبط' : "I don't know my exact birth time"}</Txt>
+        </Pressable>
+        {unsure ? <Txt v="small" color={C.muted}>{lang === 'ar' ? 'سنستخدم الساعة 12 ظهرًا. بعض أجزاء خريطتك قد تتغيّر بالوقت الحقيقي، وسننبّهك إليها.' : "We'll use 12 noon. Some parts of your chart can change with the real time, and we'll show you which."}</Txt> : null}
       </View>
       <View style={{ gap: 6 }}>
         <Field

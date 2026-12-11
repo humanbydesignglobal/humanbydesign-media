@@ -31,6 +31,7 @@ export function GenZ({ k, term, type, side = 'end', rot = -4, dark, style, size 
           fontSize: size ?? (ar ? 21 : 29),
           lineHeight: ar ? 34 : 30,
           color: dark ? C.redDark : C.red,
+          paddingHorizontal: 5,
           writingDirection: ar ? 'rtl' : 'ltr',
         }}
       >

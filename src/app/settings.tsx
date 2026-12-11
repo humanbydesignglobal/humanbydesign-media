@@ -45,7 +45,7 @@ export default function Settings() {
         </Txt>
         {ent.myChart && !ent.tier ? <Txt v="small">{`${t.onceChart} · ${t.unlocked}`}</Txt> : null}
         <View style={{ marginTop: 6 }}>
-          <Button title={t.managePlan} onPress={() => router.push('/paywall')} />
+          <Button title={t.managePlan} onPress={() => router.push({ pathname: '/paywall', params: { from: 'settings' } })} />
         </View>
       </Card>
 

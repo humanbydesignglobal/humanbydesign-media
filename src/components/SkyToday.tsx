@@ -113,7 +113,6 @@ export function SkyToday({ chart, now, compact, locked }: { chart: Chart; now: D
     const rows = [[x.sun, sun.gate], [x.earth, earth.gate], [x.moon, moon.gate]] as const;
     return (
       <Section label={x.title}>
-        <GenZ term="gates" side="end" rot={-3} size={lang === 'ar' ? 17 : 23} style={{ marginTop: -4, marginBottom: 4 }} />
         <Card style={{ gap: 0, paddingVertical: 8 }}>
           {rows.map(([f, g], i) => (
             <Pressable key={i} onPress={() => router.push(`/learn/gate/${g}`)} style={{ paddingVertical: 12, gap: 2, borderBottomWidth: i < 2 ? 1 : 0, borderColor: C.line }}>
@@ -124,7 +123,20 @@ export function SkyToday({ chart, now, compact, locked }: { chart: Chart; now: D
         </Card>
         {locked ? <ReadingLock kind="sky" /> : (
           <>
-            <Txt>{newChannels.length || newCentres.length || lit.length ? x.summary(newChannels.length, newCentres.length, lit.length) : x.quiet}</Txt>
+            {(() => {
+              // One insight in words beats a count: the channel today's sky completes with one of your own gates.
+              const best = newChannels.find((ch) => mine.has(ch.a) || mine.has(ch.b)) ?? newChannels[0];
+              if (!best) return <Txt>{lit.length || newCentres.length ? x.summary(0, newCentres.length, lit.length) : x.quiet}</Txt>;
+              const nm = L.channel(best.key)?.name ?? best.name;
+              const first = (L.channel(best.key)?.text ?? '').split(/(?<=[.!؟?])\s/)[0];
+              return (
+                <View style={{ gap: 4 }}>
+                  <Txt v="medium">{lang === 'ar' ? `اليوم تُكمل السماء قناة ${nm} (${best.key}) معك.` : `Today the sky completes your ${nm} channel (${best.key}).`}</Txt>
+                  {first ? <Txt v="small" color={C.muted}>{first}</Txt> : null}
+                  {newChannels.length > 1 ? <Txt v="small" color={C.muted}>{lang === 'ar' ? `و${newChannels.length - 1} قنوات أخرى اليوم.` : `Plus ${newChannels.length - 1} more today.`}</Txt> : null}
+                </View>
+              );
+            })()}
             <Button kind="ghost" title={x.seeAll} onPress={() => router.push('/sky')} />
           </>
         )}

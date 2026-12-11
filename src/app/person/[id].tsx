@@ -32,7 +32,7 @@ export default function Person() {
     <Screen>
       <BackLink />
       <View style={{ marginTop: 10 }}>
-        <ChartHeader chart={chart} name={p.name} other who={p.id} />
+        <ChartHeader chart={chart} name={p.name} other who={p.id} unsure={p.timeUnsure} />
       </View>
 
       <View style={{ flexDirection: row, marginTop: 24, backgroundColor: C.paper2, borderRadius: 999, padding: 4 }}>
@@ -55,6 +55,7 @@ export default function Person() {
         <View>
           {conn ? (
         <Section label={t.together} title={t.togetherType(L.type(conn.together.type).name)}>
+          <Txt v="small" color={C.muted}>{lang === 'ar' ? 'هذا نوع الطاقة التي تنشأ حين تكونان معًا، بعد جمع خريطتيكما. ليس نوعك ولا نوعه، بل الجو الذي تصنعانه معًا.' : `This is the energy your two charts make when you're together. It isn't your type or ${p.name}'s: it's the feel of the two of you as a pair.`}</Txt>
           <Card dark>
             <Txt v="hand" color={C.redDark}>{t.beingWith(p.name)}</Txt>
             <GenZ k="person" dark side="end" rot={5} size={lang === 'ar' ? 18 : 25} />

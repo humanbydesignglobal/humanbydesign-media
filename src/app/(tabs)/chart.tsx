@@ -14,7 +14,7 @@ export default function MyChart() {
   const chart = chartOf(me);
   return (
     <Screen>
-      <ChartHeader chart={chart} name={me.name} />
+      <ChartHeader chart={chart} name={me.name} unsure={me.timeUnsure} />
       <Segmented value={tab} options={tabs} onChange={setTab} />
       {tab === 'design' ? (
         <>
