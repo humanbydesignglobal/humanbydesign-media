@@ -19,7 +19,7 @@ export const NOTES: Record<NoteKey, Pair> = {
   paywall: { en: 'the good stuff lives here', ar: 'الحلو كلّو هون' },
   lock: { en: 'trust me, it gets personal', ar: 'صدّقني، بتصير شخصية' },
   person: { en: 'this explains so much', ar: 'هيدا بيفسّر كتير' },
-  sky: { en: "today's vibe, decoded", ar: 'مزاج اليوم، مفكوك' },
+  sky: { en: "today's vibe, decoded", ar: 'مزاج اليوم، مشروح' },
 };
 
 // Explainers: what each part of the chart means, in a few plain words
@@ -31,15 +31,15 @@ export type TermKey =
 
 export const TERM_NOTES: Record<TermKey, Pair> = {
   type: { en: 'your energy type', ar: 'نوع طاقتك' },
-  strategy: { en: 'how things flow for you', ar: 'كيف الأمور بتمشي معك' },
-  authority: { en: 'how you make decisions', ar: 'كيف بتاخد قراراتك' },
-  profile: { en: 'your personality, in 2 numbers', ar: 'شخصيتك، برقمين' },
-  definition: { en: 'how your energy connects inside', ar: 'كيف طاقتك موصولة جوّاتك' },
-  centres: { en: '9 energy hubs. coloured = yours', ar: '٩ مراكز. الملوّن إلك' },
-  channels: { en: 'your built-in talents', ar: 'مواهبك يلي خلقت معك' },
-  gates: { en: '64 traits. the planets switch them on', ar: '٦٤ صفة، الكواكب بتشعّلها' },
-  design: { en: 'red = your body, on autopilot', ar: 'الأحمر = جسمك، عالأوتوماتيك' },
-  personality: { en: 'black = the you you know', ar: 'الأسود = إنت يلي بتعرفو' },
+  strategy: { en: 'how things flow for you', ar: 'كيف تسير الأمور معك' },
+  authority: { en: 'how you make decisions', ar: 'كيف تتّخذ قراراتك' },
+  profile: { en: 'your personality, in 2 numbers', ar: 'شخصيتك في رقمين' },
+  definition: { en: 'how your energy connects inside', ar: 'كيف تتّصل طاقتك في داخلك' },
+  centres: { en: '9 energy hubs. coloured = yours', ar: '٩ مراكز، والملوّن منها لك' },
+  channels: { en: 'your built-in talents', ar: 'مواهبك التي وُلدت بها' },
+  gates: { en: '64 traits. the planets switch them on', ar: '٦٤ صفة تُشعلها الكواكب' },
+  design: { en: 'red = your body, on autopilot', ar: 'الأحمر = جسدك، تلقائيًا' },
+  personality: { en: 'black = the you you know', ar: 'الأسود = أنت كما تعرف نفسك' },
 };
 
 export const TYPE_NOTES: Record<TypeId, Pair> = {
