@@ -108,7 +108,6 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, i
               <Txt color={onChannel ? C.red : undefined}>{has(p.partner) ? x.full(p.partner, `${chName(p.key, p.name)} ‪${p.key}‬`) : x.hanging(p.partner, `${chName(p.key, p.name)} ‪${p.key}‬`)}</Txt>
             </Pressable>
           ))}
-          <Txt>{`${x.useIt} ${L.type(chart.type).name}: ${TYPE_USE[lang][chart.type]}`}</Txt>
         </View>
       );
     } else {
@@ -131,7 +130,7 @@ export function GateDetail({ gate, chart, skipLead, onChannel, skipActs, lead, i
   const meaning = (
     <View>
       {guide ? <Txt v="small" color={C.muted}>{`${x.iching}: ${guide.iching[lang]}`}</Txt> : null}
-      {!skipLead ? <Txt style={{ marginTop: 6 }}>{L.gate(gate)?.text}</Txt> : null}
+      {!skipLead && !text?.about ? <Txt style={{ marginTop: 6 }}>{L.gate(gate)?.text}</Txt> : null}
       <Txt style={{ marginTop: 6 }}>{text?.about}</Txt>
       {!personal ? (
         <View style={{ gap: 6, marginTop: 12 }}>

@@ -79,7 +79,6 @@ export function ChannelMore({ id, part, chart, locked, lockName }: { id: string;
             <Txt v="medium">{x.defined(x.gate(a, who(a)), x.gate(b, who(b)))}</Txt>
             <Txt>{x.links(L.centre(ca), L.centre(cb))}</Txt>
             {onlyDefines.map((ce) => <Txt key={ce}>{x.only(L.centre(ce))}</Txt>)}
-            <Txt>{`${x.use(L.type(chart.type).name)} ${TYPE_USE[lang][chart.type]}`}</Txt>
           </>
         ) : hasA || hasB ? (
           <Txt v="medium">{x.hanging(x.gate(hasA ? a : b, who(hasA ? a : b)), hasA ? b : a)}</Txt>
