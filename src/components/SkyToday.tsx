@@ -9,7 +9,6 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Button, Card, Section, Txt } from './ui';
-import { GenZ } from './GenZ';
 import { ReadingLock } from './Lock';
 
 const FAST = ['Sun', 'Earth', 'Moon', 'Mercury', 'Venus', 'Mars'];

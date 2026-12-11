@@ -5,7 +5,6 @@
 import React from 'react';
 import { View } from 'react-native';
 import { CHANNEL_GUIDE, CIRCUIT_TEXT, ENERGY_TEXT, channelEnergy } from '../content/channel-guide';
-import { TYPE_USE } from '../content/type-use';
 import { CHANNELS_DEEP } from '../content/channels-deep';
 import { GATE_CENTRE, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';

@@ -69,7 +69,7 @@ export function ChartHeader({ chart, name, other, who = 'me', unsure }: { chart:
 }
 
 export function ChartBody({ chart, who = 'me', name, locked }: { chart: Chart; who?: string; name?: string; locked?: boolean }) {
-  const { t, lang } = useApp();
+  const { t } = useApp();
   const { row } = useDir();
   const { width } = useWindowDimensions();
 

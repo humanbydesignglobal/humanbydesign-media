@@ -9,7 +9,6 @@ import { Pressable, View } from 'react-native';
 import { GATE_GUIDE, gateCentre, gatePartners } from '../content/gate-guide';
 import { GATES_DEEP } from '../content/gates-deep';
 import { PLANETS_DEEP } from '../content/planets-deep';
-import { TYPE_USE } from '../content/type-use';
 import { CENTRE_GATES, type Activation, type Chart } from '../engine/hd';
 import { useApp } from '../state/AppState';
 import { C } from '../theme';
