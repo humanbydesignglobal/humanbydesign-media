@@ -32,10 +32,13 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
   );
 }
 
-export function useChartTabs(): [ChartTab, string][] {
+export function useChartTabs(name?: string): [ChartTab, string][] {
   const { lang } = useApp();
   const u = PURPOSE_UI[lang];
-  return [['design', u.tabDesign], ['theme', u.tabTheme], ['work', u.tabWork]];
+  const design = name ? (lang === 'ar' ? 'التصميم' : 'Design') : u.tabDesign;
+  const theme = name ? (lang === 'ar' ? 'موضوع الحياة' : 'Life theme') : u.tabTheme;
+  const work = name ? (lang === 'ar' ? 'كيف يرتاح' : 'How they work best') : u.tabWork;
+  return [['design', design], ['theme', theme], ['work', work]];
 }
 
 export function LifeTheme({ chart }: { chart: Chart }) {

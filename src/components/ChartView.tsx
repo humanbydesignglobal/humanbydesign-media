@@ -42,7 +42,9 @@ export function ChartHeader({ chart, name, other, who = 'me', unsure }: { chart:
         <Txt v="display" style={{ flex: 1 }}>{T.name}</Txt>
       </View>
       {other ? null : <GenZ type={chart.type} side="end" rot={-4} style={{ marginTop: -6 }} />}
-      <Txt v="italic" color={C.muted}>{lang === 'ar' ? 'هبتك: ' + T.gift : 'Your gift: ' + T.gift.charAt(0).toLowerCase() + T.gift.slice(1)}</Txt>
+      <Txt v="italic" color={C.muted}>{other && name
+        ? lang === 'ar' ? `هبة ${name}: ` + T.gift : `${name}’s gift: ` + T.gift.charAt(0).toLowerCase() + T.gift.slice(1)
+        : lang === 'ar' ? 'هبتك: ' + T.gift : 'Your gift: ' + T.gift.charAt(0).toLowerCase() + T.gift.slice(1)}</Txt>
       {unsure ? (
         <View style={{ borderRadius: 16, borderWidth: 1, borderColor: C.red, padding: 14, gap: 6 }}>
           <Txt v="medium" color={C.red}>{lang === 'ar' ? 'وقت الولادة تقريبي' : 'Your birth time is a guess'}</Txt>

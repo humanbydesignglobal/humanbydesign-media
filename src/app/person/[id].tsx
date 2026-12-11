@@ -21,8 +21,8 @@ export default function Person() {
   const [confirm, setConfirm] = useState(false);
   const [tab, setTab] = useState<'design' | 'together'>('design');
   const [sub, setSub] = useState<ChartTab>('design');
-  const chartTabs = useChartTabs();
   const p = people.find((x) => x.id === id);
+  const chartTabs = useChartTabs(p?.name ?? '');
   const chart = p ? chartOf(p) : null;
   const mine = me ? chartOf(me) : null;
   const conn = chart && mine ? connection(mine, chart) : null;
