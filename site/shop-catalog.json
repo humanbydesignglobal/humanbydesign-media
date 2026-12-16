@@ -1,5 +1,5 @@
 {
-  "_note": "Human by Design shop (pre-orders). Prices in AED, suggested 17 Dec 2026, to be approved by Cici. The checkout function reads prices from this file, never from the browser.",
+  "_note": "Human by Design shop (pre-orders). Prices in AED. Notebook AED 555 set by Cici (17 Dec 2026, "555 minimum"); tee and cap prices suggested, awaiting Cici. The checkout function reads prices from this file, never from the browser.",
   "currency": "AED",
   "shipping": { "AE": 0 },
   "types": {
@@ -10,11 +10,11 @@
     "reflector": { "en": "Reflector", "ar": "الرفلكتور" }
   },
   "products": [
-    { "id": "nb-projector", "kind": "notebook", "type": "projector", "price": 295, "seal": "seals/projector.webp" },
-    { "id": "nb-generator", "kind": "notebook", "type": "generator", "price": 295, "seal": "seals/generator.webp" },
-    { "id": "nb-mg", "kind": "notebook", "type": "mg", "price": 295, "seal": "seals/mg.webp" },
-    { "id": "nb-manifestor", "kind": "notebook", "type": "manifestor", "price": 295, "seal": "seals/manifestor.webp" },
-    { "id": "nb-reflector", "kind": "notebook", "type": "reflector", "price": 295, "seal": "seals/reflector.webp" },
+    { "id": "nb-projector", "kind": "notebook", "type": "projector", "price": 555, "seal": "seals/projector.webp" },
+    { "id": "nb-generator", "kind": "notebook", "type": "generator", "price": 555, "seal": "seals/generator.webp" },
+    { "id": "nb-mg", "kind": "notebook", "type": "mg", "price": 555, "seal": "seals/mg.webp" },
+    { "id": "nb-manifestor", "kind": "notebook", "type": "manifestor", "price": 555, "seal": "seals/manifestor.webp" },
+    { "id": "nb-reflector", "kind": "notebook", "type": "reflector", "price": 555, "seal": "seals/reflector.webp" },
 
     { "id": "tee-pro-i-see-you", "kind": "tee", "type": "projector", "price": 225, "line": "i see you. unfortunately.", "img": "shop/04a-projector-tee-i-see-you-back.webp", "img2": "shop/04a-projector-tee-i-see-you-front.webp" },
     { "id": "tee-pro-lowkey-genius", "kind": "tee", "type": "projector", "price": 225, "line": "lowkey a genius. highkey tired.", "img": "shop/04b-projector-tee-lowkey-a-genius-back.webp", "img2": "shop/04b-projector-tee-lowkey-a-genius-front.webp" },
