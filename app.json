@@ -18,7 +18,7 @@
     "android": {
       "package": "global.humanbydesign.app",
       "adaptiveIcon": {
-        "backgroundColor": "#1C1511",
+        "backgroundColor": "#F4EBDD",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png"
       },
@@ -28,8 +28,8 @@
       "favicon": "./assets/favicon.png",
       "output": "single",
       "name": "Human by Design",
-      "backgroundColor": "#FBF7F1",
-      "themeColor": "#1C1511"
+      "backgroundColor": "#F8F2E8",
+      "themeColor": "#5B1323"
     },
     "plugins": [
       "expo-router",
@@ -39,7 +39,7 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
-          "backgroundColor": "#1C1511"
+          "backgroundColor": "#5B1323"
         }
       ],
       "expo-localization",
@@ -47,7 +47,7 @@
         "expo-notifications",
         {
           "enableRemoteNotifications": false,
-          "color": "#D7261E",
+          "color": "#7B1E2B",
           "defaultChannel": "morning"
         }
       ],

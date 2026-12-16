@@ -1,5 +1,5 @@
-// The real-wax seal for each type (same seals as the Instagram highlights):
-// Manifestor = flame, Generator = sun, Manifesting Generator = lightning, Projector = north star, Reflector = crescent moon.
+// The real-wax seal for each type (new seals, 17 Dec 2026; "tree" is now the fingerprint logo seal):
+// Manifestor = flame, Generator = sun, Manifesting Generator = lightning, Projector = eye, Reflector = crescent moon.
 import React from 'react';
 import { Image, type ImageStyle, type StyleProp } from 'react-native';
 import type { TypeId } from '../engine/hd';

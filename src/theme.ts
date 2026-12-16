@@ -1,18 +1,19 @@
-// Brand: warm editorial, low-light. Cream paper, espresso ink, red only for
-// handwritten notes, underlines and the wax seal (content/branding.md).
+// Brand (branding v3, 17 Dec 2026): wine, cream and gold. Wine where the app used espresso,
+// deep wine for handwritten notes and underlines on light screens, gold for them on wine screens.
+// The fingerprint wax seal is the logo; each type has its own wax seal (assets/seals).
 export const C = {
-  paper: '#FBF7F1',
-  paper2: '#F4EEE6',
-  card: '#FFFCF8',
-  ink: '#1A1410',
-  esp: '#1C1511',
-  esp2: '#2A1E17',
-  cream: '#F4EEE6',
-  red: '#B8231B',
-  redDark: '#E2402F',
-  muted: '#6F645C',
-  mutedDark: '#CFC3B6',
-  line: 'rgba(26,20,16,0.14)',
+  paper: '#F8F2E8',
+  paper2: '#F4EBDD',
+  card: '#FCF8F1',
+  ink: '#2B1417',
+  esp: '#5B1323',
+  esp2: '#4A0F1C',
+  cream: '#F4EBDD',
+  red: '#7B1E2B',
+  redDark: '#D9B77E',
+  muted: '#6E5A52',
+  mutedDark: '#E0CBB0',
+  line: 'rgba(43,20,23,0.14)',
   white: '#FFFFFF',
 };
 
