@@ -30,11 +30,11 @@ async function sendCode(email, code, lang) {
   const text = ar
     ? `أهلا،\n\nرمز الدخول على Human by Design: ${code}\nصالح لعشر دقايق. إذا ما طلبتو، فيك تتجاهل هالإيميل.\n\nسيسي`
     : `Hi,\n\nYour Human by Design sign-in code is ${code}\nIt works for 10 minutes. If you didn't ask for it, you can ignore this email.\n\nCici`;
-  const html = `<!doctype html><html dir="${ar ? 'rtl' : 'ltr'}"><body style="margin:0;background:#FBF7F1;font-family:Inter,Helvetica,Arial,sans-serif">
+  const html = `<!doctype html><html dir="${ar ? 'rtl' : 'ltr'}"><body style="margin:0;background:#F8F2E8;font-family:Inter,Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 14px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#fff;border:1px solid #E8E0D6">
-<tr><td style="background:#1C1511;padding:28px 32px;color:#F4EEE6;font:500 11px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:${ar ? 'right' : 'left'}">Human by Design</td></tr>
-<tr><td style="padding:32px;text-align:${ar ? 'right' : 'left'};color:#2e2620;font-size:16px;line-height:1.7">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#fff;border:1px solid #E8DCCB">
+<tr><td style="background:#5B1323;padding:28px 32px;color:#F4EBDD;font:500 11px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:${ar ? 'right' : 'left'}">Human by Design</td></tr>
+<tr><td style="padding:32px;text-align:${ar ? 'right' : 'left'};color:#2E1E1D;font-size:16px;line-height:1.7">
 <p style="margin:0 0 12px">${ar ? 'رمز الدخول تبعك:' : 'Your sign-in code:'}</p>
 <p style="margin:0 0 18px;font:600 36px/1 Inter,Arial,sans-serif;letter-spacing:.2em;color:#C8281E" dir="ltr">${code}</p>
 <p style="margin:0;color:#6b5f55;font-size:14px">${ar ? 'صالح لعشر دقايق. إذا ما طلبتو، فيك تتجاهل هالإيميل.' : 'It works for 10 minutes. If you didn\'t ask for it, you can ignore this email.'}</p>

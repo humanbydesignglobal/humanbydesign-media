@@ -18,7 +18,7 @@ const AUTH_AR = { 'Emotional': 'السلطة العاطفية', 'Sacral': 'سل�
 const AR_NUM = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
 // Brand
-const C = { espresso: '#1C1511', paper: '#FBF7F1', card: '#FFFDF9', edge: '#F1E9DE', line: '#E6DCCF', ink: '#1A1410', body: '#3A322C', muted: '#7A6E64', cream: '#F4EEE6', red: '#B8231B', redBright: '#E2402F' };
+const C = { espresso: '#5B1323', paper: '#F8F2E8', card: '#FFFDF9', edge: '#F1E9DE', line: '#E6DCCF', ink: '#2B1417', body: '#3A2A28', muted: '#7A6E64', cream: '#F4EBDD', red: '#7B1E2B', redBright: '#D9B77E' };
 const SERIF = "'Instrument Serif',Georgia,'Times New Roman',serif", SANS = "Inter,Helvetica,Arial,sans-serif";
 const SERIF_AR = "Amiri,'Times New Roman',serif", SANS_AR = "'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif";
 const PEN = "'Reenie Beanie','Bradley Hand','Comic Sans MS',cursive", PEN_AR = "'Aref Ruqaa',Amiri,serif";

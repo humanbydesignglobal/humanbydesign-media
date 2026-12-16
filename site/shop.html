@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The shop | Human by Design</title>
+<meta name="description" content="Notebooks, tees and caps made for each Human Design type. Pre-order now, made in small runs, free delivery in the UAE.">
+<meta property="og:title" content="The shop | Human by Design">
+<meta property="og:description" content="Things made for your design.">
+<meta property="og:image" content="https://humanbydesign.global/shop/04b-projector-tee-lowkey-a-genius-back.webp">
+<link rel="canonical" href="https://humanbydesign.global/shop.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Reenie+Beanie&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Aref+Ruqaa:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1217a">
+<link rel="icon" href="seal-64.png" type="image/png">
+<script src="i18n.js"></script>
+<style>
+.shop-hero{padding:56px 0 76px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:36px}
+.shop-hero>div{max-width:660px;display:flex;flex-direction:column;gap:20px}
+.shop-hero h1{font-size:clamp(46px,6vw,84px)}
+.promise{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;letter-spacing:.04em;color:var(--muted-d)}
+.promise span::before{content:"✦";color:var(--red-d);margin-inline-end:8px;font-size:11px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding:40px 0 8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;font-weight:400;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip img{width:22px;height:22px}
+.chip[aria-pressed=true]{background:var(--esp);border-color:var(--esp);color:var(--cream)}
+.shelf{padding:56px 0 8px;display:flex;flex-direction:column;gap:28px}
+.shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.shelf-head h2{font-size:clamp(32px,3.6vw,46px)}
+.shelf-head p{max-width:520px;font-size:15px;line-height:1.7;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.prod{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:#efe3d0}
+.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.pic>img.alt{opacity:0}
+.prod:hover .pic>img.alt{opacity:1}
+.pic .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(244,235,221,.92);color:var(--esp);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}
+.book{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#efe3d0,#e2d0b6)}
+.book .cover{width:62%;aspect-ratio:148/210;background:linear-gradient(135deg,#6b1829,#5B1323 45%,#4a0f1c);box-shadow:10px 18px 30px rgba(43,20,23,.35),inset 6px 0 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative}
+.book .cover::after{content:"";position:absolute;right:9%;top:-3%;width:7px;height:108%;background:#7B1E2B;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.book .cover img{width:46%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.book .cover b{font-family:'Instrument Serif',serif;font-weight:400;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:#D9B77E;text-align:center;padding:0 18px;line-height:1.5}
+.pbody{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ptype{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.pname{font-family:var(--serif);font-size:24px;line-height:1.15}
+.pline{font-family:var(--hand);font-size:27px;line-height:1;color:var(--red);transform:rotate(-2deg);align-self:flex-start}
+.pdesc{font-size:14px;line-height:1.6;color:var(--muted)}
+.pfoot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.price{font-weight:500;font-size:16px;margin-inline-end:auto}
+.pfoot select{min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.pfoot .btn{min-height:44px;padding:0 20px;font-size:14px}
+.edit{margin:64px 0 24px;padding:44px;background:var(--paper);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.edit>div{max-width:620px;display:flex;flex-direction:column;gap:12px}
+.edit h2{font-size:clamp(30px,3.4vw,44px)}
+.edit p{font-size:16px;line-height:1.7;color:#3A2A28}
+.bagbar{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60}
+.bagbar .btn{box-shadow:0 14px 30px rgba(43,20,23,.3)}
+.bag{padding:88px 0 40px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;scroll-margin-top:20px}
+.bag>div{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.bag h2{font-size:clamp(34px,4vw,52px)}
+.bline{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.bline img{width:64px;height:80px;object-fit:cover;background:#efe3d0;flex:none}
+.bline .t{flex:1;min-width:0;font-size:15px;line-height:1.5}
+.bline .t small{display:block;color:var(--muted);font-size:13px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font:inherit;font-size:18px;cursor:pointer;color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:500;font-size:18px;padding-top:6px}
+.empty{color:var(--muted);font-size:16px}
+.af select{min-height:52px;padding:0 14px;border:1px solid rgba(43,20,23,.35);border-radius:2px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.fineprint{font-size:13px;line-height:1.7;color:var(--muted)}
+html[lang=ar] .pname,html[lang=ar] .shelf-head h2,html[lang=ar] .edit h2,html[lang=ar] .bag h2{font-family:'Amiri',serif}
+html[lang=ar] .pline{font-family:var(--hand)}
+@media (max-width:640px){.edit{padding:30px 24px}.bagbar{inset-inline-end:12px;bottom:12px}}
+</style>
+</head>
+<body>
+<div class="topband dark">
+<div class="wrap">
+<header class="nav">
+  <a class="logo" href="/">
+    <img src="seal-sm.png" alt="" width="37" height="38">
+    <span dir="ltr">Human by Design</span>
+  </a>
+  <nav class="nav-links">
+    <a class="plain" href="/" data-i18n="s.nav.home">Home</a>
+    <a class="plain" href="readers.html" data-i18n="s.nav.readers">Our readers</a>
+    <a class="btn btn-ghost" href="#bag" data-i18n="s.nav.bag">Your bag</a>
+    <button class="lang-btn" type="button" data-lang-toggle lang="ar" dir="rtl" aria-label="التبديل إلى العربية">عربي</button>
+  </nav>
+</header>
+<section class="shop-hero">
+  <div>
+    <p class="eyebrow" data-i18n="s.eyebrow">The shop</p>
+    <h1 data-i18n="s.h1">Things made for <i class="u">your design.</i></h1>
+    <p class="lead" data-i18n="s.lead">A notebook that knows your type, and tees and caps your friends will get before they know what Human Design is. Each piece carries your type's wax seal.</p>
+    <div class="promise">
+      <span data-i18n="s.p1">Pre-order now</span>
+      <span data-i18n="s.p2">Made in small runs</span>
+      <span data-i18n="s.p3">Free delivery in the UAE</span>
+    </div>
+  </div>
+  <p class="note" data-i18n="s.note">(find your seal ↓)</p>
+</section>
+</div>
+</div>
+
+<main class="wrap">
+  <div class="filters" role="group" aria-label="Filter by type" data-i18n-attr="aria-label:s.filter">
+    <button class="chip" type="button" data-f="all" aria-pressed="true" data-i18n="s.all">All types</button>
+    <button class="chip" type="button" data-f="projector" aria-pressed="false"><img src="seals/projector.webp" alt=""><span data-i18n="ty.projector">Projector</span></button>
+    <button class="chip" type="button" data-f="generator" aria-pressed="false"><img src="seals/generator.webp" alt=""><span data-i18n="ty.generator">Generator</span></button>
+    <button class="chip" type="button" data-f="mg" aria-pressed="false"><img src="seals/mg.webp" alt=""><span data-i18n="ty.mg">Manifesting Generator</span></button>
+    <button class="chip" type="button" data-f="manifestor" aria-pressed="false"><img src="seals/manifestor.webp" alt=""><span data-i18n="ty.manifestor">Manifestor</span></button>
+    <button class="chip" type="button" data-f="reflector" aria-pressed="false"><img src="seals/reflector.webp" alt=""><span data-i18n="ty.reflector">Reflector</span></button>
+  </div>
+
+  <section class="shelf">
+    <div class="shelf-head"><h2 data-i18n="s.nb.h">The notebooks</h2><p data-i18n="s.nb.p">A5, 192 dotted pages, sealed with your type's wax seal. Every 10 to 20 pages, a reminder written for your type turns up, never on every page.</p></div>
+    <div class="grid" id="g-notebook"></div>
+  </section>
+  <section class="shelf">
+    <div class="shelf-head"><h2 data-i18n="s.tee.h">The tees</h2><p data-i18n="s.tee.p">Oversized cream tees. A small chest print with your type on the front, the line on the back. Funny even to people who've never heard of Human Design.</p></div>
+    <div class="grid" id="g-tee"></div>
+  </section>
+  <section class="shelf">
+    <div class="shelf-head"><h2 data-i18n="s.cap.h">The caps</h2><p data-i18n="s.cap.p">Washed black caps with your type's line embroidered in cream.</p></div>
+    <div class="grid" id="g-cap"></div>
+  </section>
+
+  <section class="edit">
+    <div>
+      <p class="eyebrow" data-i18n="s.edit.e">Coming soon</p>
+      <h2 data-i18n="s.edit.h">Cici's Edit</h2>
+      <p data-i18n="s.edit.p">A small, curated collection for each type, from objects to art. Chosen by Cici for how each type actually lives.</p>
+    </div>
+    <p class="note" data-i18n="s.edit.n">(worth the wait. promise.)</p>
+  </section>
+
+  <section class="bag" id="bag" aria-live="polite">
+    <div>
+      <p class="eyebrow" data-i18n="s.bag.e">Your bag</p>
+      <h2 data-i18n="s.bag.h">Your <i class="u">pre-order.</i></h2>
+      <div id="lines"></div>
+      <div class="total" id="total" hidden><span data-i18n="s.total">Total</span><span id="tot" dir="ltr"></span></div>
+      <p class="fineprint" data-i18n="s.fine">Pre-order: you pay now and we make your piece in the next small run. It ships within 6 weeks, and we email you when it does. If a run can't go ahead, you get a full refund. Delivery is free across the UAE.</p>
+    </div>
+    <div>
+      <form class="af" id="co" novalidate>
+        <label><span data-i18n="s.f.name">Full name</span><input name="name" required autocomplete="name"></label>
+        <label><span data-i18n="s.f.email">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+        <label><span data-i18n="s.f.phone">Phone (for the courier)</span><input name="phone" type="tel" required autocomplete="tel" dir="ltr" placeholder="+971"></label>
+        <label><span data-i18n="s.f.emirate">Emirate</span>
+          <select name="emirate" required>
+            <option value="Dubai" data-i18n="em.dxb">Dubai</option><option value="Abu Dhabi" data-i18n="em.auh">Abu Dhabi</option><option value="Sharjah" data-i18n="em.shj">Sharjah</option><option value="Ajman" data-i18n="em.ajm">Ajman</option><option value="Umm Al Quwain" data-i18n="em.uaq">Umm Al Quwain</option><option value="Ras Al Khaimah" data-i18n="em.rak">Ras Al Khaimah</option><option value="Fujairah" data-i18n="em.fuj">Fujairah</option>
+          </select></label>
+        <label><span data-i18n="s.f.area">Area</span><input name="area" required autocomplete="address-level2"></label>
+        <label><span data-i18n="s.f.address">Street, building and flat or villa</span><input name="address" required autocomplete="street-address"></label>
+        <label><span data-i18n="s.f.note">A note for us (optional)</span><textarea name="note" rows="2"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit" id="pay">Pre-order and pay</button>
+        <p class="fineprint" data-i18n="s.secure">You pay securely through Ziina. We use your details only for this order.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="foot.disc">Human Design is a tool for self-reflection. It is not medical, psychological or financial advice.</p>
+    <a href="/terms" data-i18n="foot.terms">Terms</a>
+  </footer>
+</main>
+<div class="bagbar"><a class="btn" href="#bag" id="bagbtn" hidden></a></div>
+
+<script>
+window.HBD_I18N = {
+'meta.title':'المتجر | Human by Design',
+'s.nav.home':'الرئيسية','s.nav.readers':'قرّاؤنا','s.nav.bag':'حقيبتك',
+'s.eyebrow':'المتجر',
+'s.h1':'أشياء صُنعت <i class="u">لتصميمك.</i>',
+'s.lead':'دفترٌ يعرف نوعك، وتيشيرتات وقبّعات سيفهمها أصدقاؤك قبل أن يعرفوا ما هو هيومان ديزاين. وكل قطعة تحمل الختم الشمعي لنوعك.',
+'s.p1':'اطلبه مسبقًا الآن','s.p2':'يُصنع بكميات صغيرة','s.p3':'توصيل مجاني داخل الإمارات',
+'s.note':'(اعثر على ختمك ↓)','s.filter':'تصفية حسب النوع','s.all':'كل الأنواع',
+'ty.projector':'البروجكتور','ty.generator':'الجنريتر','ty.mg':'المانفستنج جنريتر','ty.manifestor':'المانفستر','ty.reflector':'الرفلكتور',
+'s.nb.h':'الدفاتر','s.nb.p':'بحجم A5، و192 صفحة منقّطة، مختومة بالختم الشمعي لنوعك. وكل عشر إلى عشرين صفحة، تجد تذكيرًا كُتب لنوعك، لا في كل صفحة.',
+'s.tee.h':'التيشيرتات','s.tee.p':'تيشيرتات واسعة بلون الكريم. طبعة صغيرة باسم نوعك على الصدر، والعبارة على الظهر. مضحكة حتى لمن لم يسمع بهيومان ديزاين من قبل.',
+'s.cap.h':'القبّعات','s.cap.p':'قبّعات سوداء مغسولة، وعبارة نوعك مطرّزة بلون الكريم.',
+'s.edit.e':'قريبًا','s.edit.h':'مختارات سيسي','s.edit.p':'مجموعة صغيرة مختارة لكل نوع، من الأشياء اليومية إلى الفن. اختارتها سيسي بحسب الطريقة التي يعيش بها كل نوع فعلًا.','s.edit.n':'(تستحق الانتظار. وعد.)',
+'s.bag.e':'حقيبتك','s.bag.h':'طلبك <i class="u">المسبق.</i>','s.total':'المجموع',
+'s.fine':'طلب مسبق: تدفع الآن، ونصنع قطعتك ضمن الدفعة الصغيرة القادمة. تُشحن خلال ستة أسابيع، ونرسل إليك رسالة حين تُشحن. وإن لم تتمّ الدفعة، تستعيد كامل المبلغ. والتوصيل مجاني في كل الإمارات.',
+'s.f.name':'الاسم الكامل','s.f.email':'البريد الإلكتروني','s.f.phone':'رقم الهاتف (لشركة التوصيل)','s.f.emirate':'الإمارة','s.f.area':'المنطقة','s.f.address':'الشارع والمبنى ورقم الشقة أو الفيلا','s.f.note':'ملاحظة لنا (اختياري)',
+'em.dxb':'دبي','em.auh':'أبوظبي','em.shj':'الشارقة','em.ajm':'عجمان','em.uaq':'أم القيوين','em.rak':'رأس الخيمة','em.fuj':'الفجيرة',
+'s.pay':'اطلب مسبقًا وادفع','s.secure':'تدفع بأمان عبر Ziina. ونستخدم بياناتك لهذا الطلب فقط.',
+'foot.disc':'هيومان ديزاين أداة لفهم الذات والتأمّل فيها، وليس بديلًا عن أي استشارة طبية أو نفسية أو مالية.','foot.terms':'الشروط'
+};
+(function(){
+var L=function(){return (window.HBDL&&HBDL()==='ar')?'ar':'en';};
+var T={en:{nb:'The {t} Notebook',tee:'{t} tee',cap:'{t} cap',nbd:'192 dotted pages · A5 · your seal on the cover',teed:'Oversized cream tee · front and back print',capd:'Washed black · embroidered',add:'Add to bag',added:'Added ✓',size:'Size',pre:'Pre-order',bag:'Bag · {n} · AED {p}',empty:'Your bag is empty. Pick something that sounds like you.',rm:'Remove',less:'One less',more:'One more',sz:'size',pay:'Pre-order and pay AED {p}',err:'Please fill in every field so the courier can find you.',erremail:'Please check your email address.',errpay:'Payment isn’t available right now. Please try again in a moment.',going:'Taking you to Ziina…'},
+ar:{nb:'دفتر {t}',tee:'تيشيرت {t}',cap:'قبّعة {t}',nbd:'192 صفحة منقّطة · A5 · ختمك على الغلاف',teed:'تيشيرت واسع بلون الكريم · طبعة أمامية وخلفية',capd:'أسود مغسول · مطرّزة',add:'أضف إلى الحقيبة',added:'أُضيفت ✓',size:'المقاس',pre:'طلب مسبق',bag:'الحقيبة · {n} · AED {p}',empty:'حقيبتك فارغة. اختر شيئًا يشبهك.',rm:'إزالة',less:'أنقص واحدًا',more:'زِد واحدًا',sz:'المقاس',pay:'اطلب مسبقًا وادفع AED {p}',err:'يُرجى تعبئة كل الحقول حتى يجدك المندوب.',erremail:'يُرجى التحقق من بريدك الإلكتروني.',errpay:'الدفع غير متاح الآن. يُرجى المحاولة بعد قليل.',going:'ننقلك إلى Ziina…'}};
+function t(k,o){var s=T[L()][k];for(var x in (o||{}))s=s.replace('{'+x+'}',o[x]);return s;}
+var C=null,TY={},bag=[],filt='all';
+try{var q=new URLSearchParams(location.search).get('type');if(q)filt=q;}catch(e){}
+try{bag=JSON.parse(localStorage.getItem('hbd-bag')||'[]')||[];}catch(e){bag=[];}
+function save(){try{localStorage.setItem('hbd-bag',JSON.stringify(bag));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function tname(ty){return C.types[ty][L()];}
+function pname(p){return t({notebook:'nb',tee:'tee',cap:'cap'}[p.kind],{t:tname(p.type)});}
+function pic(p){
+  if(p.kind==='notebook')return '<div class="book"><div class="cover"><img src="'+p.seal+'" alt=""><b>'+esc(C.types[p.type].en)+'</b></div></div>';
+  return '<img src="'+p.img+'" alt="" loading="lazy">'+(p.img2?'<img class="alt" src="'+p.img2+'" alt="" loading="lazy">':'');
+}
+function card(p){
+  var sizes=p.kind==='tee'?'<label class="sr-only" for="sz-'+p.id+'">'+t('size')+'</label><select id="sz-'+p.id+'">'+C.sizes.tee.map(function(s){return '<option'+(s==='M'?' selected':'')+'>'+s+'</option>';}).join('')+'</select>':'';
+  return '<article class="prod" data-type="'+p.type+'"><div class="pic">'+pic(p)+'<span class="tag">'+t('pre')+'</span></div><div class="pbody"><p class="ptype">'+esc(tname(p.type))+'</p><h3 class="pname">'+esc(pname(p))+'</h3>'+(p.line?'<p class="pline" dir="ltr">'+esc(p.line)+'</p>':'')+'<p class="pdesc">'+t(p.kind==='notebook'?'nbd':p.kind==='tee'?'teed':'capd')+'</p><div class="pfoot"><span class="price" dir="ltr">AED '+p.price+'</span>'+sizes+'<button class="btn" type="button" data-add="'+p.id+'">'+t('add')+'</button></div></div></article>';
+}
+function render(){
+  ['notebook','tee','cap'].forEach(function(k){document.getElementById('g-'+k).innerHTML=C.products.filter(function(p){return p.kind===k;}).map(card).join('');});
+  applyFilter();renderBag();
+}
+function applyFilter(){
+  document.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===filt));});
+  document.querySelectorAll('.prod').forEach(function(a){a.hidden=!(filt==='all'||a.dataset.type===filt);});
+}
+function find(id){for(var i=0;i<C.products.length;i++)if(C.products[i].id===id)return C.products[i];}
+function totals(){var n=0,p=0;bag.forEach(function(l){var x=find(l.id);if(x){n+=l.qty;p+=x.price*l.qty;}});return {n:n,p:p};}
+function renderBag(){
+  bag=bag.filter(function(l){return find(l.id);});
+  var el=document.getElementById('lines'),tt=totals();
+  if(!bag.length){el.innerHTML='<p class="empty">'+t('empty')+'</p>';}
+  else el.innerHTML=bag.map(function(l,i){var p=find(l.id);var im=p.kind==='notebook'?p.seal:p.img;return '<div class="bline"><img src="'+im+'" alt=""><div class="t">'+esc(pname(p))+(p.line?' · <span dir="ltr">'+esc(p.line)+'</span>':'')+'<small>'+(l.size?t('sz')+' '+l.size+' · ':'')+'<span dir="ltr">AED '+(p.price*l.qty)+'</span></small></div><div class="qty"><button type="button" data-q="'+i+'" data-d="-1" aria-label="'+(l.qty>1?t('less'):t('rm'))+'">'+(l.qty>1?'−':'×')+'</button><span>'+l.qty+'</span><button type="button" data-q="'+i+'" data-d="1" aria-label="'+t('more')+'">+</button></div></div>';}).join('');
+  document.getElementById('total').hidden=!bag.length;
+  document.getElementById('tot').textContent='AED '+tt.p;
+  var bb=document.getElementById('bagbtn');bb.hidden=!bag.length;bb.textContent=t('bag',{n:tt.n,p:tt.p});
+  var pay=document.getElementById('pay');pay.textContent=bag.length?t('pay',{p:tt.p}):t('pay',{p:0});pay.disabled=!bag.length;
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(c){filt=c.dataset.f;applyFilter();return;}
+  var a=e.target.closest('[data-add]');
+  if(a){var id=a.dataset.add,p=find(id),sz='';if(p.kind==='tee'){sz=document.getElementById('sz-'+id).value;}
+    var ex=bag.filter(function(l){return l.id===id&&l.size===sz;})[0];if(ex)ex.qty=Math.min(10,ex.qty+1);else bag.push({id:id,qty:1,size:sz});
+    save();renderBag();a.textContent=t('added');setTimeout(function(){a.textContent=t('add');},1400);return;}
+  var q=e.target.closest('[data-q]');
+  if(q){var l=bag[+q.dataset.q];l.qty+=+q.dataset.d;if(l.qty<1)bag.splice(+q.dataset.q,1);if(l.qty>10)l.qty=10;save();renderBag();}
+});
+document.getElementById('co').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,err=document.getElementById('err');err.textContent='';
+  var c={};['name','email','phone','emirate','area','address','note'].forEach(function(k){c[k]=(f.elements[k].value||'').trim();});
+  if(!c.name||!c.phone||!c.area||!c.address){err.textContent=t('err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)){err.textContent=t('erremail');return;}
+  var pay=document.getElementById('pay');pay.disabled=true;pay.textContent=t('going');
+  fetch('/.netlify/functions/shop-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L(),items:bag,contact:c})})
+   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.redirect_url)throw j;return j;});})
+   .then(function(j){location.href=j.redirect_url;})
+   .catch(function(j){err.textContent=(j&&j.error==='bad_contact')?t('err'):t('errpay');renderBag();});
+});
+window.HBD_onLang=function(){if(C)render();};
+fetch('shop-catalog.json?v=1217a').then(function(r){return r.json();}).then(function(j){C=j;render();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "_note": "Human by Design shop (pre-orders). Prices in AED, suggested 17 Dec 2026, to be approved by Cici. The checkout function reads prices from this file, never from the browser.",
+  "currency": "AED",
+  "shipping": { "AE": 0 },
+  "types": {
+    "projector": { "en": "Projector", "ar": "البروجكتور" },
+    "generator": { "en": "Generator", "ar": "الجنريتر" },
+    "mg": { "en": "Manifesting Generator", "ar": "المانفستنج جنريتر" },
+    "manifestor": { "en": "Manifestor", "ar": "المانفستر" },
+    "reflector": { "en": "Reflector", "ar": "الرفلكتور" }
+  },
+  "products": [
+    { "id": "nb-projector", "kind": "notebook", "type": "projector", "price": 295, "seal": "seals/projector.webp" },
+    { "id": "nb-generator", "kind": "notebook", "type": "generator", "price": 295, "seal": "seals/generator.webp" },
+    { "id": "nb-mg", "kind": "notebook", "type": "mg", "price": 295, "seal": "seals/mg.webp" },
+    { "id": "nb-manifestor", "kind": "notebook", "type": "manifestor", "price": 295, "seal": "seals/manifestor.webp" },
+    { "id": "nb-reflector", "kind": "notebook", "type": "reflector", "price": 295, "seal": "seals/reflector.webp" },
+
+    { "id": "tee-pro-i-see-you", "kind": "tee", "type": "projector", "price": 225, "line": "i see you. unfortunately.", "img": "shop/04a-projector-tee-i-see-you-back.webp", "img2": "shop/04a-projector-tee-i-see-you-front.webp" },
+    { "id": "tee-pro-lowkey-genius", "kind": "tee", "type": "projector", "price": 225, "line": "lowkey a genius. highkey tired.", "img": "shop/04b-projector-tee-lowkey-a-genius-back.webp", "img2": "shop/04b-projector-tee-lowkey-a-genius-front.webp" },
+    { "id": "tee-gen-gut-said-no", "kind": "tee", "type": "generator", "price": 225, "line": "my gut said no.", "img": "shop/02a-generator-tee-my-gut-said-no-back.webp", "img2": "shop/02a-generator-tee-my-gut-said-no-front.webp" },
+    { "id": "tee-gen-said-yes-meant-no", "kind": "tee", "type": "generator", "price": 225, "line": "said yes. meant no.", "img": "shop/02b-generator-tee-said-yes-meant-no-back.webp", "img2": "shop/02b-generator-tee-said-yes-meant-no-front.webp" },
+    { "id": "tee-gen-its-a-no", "kind": "tee", "type": "generator", "price": 225, "line": "it's a \"no\" for me.", "img": "shop/02c-generator-tee-its-a-no-for-me-back.webp", "img2": "shop/02c-generator-tee-its-a-no-for-me-front.webp" },
+    { "id": "tee-mg-brb-business", "kind": "tee", "type": "mg", "price": 225, "line": "brb, starting a business.", "img": "shop/03a-mg-tee-brb-starting-a-business-back.webp", "img2": "shop/03a-mg-tee-brb-starting-a-business-front.webp" },
+    { "id": "tee-mg-plot-twist", "kind": "tee", "type": "mg", "price": 225, "line": "plot twist: i changed my mind.", "img": "shop/03b-mg-tee-plot-twist-back.webp", "img2": "shop/03b-mg-tee-plot-twist-front.webp" },
+    { "id": "tee-man-main-character", "kind": "tee", "type": "manifestor", "price": 225, "line": "main character ENERGY", "img": "shop/01a-manifestor-tee-main-character-energy-back.webp", "img2": "shop/01a-manifestor-tee-main-character-energy-front.webp" },
+    { "id": "tee-man-do-not-disturb", "kind": "tee", "type": "manifestor", "price": 225, "line": "do not disturb. manifesting.", "img": "shop/01c-manifestor-tee-do-not-disturb-back.webp", "img2": "shop/01c-manifestor-tee-do-not-disturb-front.webp" },
+    { "id": "tee-ref-moon-said-wait", "kind": "tee", "type": "reflector", "price": 225, "line": "MOON SAID WAIT", "img": "shop/05a-reflector-tee-moon-said-wait-back.webp", "img2": "shop/05a-reflector-tee-moon-said-wait-front.webp" },
+    { "id": "tee-ref-moon-manager", "kind": "tee", "type": "reflector", "price": 225, "line": "the moon is my manager.", "img": "shop/05c-reflector-tee-the-moon-is-my-manager-back.webp", "img2": "shop/05c-reflector-tee-the-moon-is-my-manager-front.webp" },
+
+    { "id": "cap-projector", "kind": "cap", "type": "projector", "price": 145, "line": "lowkey a genius. highkey tired.", "img": "shop/04c-projector-cap-black.webp" },
+    { "id": "cap-generator", "kind": "cap", "type": "generator", "price": 145, "line": "my gut said no.", "img": "shop/02d-generator-cap-black.webp" },
+    { "id": "cap-mg", "kind": "cap", "type": "mg", "price": 145, "line": "BRB, starting a business", "img": "shop/03c-mg-cap-black.webp" },
+    { "id": "cap-manifestor", "kind": "cap", "type": "manifestor", "price": 145, "line": "main character energy", "img": "shop/01b-manifestor-cap-black.webp" },
+    { "id": "cap-reflector", "kind": "cap", "type": "reflector", "price": 145, "line": "MOON SAID WAIT", "img": "shop/05b-reflector-cap-black.webp" }
+  ],
+  "sizes": { "tee": ["S", "M", "L", "XL"] }
+}

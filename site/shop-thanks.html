@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your pre-order | Human by Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Reenie+Beanie&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Aref+Ruqaa:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1217a">
+<link rel="icon" href="seal-64.png" type="image/png">
+<script src="i18n.js"></script>
+<style>
+.thanks{min-height:100vh;display:flex;flex-direction:column}
+.thanks main{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;padding:40px 0 80px;max-width:640px}
+.thanks h1{font-size:clamp(44px,6vw,76px)}
+.thanks .seal{width:110px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.ol{list-style:none;margin:0;padding:0;width:100%}
+.ol li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(244,235,221,.2);font-size:15px;color:var(--muted-d)}
+</style>
+</head>
+<body>
+<div class="topband dark thanks">
+<div class="wrap">
+<header class="nav">
+  <a class="logo" href="/"><img src="seal-sm.png" alt="" width="37" height="38"><span dir="ltr">Human by Design</span></a>
+  <nav class="nav-links">
+    <a class="plain" href="shop.html" data-i18n="t.shop">Back to the shop</a>
+    <button class="lang-btn" type="button" data-lang-toggle lang="ar" dir="rtl" aria-label="التبديل إلى العربية">عربي</button>
+  </nav>
+</header>
+<main aria-live="polite">
+  <img class="seal" src="seal.png" alt="" width="108" height="110">
+  <div id="wait"><p class="lead" data-i18n="t.wait">Checking your payment…</p></div>
+  <div id="ok" hidden style="display:flex;flex-direction:column;gap:20px">
+    <p class="eyebrow" data-i18n="t.e">Pre-order confirmed</p>
+    <h1 data-i18n="t.h">Thank you. <i class="u">It's yours.</i></h1>
+    <p class="lead" data-i18n="t.p">We'll make your piece in the next small run and email you when it ships, within 6 weeks. A confirmation is on its way to your inbox.</p>
+    <ul class="ol" id="ol"></ul>
+    <p class="note" data-i18n="t.n">(main character move.)</p>
+  </div>
+  <div id="no" hidden style="display:flex;flex-direction:column;gap:20px">
+    <h1 data-i18n="t.nh">We couldn't <i class="u">confirm it yet.</i></h1>
+    <p class="lead" data-i18n="t.np">If you were charged, don't worry: we'll confirm your order by email shortly. If not, you can try again from your bag.</p>
+    <a class="btn" href="shop.html#bag" data-i18n="t.back">Back to my bag</a>
+  </div>
+</main>
+</div>
+</div>
+<script>
+window.HBD_I18N={'meta.title':'طلبك المسبق | Human by Design','t.shop':'العودة إلى المتجر','t.wait':'نتحقّق من دفعتك…','t.e':'تمّ تأكيد طلبك المسبق','t.h':'شكرًا لك. <i class="u">صار لك.</i>','t.p':'سنصنع قطعتك ضمن الدفعة الصغيرة القادمة، ونرسل إليك رسالة حين تُشحن، خلال ستة أسابيع. ورسالة التأكيد في طريقها إلى بريدك.','t.n':'(حركة بطل القصة.)','t.nh':'لم نستطع <i class="u">تأكيده بعد.</i>','t.np':'إن خُصم المبلغ، فلا تقلق: سنؤكّد طلبك بالبريد قريبًا. وإن لم يُخصم، يمكنك المحاولة من جديد من حقيبتك.','t.back':'العودة إلى حقيبتي'};
+(function(){
+var q=new URLSearchParams(location.search),o=q.get('o')||'',pi=q.get('pi')||'';
+function show(id){['wait','ok','no'].forEach(function(x){document.getElementById(x).hidden=x!==id;document.getElementById(x).style.display=x===id?'flex':'none';});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tries=0;
+function check(){
+  fetch('/.netlify/functions/shop-verify?o='+encodeURIComponent(o)+'&pi='+encodeURIComponent(pi)).then(function(r){return r.json();}).then(function(j){
+    if(j.paid){
+      try{localStorage.removeItem('hbd-bag');}catch(e){}
+      var ar=window.HBDL&&HBDL()==='ar';
+      document.getElementById('ol').innerHTML=j.order.lines.map(function(l){return '<li><span>'+esc(l.name)+(l.size?(ar?' · المقاس ':' · size ')+esc(l.size):'')+'</span><span dir="ltr">× '+l.qty+'</span></li>';}).join('')+'<li><span>'+(ar?'المجموع':'Total')+'</span><span dir="ltr">AED '+j.order.total+'</span></li>';
+      show('ok');
+    } else if(++tries<4){setTimeout(check,2500);} else show('no');
+  }).catch(function(){if(++tries<4)setTimeout(check,2500);else show('no');});
+}
+if(o&&pi)check();else show('no');
+})();
+</script>
+</body>
+</html>
