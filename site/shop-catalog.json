@@ -1,5 +1,5 @@
 {
-  "_note": "Human by Design shop (pre-orders). Prices in AED. Notebook AED 555 set by Cici (17 Dec 2026, "555 minimum"); tee and cap prices suggested, awaiting Cici. The checkout function reads prices from this file, never from the browser.",
+  "_note": "Human by Design shop (pre-orders). Prices in AED. Notebook AED 555 set by Cici (17 Dec 2026, 555 minimum); tee and cap prices suggested, awaiting Cici. The checkout function reads prices from this file, never from the browser.",
   "currency": "AED",
   "shipping": { "AE": 0 },
   "types": {
