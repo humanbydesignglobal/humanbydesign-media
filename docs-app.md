@@ -38,6 +38,7 @@ Cici asked for "an app like Align" and chose to build a real app once, as a stro
 - The TestFlight sandbox purchase took over a minute to confirm (the paywall button spun). RevenueCat recorded the Gold trial fine. Possible next update: a "Confirming with Apple…" message while a purchase is pending.
 - Release is set to "Manually release this version": after approval, the app goes live only when Cici says go (so the launch pack can go out at the same moment).
 - Gotchas learned: App Store Connect's "Add for Review" menus only work with real clicks (not script clicks); the Privacy Policy URL is needed for EACH localization (Arabic too); the subscription group needs a display name before it can be submitted.
+- **1.0.3 submitted for App Review 17 Dec 2026 ~12:53 Dubai** (build 22): Cici's new wax seals (5 type seals + fingerprint seal) as seals, icon, splash and favicon; fingerprint seal on sign-in; Today shows one plans card. What's New written in EN + AR. Release: manual (Cici says go after approval).
 - Build from GitHub: expo.dev → Builds → Build from GitHub → platform iOS, git ref `app`, profile `production`, environment Production, tick auto-submit with submit profile `production`.
 
 ## Tap to explain (Cici, 30 Nov 2026: "everything on the body graph let it be clickable and explainable. even the personality and design columns")
