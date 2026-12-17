@@ -9,7 +9,6 @@ import { useApp } from '../state/AppState';
 import { C } from '../theme';
 import { useLabels } from './ChartView';
 import { Button, Card, Section, Txt } from './ui';
-import { ReadingLock } from './Lock';
 
 const FAST = ['Sun', 'Earth', 'Moon', 'Mercury', 'Venus', 'Mars'];
 
@@ -120,7 +119,7 @@ export function SkyToday({ chart, now, compact, locked }: { chart: Chart; now: D
             </Pressable>
           ))}
         </Card>
-        {locked ? <ReadingLock kind="sky" /> : (
+        {locked ? null : (
           <>
             {(() => {
               // One insight in words beats a count: the channel today's sky completes with one of your own gates.

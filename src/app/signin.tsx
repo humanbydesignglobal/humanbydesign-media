@@ -4,7 +4,7 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Linking, Platform, Pressable, View } from 'react-native';
+import { Image, Linking, Platform, Pressable, View } from 'react-native';
 import { AccountError, call, type Session } from '../account/api';
 import { Button, Field, Screen, Txt, useDir } from '../components/ui';
 import { GenZ } from '../components/GenZ';
@@ -129,6 +129,7 @@ export default function SignIn() {
   return (
     <Screen>
       <View style={{ gap: 10, marginTop: 24, marginBottom: 26 }}>
+        <Image source={require('../../assets/seal.png')} style={{ width: 56, height: 56, marginBottom: 6 }} accessibilityIgnoresInvertColors />
         <Txt v="label" color={C.red}>{x.kicker}</Txt>
         <Txt v="display">{me ? x.newTitle : x.title}</Txt>
         <GenZ k="signin" side="end" rot={3} />
